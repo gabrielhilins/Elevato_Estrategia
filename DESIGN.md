@@ -1,0 +1,485 @@
+# DESIGN.md — Elevato Estratégia (Landing Page Oficial)
+
+> **Fonte Única de Verdade (Single Source of Truth)** para identidade visual, tokens de design, sistema de temas automático, responsividade, linguagem gráfica e arquitetura de seções da landing page oficial da agência **ELEVATO (Elevato Estratégia)**.
+>
+> **Base visual:** [Moodboard.png](public/img/marca/Moodboard.png) (Versão 1.0) e ativos oficiais em `public/img/marca/`.
+
+---
+
+## 1. Essência da Marca & Direção Visual
+
+### 1.1 Posicionamento
+A **Elevato Estratégia** é uma agência de marketing digital e comunicação estratégica (com sede em Vitória – ES) focada em **posicionamento de marca, presença digital, conteúdo audiovisual, design/web e performance (tráfego pago)**. Seu diferencial está na união entre **estratégia, talento humano, direção criativa e resultados mensuráveis**.
+
+**Assinaturas & Pilares Verbais (extraídos do Moodboard):**
+- **Tagline principal:** *"Estratégia que move marcas adiante."*
+- **Sub-assinaturas:** *"Ideias que apontam resultados."* · *"Direção criativa para marcas em movimento."* · *"Mais longe sempre."* · *"Transformar marcas. Impulsionar pessoas."* · *"Conteúdo real. Estratégico. Em movimento."*
+- **Tríades e pilares editoriais:** `ESTRATÉGIA · PESSOAS · IDEIAS · RESULTADOS` | `PESSOAS · PROCESSOS · RESULTADOS` | `ESTRATÉGIA · RELACIONAMENTO · RESULTADOS`.
+
+### 1.2 Atmosfera & Diretrizes-Chave do Moodboard
+1. **Alternância intencional entre claro e escuro:** O ritmo visual equilibra superfícies claras frias (`#F7F7F5`) e escuras profundas (`#08080A`), reforçado pelo sistema automático de tema por horário e por blocos estratégicos de alto contraste.
+2. **Roxo como acento estratégico, nunca em excesso:** Os tons de roxo (`#6C2BFF`), violeta (`#8A3FFC`) e magenta (`#C526FF`) atuam como energia, vetor direcional e foco (CTAs, destaques, indicadores, halos suaves e toque no *liquid glass*). A base estrutural é majoritariamente neutra e limpa.
+3. **Tipografia refinada e editorial com respiro:** Escalas mais controladas e sofisticadas, sem títulos inflados ou sufocados. Hierarquia nítida, contraste de pesos e generoso espaço negativo (*whitespace*).
+4. **Fotografia real de pessoas como protagonista:** Uso de retratos reais, cenas autênticas de equipe, reuniões e bastidores em luz editorial/cinematográfica (ou P&B arquitetônico de alto contraste em cases). Evitar imagens genéricas artificiais.
+5. **A seta (`↗`) como linguagem visual:** O símbolo diagonal ascendente a 45° — integrado ao "a" do logotipo *Elevato* — permeia toda a interface (ícones, cortes diagonais, cantoneiras, microinterações e direção de animações).
+6. **Composições modernas, geométricas e editoriais:** Grids limpos, alinhamentos rigorosos, linhas finas (`1px`), *dot grids*, arcos orbitais luminosos e textura sutil (*film grain*) em áreas escuras.
+
+---
+
+## 2. Inventário de Ativos Oficiais da Marca
+
+| Arquivo | Caminho | Aplicação Recomendada |
+| :--- | :--- | :--- |
+| **Moodboard Oficial** | `public/img/marca/Moodboard.png` | Referência normativa de identidade visual |
+| **Logo Empilhada (Branca)** | `public/img/marca/Logo 1.png` | Dark Mode (Footer, splash, apresentações verticais) |
+| **Logo Horizontal (Branca)** | `public/img/marca/Logo 2.png` | Dark Mode (Navbar/Header principal e assinaturas horizontais) |
+| **Logo Empilhada c/ Fundo** | `public/img/marca/Logo 1 cor e fundo.png` | OG Image, avatars, cards institucionais |
+| **Ícone Seta c/ Fundo** | `public/img/marca/icone cor e fundo.png` | Favicon, app icon, selos de marca |
+| **Ícone Seta Isolado** | `public/img/marca/icone setinha.svg` | Símbolo isolado, watermarks e marcadores de marca |
+
+> **Regra de adaptação da Logo por Tema:** Os PNGs `Logo 1.png` e `Logo 2.png` possuem tipografia branca (uso direto em Dark Mode). Para o **Light Mode**, utilizar versão adaptada com tipografia em `#08080A` (Preto Profundo) preservando a seta (`↗`) no gradiente oficial (`#C526FF → #8A3FFC → #6C2BFF`), ou filtro/SVG vetorial equivalente para garantir nitidez retina em ambos os temas.
+
+---
+
+## 3. Tokens de Design
+
+### 3.1 Paleta Base Oficial (Extraída do Moodboard)
+
+| Nome no Moodboard | Hex | RGB | Papel Principal |
+| :--- | :--- | :--- | :--- |
+| **Preto Profundo** | `#08080A` | `8, 8, 10` | Canvas principal Dark Mode / Tipografia primária Light Mode |
+| **Grafite** | `#17171C` | `23, 23, 28` | Superfícies elevadas Dark Mode / Texto denso secundário |
+| **Branco Frio** | `#F7F7F5` | `247, 247, 245` | Canvas principal Light Mode / Tipografia primária Dark Mode |
+| **Cinza Gelo** | `#E8E8EA` | `232, 232, 234` | Superfícies secundárias Light Mode / Divisores claros |
+| **Cinza Médio** | `#8A8A92` | `138, 138, 146` | Metadados, labels, texto secundário Dark Mode, ícones inativos |
+| **Roxo Elevato** | `#6C2BFF` | `108, 43, 255` | Cor primária de marca, CTAs, foco, links ativos, acentos |
+| **Violeta Elétrico** | `#8A3FFC` | `138, 63, 252` | Hover states, destaque luminoso em Dark Mode, meio de gradiente |
+| **Lilás Claro** | `#D9C7FF` | `217, 199, 255` | Tinta suave em Dark Mode, refração *liquid glass*, badges leves |
+| **Magenta de Acento** | `#C526FF` | `197, 38, 255` | Ponta energética do gradiente da seta e micro-glows pontuais |
+
+### 3.2 Tokens Semânticos — Light Mode vs. Dark Mode
+
+> **Atenção à Acessibilidade (WCAG 2.1 AA+):** O `#8A8A92` (Cinza Médio) possui contraste ~5.8:1 sobre `#08080A` (aprovado AA em Dark Mode), porém ~3.25:1 sobre `#F7F7F5`. Por isso, no Light Mode utilizamos um derivado grafite acessível (`#54545E`, contraste ~7.2:1) para textos secundários corridos, reservando `#8A8A92` para bordas, micro-detalhes gráficos e placeholders.
+
+| Token Semântico (`CSS Var`) | Light Mode (`06:00–17:59`) | Dark Mode (`18:00–05:59`) | Uso |
+| :--- | :--- | :--- | :--- |
+| `--bg-canvas` | `#F7F7F5` | `#08080A` | Fundo principal da página |
+| `--bg-surface` | `#FFFFFF` | `#111115` | Cards sólidos, painéis elevados |
+| `--bg-surface-alt` | `#E8E8EA` | `#17171C` | Seções alternadas, blocos de apoio |
+| `--bg-surface-elevated` | `#FFFFFF` | `#1E1E26` | Modais sólidos, popovers, dropdowns |
+| `--text-primary` | `#08080A` | `#F7F7F5` | Títulos, destaques e corpo principal |
+| `--text-secondary` | `#54545E` | `#A4A4AE` | Parágrafos de apoio e subtítulos |
+| `--text-muted` | `#74747E` | `#8A8A92` | Captions, datas, labels em caixa alta |
+| `--text-on-brand` | `#F7F7F5` | `#F7F7F5` | Texto sobre `#6C2BFF` ou gradientes roxos |
+| `--border-subtle` | `rgba(8, 8, 10, 0.08)` | `rgba(247, 247, 245, 0.09)` | Divisores, bordas padrão de cards |
+| `--border-strong` | `rgba(8, 8, 10, 0.16)` | `rgba(247, 247, 245, 0.18)` | Inputs, contornos enfatizados |
+| `--border-brand` | `rgba(108, 43, 255, 0.28)` | `rgba(138, 63, 252, 0.40)` | Bordas ativas, foco e cards destacados |
+| `--brand-primary` | `#6C2BFF` | `#6C2BFF` | CTA principal, acento estrutural |
+| `--brand-hover` | `#581EE6` | `#8A3FFC` | Estado `:hover` de ações primárias |
+| `--brand-accent` | `#8A3FFC` | `#8A3FFC` | Ícones de destaque, sublinhados, linhas diagonais |
+| `--brand-magenta` | `#C526FF` | `#C526FF` | Ponta de gradiente e micro-brilho |
+| `--brand-soft` | `rgba(108, 43, 255, 0.08)` | `rgba(108, 43, 255, 0.16)` | Fundos de pills, tags e ícones |
+| `--brand-lilac` | `#6C2BFF` | `#D9C7FF` | Texto/ícone em destaque suave sobre `--brand-soft` |
+| `--focus-ring` | `#6C2BFF` | `#D9C7FF` | Anel de foco acessível (`outline-offset: 2px`) |
+
+### 3.3 Gradientes & Atmosfera Luminosa
+- **Gradiente Assinatura (Seta & Destaque):**
+  ```css
+  --gradient-brand: linear-gradient(135deg, #C526FF 0%, #8A3FFC 45%, #6C2BFF 100%);
+  ```
+- **Gradiente Estratégico Escuro (Cards de impacto / Hero Dark / Posicionamento):**
+  ```css
+  --gradient-strategic-dark: linear-gradient(135deg, #08080A 0%, #17171C 45%, rgba(108, 43, 255, 0.42) 100%);
+  ```
+- **Glow Radial Ambiente (uso sutil atrás de Hero, Coverflow e CTA):**
+  - *Light Mode:* `radial-gradient(circle, rgba(108, 43, 255, 0.11) 0%, rgba(197, 38, 255, 0.05) 40%, transparent 72%)`
+  - *Dark Mode:* `radial-gradient(circle, rgba(108, 43, 255, 0.28) 0%, rgba(197, 38, 255, 0.14) 40%, transparent 72%)`
+- **Textura de Ruído (*Film Grain*):** Overlay SVG/PNG sutil sobre fundos escuros e gradientes estratégicos com opacidade entre `0.025` e `0.04` (`pointer-events: none`).
+
+---
+
+## 4. Diretrizes do Efeito *Liquid Glass* (com Toque Roxo Elevato)
+
+O acabamento *liquid glass* traduz modernidade, tecnologia e sofisticação tátil — **sempre infundido com um toque sutil do roxo da marca** (`#6C2BFF` / `#8A3FFC` / `#D9C7FF`) na refração e nas bordas especulares.
+
+### 4.1 Tokens *Liquid Glass*
+
+#### Modo Claro (`Light Glass`)
+```css
+--glass-bg: linear-gradient(
+  135deg,
+  rgba(255, 255, 255, 0.76) 0%,
+  rgba(247, 247, 245, 0.58) 58%,
+  rgba(217, 199, 255, 0.26) 100%
+);
+--glass-bg-strong: linear-gradient(
+  135deg,
+  rgba(255, 255, 255, 0.88) 0%,
+  rgba(247, 247, 245, 0.74) 60%,
+  rgba(217, 199, 255, 0.34) 100%
+);
+--glass-border: rgba(108, 43, 255, 0.16);
+--glass-border-hover: rgba(108, 43, 255, 0.36);
+--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.90),
+                   inset 0 -1px 0 rgba(108, 43, 255, 0.08);
+--glass-shadow: 0 12px 32px -12px rgba(23, 23, 28, 0.10),
+                0 4px 16px -4px rgba(108, 43, 255, 0.10);
+--glass-blur: blur(18px) saturate(165%);
+```
+
+#### Modo Escuro (`Dark Glass`)
+```css
+--glass-bg: linear-gradient(
+  135deg,
+  rgba(23, 23, 28, 0.70) 0%,
+  rgba(17, 17, 21, 0.52) 58%,
+  rgba(108, 43, 255, 0.16) 100%
+);
+--glass-bg-strong: linear-gradient(
+  135deg,
+  rgba(23, 23, 28, 0.86) 0%,
+  rgba(17, 17, 21, 0.76) 60%,
+  rgba(138, 63, 252, 0.20) 100%
+);
+--glass-border: rgba(217, 199, 255, 0.15);
+--glass-border-hover: rgba(138, 63, 252, 0.48);
+--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                   inset 0 0 24px rgba(108, 43, 255, 0.08);
+--glass-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.65),
+                0 0 28px -10px rgba(108, 43, 255, 0.28);
+--glass-blur: blur(20px) saturate(175%);
+```
+
+### 4.2 Regras de Uso & Performance do *Liquid Glass*
+- **Brilho Especular Direcional:** Em componentes de destaque (navbar, botão primário secundário *glass*, controles do carrossel e cards KPI), incluir um filete luminoso superior (`1px` inset) e, no `:hover`, um leve deslocamento de brilho diagonal a `45°` remetendo à seta da marca.
+- **Onde APLICAR:**
+  1. Navbar flutuante fixa ao rolar (*sticky pill/bar*).
+  2. Botão de alternância de tema (Light/Dark) e badges/eyebrows de destaque.
+  3. Controles de navegação, indicadores de formato (`9:16` / `16:9`), botão Play e backdrop do **Modal de Vídeos**.
+  4. Cards flutuantes de KPI/prova social sobre imagens ou glows sutis.
+  5. Botões secundários sobre fotografia ou superfícies com gradiente.
+- **Onde EVITAR:**
+  - Não aplicar `backdrop-filter` em blocos longos de texto contínuo ou em dezenas de cards empilhados simultaneamente (compromete legibilidade e FPS em celulares).
+  - Nunca empilhar mais de 2 camadas de *liquid glass* visíveis uma sobre a outra.
+- **Degradação Graciosa:** Em `@media (prefers-reduced-transparency: reduce)` ou navegadores sem suporte a `backdrop-filter`, utilizar `--bg-surface-elevated` com 94% de opacidade mantendo borda roxa sutil.
+
+---
+
+## 5. Tipografia
+
+Seguindo rigorosamente a hierarquia e a diretriz *"Tipografia menor, mais sofisticada, com respiro"* do Moodboard:
+
+### 5.1 Famílias Tipográficas (Google Fonts / `next/font/google`)
+
+| Papel | Fonte | Pesos | Uso Principal |
+| :--- | :--- | :--- | :--- |
+| **Display & Títulos** | `Space Grotesk` | `500`, `600`, `700` | H1–H4, KPIs numéricos (`+60`, `+420%`, `6x`), destaques |
+| **Corpo & UI** | `Inter` | `400`, `500`, `600` | Parágrafos, descrições, botões, formulários, navegação |
+| **Apoio Editorial & Labels** | `Sora` | `400`, `500`, `600` | Eyebrows/overlines em caixa alta, tags técnicas, subtítulos curtos |
+| **Alternativa Neutra** | `Manrope` | `400`, `500`, `600` | Alternativa/fallback neutro para tabelas ou micro-copy |
+
+### 5.2 Escala Tipográfica Fluida (Refinada & Responsiva)
+
+| Nível | Família | Mobile (`360–430px`) | Notebook (`1280–1440px`) | Line-Height | Letter-Spacing | Peso |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Display / H1 (Hero)** | Space Grotesk | `2.125rem` (`34px`) | `3.25rem` (`52px`) — máx `3.75rem` (`60px`) | `1.06` | `-0.03em` | `600`/`700` |
+| **H2 (Título de Seção)** | Space Grotesk | `2.75rem` (`44px`) | `4.25rem`–`4.75rem` (`68px`–`76px`) | `0.98`–`1.02` | `+0.08em` a `+0.12em` (UPPERCASE) | `700` |
+| **H3 (Subseção / Card)** | Space Grotesk | `1.1875rem` (`19px`) | `1.25rem`–`1.35rem` (`20px`–`22px`) | `1.2` | `-0.02em` | `600`/`700` |
+| **KPI / Métrica** | Space Grotesk | `2.25rem` (`36px`) | `3.5rem` (`56px`) | `1.0` | `-0.03em` | `600` |
+| **Lead / Subtítulo** | Inter | `0.875rem` (`14px`) | `0.9375rem`–`1rem` (`15px`–`16px`) | `1.55` | `+0.01em` | `400`/`500` |
+| **Body (Padrão)** | Inter | `0.875rem` (`14px`) | `1rem` (`16px`) | `1.65` | `0` | `400` |
+| **Body Small** | Inter | `0.8125rem` (`13px`) | `0.875rem` (`14px`) | `1.55` | `0` | `400`/`500` |
+| **Eyebrow / Overline** | Sora | `0.6875rem` (`11px`) | `0.75rem` (`12px`) | `1.3` | `+0.18em` (UPPERCASE) | `500` |
+| **Botão / CTA** | Inter | `0.875rem` (`14px`) | `0.9375rem` (`15px`) | `1.0` | `-0.01em` | `500`/`600` |
+
+> **Regra de Hierarquia Visual de Cabeçalhos de Seção:** O título H2 em caixa alta deve ter escala monumental e *letter-spacing* expandido (`0.08em` a `0.12em`), de modo que sua extensão horizontal/largura de texto seja visualmente predominante em relação ao subtítulo abaixo. O subtítulo atua de forma discreta, elegante e refinada.
+>
+> **Regra de Legibilidade:** Largura máxima de blocos de texto corrido limitada a `58ch`–`65ch`. Números de métricas devem usar `font-variant-numeric: tabular-nums`.
+
+### 5.3 Biblioteca Oficial de Ícones
+- O projeto adota **`react-icons`** (`react-icons/fi`, `react-icons/fa6`, etc.) como a fonte única e padrão de ícones para microinterações, botões, redes sociais e navegação.
+- Ícones de marca customizados da Elevato (como o símbolo da seta `↗` no gradiente oficial) residem como SVGs vetoriais puros em `public/img/marca/` (`icone setinha.svg`).
+
+---
+
+## 6. Espaçamentos, Bordas, Sombras & Elementos Gráficos
+
+### 6.1 Sistema de Espaçamento (Base `4px` / `0.25rem`)
+- **Container horizontal:** `max-width: 1240px` (centralizado).
+  - Padding lateral Mobile (`< 640px`): `20px` (`px-5`).
+  - Padding lateral Tablet (`640px–1023px`): `32px` (`px-8`).
+  - Padding lateral Notebook (`≥ 1024px`): `40px` (`px-10`).
+- **Ritmo vertical entre seções (`section padding-y`):**
+  - Mobile: `64px` a `80px` (`py-16` a `py-20`).
+  - Notebook: `96px` a `120px` (`py-24` a `py-[120px]`).
+- **Gaps internos:**
+  - Cabeçalho de seção → conteúdo: `32px` (Mobile) / `48px`–`56px` (Notebook).
+  - Grid de cards: `16px`–`20px` (Mobile) / `24px`–`28px` (Notebook).
+  - Padding interno de cards: `20px`–`24px` (Mobile) / `28px`–`32px` (Notebook).
+
+### 6.2 Raios de Borda (*Border Radius*)
+Combinação de rigor geométrico com suavidade moderna inspirada nas curvas da logo Elevato:
+- `--radius-xs`: `6px` (tags retangulares, cantoneiras)
+- `--radius-sm`: `10px` (inputs, botões pequenos)
+- `--radius-md`: `14px` (botões padrão, thumbnails compactos)
+- `--radius-lg`: `20px` (cards principais, slides de vídeo)
+- `--radius-xl`: `24px` (modais, blocos de destaque, containers CTA)
+- `--radius-pill`: `9999px` (eyebrows, pills de filtro, navbar flutuante, toggle de tema)
+
+### 6.3 Elevação & Sombras
+- **Light Mode:** Sombras extremamente limpas e difusas (`rgba(23, 23, 28, 0.06)` a `0.10`), somadas a um toque sutil de roxo (`rgba(108, 43, 255, 0.12)`) apenas em estados `:hover` ou cards selecionados.
+- **Dark Mode:** Profundidade via contraste de superfície (`#08080A` → `#111115` → `#17171C`) + bordas iluminadas (`1px`) + halos roxos controlados (`0 0 36px -12px rgba(108, 43, 255, 0.35)`).
+
+### 6.4 Vocabulário Gráfico Oficial (9 Elementos do Moodboard)
+1. **Seta Principal (`↗`):** Presente em CTAs primários (com micro-translação `translate(2px, -2px)` no hover), assinatura de marca e indicadores de link externo/case.
+2. **Linha Diagonal (`45°`):** Fios finos (`1px`–`1.5px`) em `#6C2BFF` ou gradiente da marca atuando como divisores dinâmicos ou acentos em cards de case/serviço.
+3. **Fragmentos de Seta (`⌝`):** Cantoneiras sutis em 2 cantos opostos de containers estratégicos (ex.: vídeo ativo, case em destaque, selos).
+4. **Interseções (`×`):** Marcadores geométricos finos em pontos de encontro de grids editoriais (opacidade `12%`–`25%`).
+5. **Quadros e Destaque (`□`):** Molduras finas `1px` para enquadrar dados, labels de seção ou métricas secundárias.
+6. **Grid Modular (`⋮⋮⋮`):** Padrão de pontos discretos (`dot-grid`, `24px × 24px`, opacidade `8%`–`14%`) como plano de fundo técnico em seções como `OndeChegamos` e `Resultados`.
+7. **Arcos e Movimento (`╭`):** Arcos circulares/orbitais ultrafinos com brilho roxo nas bordas (inspirados no topo do Moodboard e `Logo 1 cor e fundo.png`), usados no `Hero`, `OndeChegamos` e `CTA`.
+8. **Glow e Textura:** Esferas difusas roxo/magenta em baixa opacidade combinadas a *grain* leve em áreas escuras.
+9. **Degradês Estratégicos:** Aplicados pontualmente em blocos de alto impacto (`Resultados`, `Posicionamento`, `CTA`) e sobreposições de mídia.
+
+---
+
+## 7. Sistema de Tema Automático (Baseado no Horário)
+
+### 7.1 Regra Horária Predefinida
+A landing page define automaticamente o tema conforme o **horário local do dispositivo do visitante**:
+
+| Faixa Horária (Local) | Tema Predefinido | Atributo/Classe Raiz | Atmosfera |
+| :--- | :--- | :--- | :--- |
+| **`06:00` às `17:59`** | **Modo Claro (`light`)** | `data-theme="light"` | Editorial luminoso em `#F7F7F5` com acentos `#6C2BFF` e *Light Glass* |
+| **`18:00` às `05:59`** | **Modo Escuro (`dark`)** | `data-theme="dark"` (`.dark`) | Sofisticação noturna em `#08080A` com halos `#8A3FFC`/`#C526FF` e *Dark Glass* |
+
+### 7.2 Comportamento Técnico & UX
+1. **Zero Flash (Anti-FOUC):** Um script inline leve executado antes da renderização no `<head>` lê o horário local (`new Date().getHours()`) — ou a preferência manual válida — e aplica o tema imediatamente no `<html>` antes do primeiro *paint*.
+2. **Controle Manual (Override):** A navbar oferece um botão compacto em *liquid glass* (ícone Sol / Lua com tooltip claro) permitindo que o usuário alterne livremente entre Claro e Escuro a qualquer momento.
+3. **Política de Persistência Inteligente:**
+   - Se o usuário **não** clicar no toggle, o tema sempre segue a regra automática (`06:00–17:59` Claro / `18:00–05:59` Escuro).
+   - Se o usuário alternar manualmente, salvar a escolha junto ao período atual (`day` ou `night`) no `localStorage`. Ao virar para o próximo período (às `06:00` ou às `18:00`), o override expira suavemente e o modo automático volta a atuar (mantendo a proposta viva sem ignorar a escolha da sessão atual).
+4. **Transição Suave:** Mudanças manuais de tema aplicam transição curta (`220ms ease`) em cores de fundo, texto e bordas — nunca na carga inicial da página.
+5. **Coerência Visual em Mídia:** Fotografias e thumbnails de vídeo mantêm suas cores naturais em ambos os temas; apenas overlays de legibilidade, molduras e badges *liquid glass* adaptam sua opacidade/contraste.
+
+---
+
+## 8. Responsividade (100% Responsivo — Prioridade Notebooks & Celulares)
+
+O projeto adota estratégia **Mobile-First**, garantindo **100% de responsividade em todas as larguras de tela**, com validação e refinamento prioritário para os dois perfis dominantes de acesso: **Celulares (Mobile)** e **Notebooks (Laptops)**.
+
+### 8.1 Matriz de Breakpoints (Alinhada ao Tailwind CSS v4)
+
+| Faixa | Breakpoint | Dispositivo Alvo | Prioridade | Grid / Colunas | Container & Margens |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Base** | `320px – 639px` | **Celulares (foco `360px`–`430px`)** | **Prioridade Máxima** | 1 col (ou 2 cols compactas em KPIs) | `100%`, padding `20px` |
+| **`sm`** | `≥ 640px` | Mobile Landscape / Phablets | Suporte total | 2 cols | `100%`, padding `24px` |
+| **`md`** | `≥ 768px` | Tablets (iPad retrato) | Suporte total | 2 cols | `100%`, padding `32px` |
+| **`lg`** | `≥ 1024px` | Tablets paisagem / Notebooks compactos | Alta | 12 cols | `max-w-[1024px]`, padding `32px` |
+| **`xl`** | `≥ 1280px` | **Notebooks padrão (`1280×720`, `1366×768`, `1440×900`)** | **Prioridade Máxima** | 12 cols | `max-w-[1240px]`, padding `40px` |
+| **`2xl`** | `≥ 1536px` | Monitores Desktop / Ultrawide | Suporte total | 12 cols (centralizado) | `max-w-[1280px]` (evita esticamento) |
+
+### 8.2 Regras Específicas — Prioridade 1: Celulares (Mobile `360px–430px`)
+- **Zero Overflow Horizontal:** Aplicar `overflow-x: clip` no container raiz; elementos decorativos (glows, arcos, diagonais) confinados dentro de wrappers com `overflow-hidden`.
+- **Ergonomia de Toque (*Touch Targets*):** Todos os botões, links de menu, setas do carrossel, cards clicáveis e botão fechar do modal devem ter área clicável mínima de `44×44px`.
+- **Header & Navegação Mobile:** Barra fixa fina (`60px` de altura) em *liquid glass* contendo Logo (esquerda) + Toggle de Tema + Botão Menu (direita). Drawer/overlay fullscreen limpo em *liquid glass* forte com links grandes, divisor diagonal e CTA de conversão no alcance do polegar.
+- **Ritmo de Leitura & Densidade:** Seções empilhadas verticalmente com títulos claros, badges concisos e cards sem excesso de texto visível simultaneamente.
+- **Interação Tátil em Carrosséis & Galerias:** Suporte nativo a gesto de arraste (*swipe*), inércia suave e indicadores visuais de posição (*dots/barra de progresso*).
+- **Modal de Vídeo Mobile:** Ocupa até `100dvh` (`dvh` para respeitar barra dinâmica do Safari/Chrome móvel). Vídeos `9:16` preenchem de forma imersiva em retrato; vídeos `16:9` centralizam com área segura para controles e botão fechar de fácil alcance.
+
+### 8.3 Regras Específicas — Prioridade 2: Notebooks (`1280×720`, `1366×768`, `1440×900`)
+- **Disciplina *Above the Fold* (Altura Útil `620px–780px`):** O `Hero` NÃO pode exceder `100svh` nem empurrar os CTAs para fora da primeira dobra em notebooks de `768px` de altura. Usar `min-h-[calc(100svh-80px)]` com alinhamento equilibrado e espaçamento vertical proporcional à altura (`clamp()`).
+- **Conforto de Leitura & Respiro:** Manter `max-w-[1240px]` para que as 12 colunas conservem proporção editorial elegante sem linhas intermináveis nem excesso de compressão.
+- **Navbar Desktop/Notebook:** Barra flutuante centralizada em *liquid glass* (`height: 64px`–`68px`) contendo: Logo Horizontal (esquerda) · Links de navegação diretos (centro) · Toggle de Tema + CTA primário com seta `↗` (direita).
+- **Interatividade de Ponteiro:** Estados `:hover` refinados (elevação sutil `-2px` a `-4px`, realce de borda roxa, animação da seta `↗`, pausa automática do coverflow ao passar o mouse).
+- **Modal de Vídeo em Notebook:** Limitado a `max-h-[86vh]` e `max-w-[90vw]`, ajustando automaticamente a caixa do player para `9:16` (retrato centralizado com proporção vertical confortável) ou `16:9` (widescreen cinematográfico) sem barra de rolagem interna.
+
+---
+
+## 9. Arquitetura de Seções da Landing Page (Ordem Obrigatória)
+
+A página segue rigorosamente a sequência abaixo, construindo uma jornada de **impacto → prova audiovisual → oferta → dados → autoridade humana → alcance → portfólio → validação social → manifesto → conversão**.
+
+> **Navegação Fixa (Header):** Flutuante em *liquid glass*, transparente/integrada no topo e com blur + borda roxa sutil ao rolar. Links rápidos para as âncoras principais (`Vídeos`, `Serviços`, `Resultados`, `Sobre`, `Portfólio`, `Contato`), toggle de tema e CTA primário.
+
+---
+
+### Seção 1 — `Hero`
+- **Objetivo:** Capturar atenção imediata, comunicar o posicionamento da **Elevato Estratégia** e conduzir à ação principal ou exploração do portfólio.
+- **Atmosfera & Elementos Visuais:**
+  - Fundo com arco orbital fino luminoso (`╭`), glow roxo/magenta sutil posicionado assimetricamente e linha diagonal `45°` de acento.
+  - Eyebrow em *liquid glass* (`ESTRATÉGIA · PESSOAS · IDEIAS · RESULTADOS`) com ponto luminoso em `#6C2BFF`.
+  - Headline principal em `Space Grotesk` (ex.: *"Estratégia que move marcas adiante."*) com destaque cromático pontual em `#6C2BFF`/`#8A3FFC` ou gradiente da marca em apenas 1–2 palavras-chave.
+  - Subtítulo conciso em `Inter` explicando a atuação integrada (estratégia, conteúdo, audiovisual, design e performance).
+  - Par de CTAs: **CTA Primário** sólido `#6C2BFF` com seta `↗` animada + **CTA Secundário** em *liquid glass* com borda roxa sutil.
+  - Composição visual editorial de apoio (retrato/cena real estratégica ou composição com fragmentos de seta `⌝` + micro-card flutuante em *liquid glass* com KPI-síntese).
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Grid assimétrico 12 colunas (7 cols texto/CTA + 5 cols composição visual editorial), garantindo visibilidade integral *above the fold* em `1366×768`.
+  - *Mobile:* Empilhamento limpo (Eyebrow → Headline → Subtítulo → CTAs em largura confortável → Composição visual compacta), sem sobreposição excessiva.
+
+---
+
+### Seção 2 — `Videos` *(Carrossel Coverflow + Modal)*
+- **Objetivo:** Exibir imediatamente a força audiovisual, criativa e estratégica da agência (Reels, campanhas, bastidores, filmes institucionais e cases em movimento).
+- **Especificação do Carrossel Coverflow:**
+  - **Estética Coverflow 3D/Profundidade:** Slide central em destaque (`scale: 1`, `opacity: 1`, borda roxa iluminada, sombra com halo suave); slides adjacentes recuados com escala reduzida (`~0.82`–`0.88`), leve rotação em perspectiva (`rotateY`) e opacidade suave (`~0.55`–`0.72`).
+  - **Autoplay Inteligente:** Avanço automático suave (intervalo recomendado `4.5s`–`5.5s`) com indicador de progresso discreto. **Pausa automaticamente** ao: (1) hover do mouse, (2) foco de teclado, (3) arraste/interação tátil, (4) abertura do modal ou (5) aba em segundo plano (`visibilitychange`) / `prefers-reduced-motion`.
+  - **Suporte Híbrido a Formatos `9:16` e `16:9`:**
+    - Cada item declara explicitamente seu `aspectRatio: '9:16' | '16:9'`.
+    - **Consistência de Altura no Palco (Zero Layout Shift):** Todos os slides compartilham uma **altura máxima de palco harmonizada** — itens `9:16` assumem largura vertical proporcional (ex.: `~270×480px` no notebook) enquanto itens `16:9` assumem largura horizontal proporcional dentro de uma moldura elegante centralizada (ex.: `~560×315px` ou `~640×360px` centralizada verticalmente na mesma altura de pista), evitando saltos bruscos de altura na página ao alternar entre um vídeo vertical e um horizontal.
+    - Badge discreta em *liquid glass* no canto superior indicando categoria/formato (ex.: `Reels · 9:16` ou `Filme · 16:9`) + botão Play circular em *liquid glass* com destaque roxo no centro do card ativo.
+    - Suporte opcional a preview silencioso em loop no slide central ativo (ou thumbnail de alta resolução com carregamento *lazy* para performance).
+  - **Abertura em Modal Cinematográfico:**
+    - Clicar no vídeo central (ou no botão Play) abre um **Modal sobreposto** com backdrop escuro translúcido em *liquid glass* (`rgba(8, 8, 10, 0.84)` + `blur(20px)`).
+    - O player no modal adapta seu container fielmente ao formato do vídeo (`aspect-[9/16]` para verticais com altura limitada a `85vh`/`88dvh`; `aspect-[16/9]` para horizontais com largura até `min(1040px, 92vw)`).
+    - Controles completos: play/pause, áudio ativo ao abrir (iniciado por gesto do usuário), barra de progresso, título/cliente do projeto, botões Anterior/Próximo em *liquid glass* para navegar pelos vídeos sem sair do modal, e botão Fechar (`×`) + tecla `ESC` + clique fora para encerrar.
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Visão simultânea do card ativo + 1 a 2 cards laterais de cada lado + setas laterais flutuantes em *liquid glass*.
+  - *Mobile:* Card central dominante (`~78%–84%` da largura) com *peek* visível dos vizinhos laterais indicando continuidade, swipe fluido com snap central e controles compactos abaixo.
+
+---
+
+### Seção 3 — `Servicos`
+- **Objetivo:** Apresentar com clareza as 5 frentes de atuação integrada da Elevato (Elevato Base, Elevato Movimento, Elevato Pulso, Elevato Rota e Elevato Tecnologia) em um formato clean, escaneável e altamente comercial inspirado em planos verticais.
+- **Direção Visual:**
+  - Cabeçalho centralizado com H2 monumental e expandido (`SERVIÇOS`) sobreposto a subtítulo conciso e refinado (`Conheça nossas soluções`), com a largura do título predominando horizontalmente.
+  - Cards verticais no estilo planos de assinatura: placeholder de imagem horizontal (`16:10`) com ícone limpo centralizado, título em roxo da marca, indicador sutil `★ Carro-chefe` no `Elevato Pulso`, descrição de 2–3 linhas justificada (`text-justify`), lista vertical de serviços com ícones vetoriais monocromáticos (sem fundo circular) e botão de ação personalizado (`Quero o Elevato... ↗`) fixado na base do card.
+  - Ordem alfabética dos títulos: **Elevato Base** → **Elevato Movimento** → **Elevato Pulso** → **Elevato Rota** → **Elevato Tecnologia**.
+  - Destaque sutil e eficiente no **Elevato Pulso**: gradiente suave de fundo, borda e sombra difusa em roxo Elevato, e leve projeção vertical em telas grandes, sem sobrecarregar a composição.
+- **Adaptação Notebook vs. Mobile:**
+  - *Telas maiores e desktops (`lg ≥ 1024px`):* Carrossel exibindo 3 cards por vez com setas de navegação laterais e indicadores visuais.
+  - *Tablets (`sm` a `md`):* Exibição de 2 cards por vez com navegação suave por setas e toque.
+  - *Mobile (`< 640px`):* Carrossel de 1 card por vez (`snap-center`), swipe nativo touch e indicadores interativos de bolinhas abaixo (sem botões de prev/next), inicializado diretamente no card do **Elevato Pulso**.
+
+---
+
+### Seção 4 — `Resultados`
+- **Objetivo:** Provar capacidade de entrega com números reais e impacto mensurável (ex.: `+60 marcas atendidas`, `+420% crescimento médio`, `+200% crescimento`, `6x mais leads` — referência direta ao Moodboard).
+- **Direção Visual:**
+  - Seção de **alto impacto visual** inspirada nos cards roxo/escuro do Moodboard (`+60` / `+420%` e `Case: Da visão ao resultado`).
+  - Pode adotar faixa de contraste estratégico (superfície com degradê roxo controlado ou cards com *dot grid* modular + glow sutil + painéis *liquid glass* para métricas secundárias).
+  - Números grandes em `Space Grotesk` (`tabular-nums`) acompanhados de rótulos curtos em `Inter` e uma linha fina horizontal/diagonal separadora.
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Linha de 4 métricas principais (ou layout 2×2 com bloco narrativo editorial ao lado).
+  - *Mobile:* Grid `2×2` bem espaçado com números escalados com precisão (`32px`–`36px`) para evitar quebras desarmônicas.
+
+---
+
+### Seção 5 — `Sobre`
+- **Objetivo:** Humanizar a marca, apresentar a história, liderança/equipe e filosofia da Elevato (*"Pessoas movem estratégia."* / *"Estratégia na prática."*).
+- **Direção Visual:**
+  - **Fotografia real de pessoas como protagonista** (diretriz central do Moodboard): foto editorial de alta qualidade da equipe/fundadores em ação, enquadrada com cantoneiras de fragmento de seta (`⌝`) e selo flutuante em *liquid glass*.
+  - Texto narrativo enxuto e direto sobre método (`PESSOAS · PROCESSOS · RESULTADOS`), valores e atendimento próximo.
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Layout editorial 2 colunas (6 cols fotografia editorial + 6 cols narrativa e pilares).
+  - *Mobile:* Fotografia em destaque com proporção controlada (`4:3` ou `4:5`) seguida do texto e pilares em lista limpa.
+
+---
+
+### Seção 6 — `OndeChegamos`
+- **Objetivo:** Demonstrar alcance geográfico, expansão, setores atendidos e amplitude de impacto da agência (*"Mais longe sempre."*).
+- **Direção Visual:**
+  - Estética tecnológica e orbital inspirada nos **arcos de movimento (`╭`)**, **grid modular de pontos (`⋮⋮⋮`)** e **interseções (`×`)** do Moodboard.
+  - Visualização limpa de presença/alcance (ex.: origem em Vitória/ES conectando-se a clientes/estados/países ou segmentos atendidos por meio de arcos luminosos sutis e pontos pulsantes em `#6C2BFF`/`#C526FF`), acompanhada de cards/pills em *liquid glass* com cidades, regiões ou verticais de mercado.
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Composição panorâmica (visualização orbital/geográfica à esquerda ou central + cards de alcance/segmentos integrados).
+  - *Mobile:* Visualização simplificada e proporcional no topo + lista organizada em pills/grid 2 colunas de regiões/setores sem poluição visual.
+
+---
+
+### Seção 7 — `Portfolio`
+- **Objetivo:** Apresentar cases selecionados de branding, redes sociais, campanhas, design e web, conectando **visão → execução → resultado**.
+- **Direção Visual:**
+  - Filtros de categoria opcionais em pills *liquid glass* (ex.: `Todos`, `Estratégia`, `Branding`, `Social & Conteúdo`, `Performance`, `Web`).
+  - Cards editoriais inspirados no card *"Case: Da visão ao resultado"* do Moodboard: imagem de capa de alto impacto (com corte diagonal sutil ou overlay suave no hover), tag de segmento, título do case, resumo de 1 linha e micro-métrica de resultado (ex.: `+200% crescimento`, `6x mais leads`) + seta `↗`.
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Grid 2 ou 3 colunas (ou Bento 2+3) com amplo respiro e hover elegante (zoom sutil `1.03` na imagem + borda roxa).
+  - *Mobile:* 1 coluna vertical (ou carrossel horizontal opcional com snap) mantendo imagens nítidas em `16:10` ou `4:3` e leitura imediata.
+
+---
+
+### Seção 8 — `Depoimentos`
+- **Objetivo:** Validar autoridade e relacionamento por meio de relatos autênticos de clientes (*"Parceria para ir mais longe."*).
+- **Direção Visual:**
+  - Cards refinados com aspas geométricas sutis em `#6C2BFF`, texto do depoimento em `Inter` com ótimo `line-height`, foto real/avatar do cliente, nome, cargo e empresa.
+  - Superfície elevada limpa (com variante *liquid glass* sutil para o depoimento em destaque), evitando poluição visual com estrelas exageradas.
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Grid 3 colunas equilibrado ou carrossel suave horizontal de 2–3 cards visíveis.
+  - *Mobile:* Carrossel tátil com swipe suave (1 card por vez + *peek* lateral) ou pilha limpa de destaques com paginação clara.
+
+---
+
+### Seção 9 — `Posicionamento`
+- **Objetivo:** Consolidar o manifesto estratégico da Elevato — o porquê da agência existir e o que separa marcas comuns de **marcas em movimento**.
+- **Direção Visual:**
+  - Bloco editorial de grande impacto estético e contraste (inspirado nas peças escuras com a seta/X roxo monumental e frases curtas do Moodboard: *"Transformar marcas. Impulsionar pessoas."* / *"Mais estratégia. Mais conquistas."*).
+  - Composição tipográfica forte com afirmações curtas contrastadas (ex.: 3 a 4 princípios de posicionamento em linhas numeradas ou colunas limpas) sobre fundo escuro com textura *grain* e forma geométrica da seta em baixa opacidade ao fundo.
+  - No Light Mode, esta seção funciona intencionalmente como um **bloco de respiro/contraste escuro** (cumprindo a diretriz do Moodboard: *"Alternar entre fundos claros e escuros"*), ou com cartão monolítico escuro centralizado.
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Composição editorial ampla (headline manifesto à esquerda + pilares numerados com divisores finos à direita).
+  - *Mobile:* Manifesto empilhado com excelente contraste, divisores limpos e espaçamento confortável.
+
+---
+
+### Seção 10 — `CTA`
+- **Objetivo:** Converter o visitante interessado em lead qualificado (agendamento de diagnóstico estratégico / conversa via WhatsApp ou formulário objetivo).
+- **Direção Visual:**
+  - Container destacado (`rounded-3xl`) com degradê estratégico controlado (`#08080A` / `#17171C` com iluminação radial `#6C2BFF` → `#C526FF`), arco luminoso sutil e acabamento *liquid glass* no card interno ou botões.
+  - Headline direta e convidativa (ex.: *"Pronto para levar sua marca mais longe?"*), subtítulo curto quebrando fricção e ação clara (botão primário de alta conversão com seta `↗` + canal direto secundário).
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Card amplo horizontalizado ou centralizado (`max-w-[1080px]`) com padding generoso (`p-12`–`p-16`).
+  - *Mobile:* Card compacto (`p-7`–`p-8`), botão principal em largura total (`w-full`) para fácil toque.
+
+---
+
+### Seção 11 — `Footer`
+- **Objetivo:** Encerramento institucional sólido, navegação secundária, contatos, redes sociais e identidade legal.
+- **Direção Visual:**
+  - Linha divisória fina no topo (`1px`), layout limpo e organizado em colunas.
+  - Coluna de marca: Logo oficial Elevato + tagline *"Estratégia que move marcas adiante."* + links sociais com ícones minimalistas.
+  - Colunas de navegação rápida (seções da página), Serviços principais e Contato/Localização (Vitória – ES, e-mail, WhatsApp).
+  - Barra inferior minimalista com direitos autorais (`© Elevato Estratégia`), indicação sutil de tema/topo (`↑`) e assinatura discreta.
+- **Adaptação Notebook vs. Mobile:**
+  - *Notebook:* Grid 4 colunas bem distribuído com amplo respiro.
+  - *Mobile:* Empilhamento limpo em 1 coluna (ou 2 colunas para listas curtas de links), sem esmagar informações de contato.
+
+---
+
+## 10. Motion, Microinterações & Acessibilidade
+
+### 10.1 Diretrizes de Movimento
+- **Curva padrão Elevato:** `cubic-bezier(0.22, 1, 0.36, 1)` (arranque preciso, desaceleração elegante — transmite direção e controle).
+- **Direcionalidade:** Entradas sutis com micro-deslocamento vertical (`12px`–`20px`) ou diagonal suave (`↗` em botões/setas), duração entre `220ms` (microinterações) e `600ms` (revelação de seções).
+- **Seta viva (`↗`):** Em botões e cards clicáveis, o ícone da seta executa um leve deslocamento de `translate(3px, -3px)` no hover.
+- **Acessibilidade de Movimento:** Respeitar integralmente `@media (prefers-reduced-motion: reduce)` — desativando autoplay do carrossel, rotações 3D e transições longas.
+
+### 10.2 Checklist de Qualidade & Acessibilidade
+- [ ] Contraste mínimo **WCAG 2.1 AA** (`≥ 4.5:1` texto normal, `≥ 3:1` texto grande/UI) validado tanto em **Light Mode** quanto em **Dark Mode**.
+- [ ] Tema automático funcional sem flash visual (`06:00–17:59` Light / `18:00–05:59` Dark) + toggle manual acessível via teclado.
+- [ ] Semântica HTML5 correta (`header`, `main`, `section`, `footer`, hierarquia única de `h1` → `h2` → `h3`).
+- [ ] Modal de vídeos com *focus trap*, `aria-modal="true"`, fechamento via `ESC` e retorno de foco ao elemento acionador.
+- [ ] Validação visual obrigatória nas viewports prioritárias: **Mobile (`360px`, `390px`, `430px`)** e **Notebooks (`1280×720`, `1366×768`, `1440×900`)**, além de Tablet (`768px`) e Desktop amplo (`1920px`).
+
+---
+
+## 11. Diretrizes Anti-Vícios de IA (Estética Humana, Autoral e Profissional)
+
+Para assegurar que o design da landing page transpareça sofisticação humana, autoral e com padrão de estúdio de ponta, é expressamente proibido o uso de clichês e vícios recorrentes de interfaces geradas por IA:
+
+1. **PROIBIDO: Fundo em tudo e abuso de *liquid glass* sem função:**
+   - **O conteúdo e a tipografia devem respirar diretamente sobre o canvas da página.** Não encapsular todo texto, título ou elemento em caixas com fundo (`bg-surface`, `bg-surface-alt`, pills com fundo ou placas cinzas/brancas desnecessárias).
+   - O acabamento *liquid glass* deve ser reservado exclusivamente para elementos flutuantes reais com sobreposição (como a navbar fixa que rola por cima do conteúdo e modais de tela cheia).
+   - Textos de apoio, cabeçalhos, categorias, tags e listas devem viver naturalmente na página sem "tarjas" ou fundos artificiais.
+2. **PROIBIDO: Pontinho luminoso ("status dot" / bolinha decorativa) ao lado de subtítulos, badges ou eyebrows:**
+   - Não utilizar `h-1.5 w-1.5 rounded-full bg-brand` ou semelhantes grudados em textos de cabeçalho (`• SOBRE NÓS`, `• PORTFÓLIO`, `• FEEDS`).
+   - Se for um badge ou eyebrow, utilizar tipografia limpa, tracking expandido e caixa alta autossuficiente, sem ornamentos arbitrários.
+3. **PROIBIDO: Poluição com micro-ícones desnecessários:**
+   - Evitar colocar ícones pequenos forçados em cada botão de rádio, aba ou item de menu quando o texto por si só já comunica com clareza e elegância.
+4. **PROIBIDO: Texto descritivo explicativo óbvio sob seletores:**
+   - Não adicionar parágrafos redundantes abaixo de botões/filtros (ex.: "Clique aqui para alternar entre artes e projetos"). A interação deve ser autoevidente pelo design.
+5. **PROIBIDO: Overdoses de gradiente arco-íris, glows excessivos ou bordas iluminadas artificiais:**
+   - O uso da cor deve ser estrutural e pontual (foco, conversão e acento). Evitar fazer todo card parecer um painel sci-fi ou "Web3 template".
+6. **PROIBIDO: Emojis ou símbolos clichês de IA (✨, 🚀, 💡, ⚡) em títulos e CTAs:**
+   - A Elevato é uma agência de comunicação estratégica e posicionamento corporativo sério. Toda comunicação visual deve ser editorial, tipográfica e fundamentada.
+7. **Priorizar design editorial minimalista:**
+   - Respiro generoso (*whitespace*), alinhamento rigoroso, hierarquia tipográfica precisa com Space Grotesk e Inter, e protagonismo absoluto das peças e projetos reais da agência.

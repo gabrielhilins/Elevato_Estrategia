@@ -1,26 +1,306 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Paleta Base Oficial (Moodboard Elevato) */
+  --palette-black-deep: #08080a;
+  --palette-graphite: #17171c;
+  --palette-white-cold: #f7f7f5;
+  --palette-gray-ice: #e8e8ea;
+  --palette-gray-mid: #8a8a92;
+  --palette-purple: #6c2bff;
+  --palette-violet: #8a3ffc;
+  --palette-lilac: #d9c7ff;
+  --palette-magenta: #c526ff;
+
+  /* Tokens Semânticos — Light Mode (06:00–17:59) */
+  --bg-canvas: #f7f7f5;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #e8e8ea;
+  --bg-surface-elevated: #ffffff;
+
+  --text-primary: #08080a;
+  --text-secondary: #54545e;
+  --text-muted: #74747e;
+  --text-on-brand: #f7f7f5;
+
+  --border-subtle: rgba(8, 8, 10, 0.08);
+  --border-strong: rgba(8, 8, 10, 0.16);
+  --border-brand: rgba(108, 43, 255, 0.28);
+
+  --brand-primary: #6c2bff;
+  --brand-hover: #581ee6;
+  --brand-accent: #8a3ffc;
+  --brand-magenta: #c526ff;
+  --brand-soft: rgba(108, 43, 255, 0.08);
+  --brand-lilac: #6c2bff;
+  --focus-ring: #6c2bff;
+
+  /* Gradientes & Atmosfera */
+  --gradient-brand: linear-gradient(135deg, #c526ff 0%, #8a3ffc 45%, #6c2bff 100%);
+  --gradient-strategic-dark: linear-gradient(
+    135deg,
+    #08080a 0%,
+    #17171c 45%,
+    rgba(108, 43, 255, 0.42) 100%
+  );
+  --glow-ambient: radial-gradient(
+    circle,
+    rgba(108, 43, 255, 0.11) 0%,
+    rgba(197, 38, 255, 0.05) 40%,
+    transparent 72%
+  );
+
+  /* Liquid Glass — Light Glass */
+  --glass-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(247, 247, 245, 0.58) 58%,
+    rgba(217, 199, 255, 0.26) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(247, 247, 245, 0.74) 60%,
+    rgba(217, 199, 255, 0.34) 100%
+  );
+  --glass-border: rgba(108, 43, 255, 0.16);
+  --glass-border-hover: rgba(108, 43, 255, 0.36);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(108, 43, 255, 0.08);
+  --glass-shadow: 0 12px 32px -12px rgba(23, 23, 28, 0.1),
+    0 4px 16px -4px rgba(108, 43, 255, 0.1);
+  --glass-blur: blur(18px) saturate(165%);
+
+  /* Raios de Borda */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-elevato: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"],
+:root.dark {
+  /* Tokens Semânticos — Dark Mode (18:00–05:59) */
+  --bg-canvas: #08080a;
+  --bg-surface: #111115;
+  --bg-surface-alt: #17171c;
+  --bg-surface-elevated: #1e1e26;
+
+  --text-primary: #f7f7f5;
+  --text-secondary: #a4a4ae;
+  --text-muted: #8a8a92;
+  --text-on-brand: #f7f7f5;
+
+  --border-subtle: rgba(247, 247, 245, 0.09);
+  --border-strong: rgba(247, 247, 245, 0.18);
+  --border-brand: rgba(138, 63, 252, 0.4);
+
+  --brand-primary: #6c2bff;
+  --brand-hover: #8a3ffc;
+  --brand-accent: #8a3ffc;
+  --brand-magenta: #c526ff;
+  --brand-soft: rgba(108, 43, 255, 0.16);
+  --brand-lilac: #d9c7ff;
+  --focus-ring: #d9c7ff;
+
+  --glow-ambient: radial-gradient(
+    circle,
+    rgba(108, 43, 255, 0.28) 0%,
+    rgba(197, 38, 255, 0.14) 40%,
+    transparent 72%
+  );
+
+  /* Liquid Glass — Dark Glass */
+  --glass-bg: linear-gradient(
+    135deg,
+    rgba(23, 23, 28, 0.7) 0%,
+    rgba(17, 17, 21, 0.52) 58%,
+    rgba(108, 43, 255, 0.16) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    135deg,
+    rgba(23, 23, 28, 0.86) 0%,
+    rgba(17, 17, 21, 0.76) 60%,
+    rgba(138, 63, 252, 0.2) 100%
+  );
+  --glass-border: rgba(217, 199, 255, 0.15);
+  --glass-border-hover: rgba(138, 63, 252, 0.48);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 24px rgba(108, 43, 255, 0.08);
+  --glass-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.65),
+    0 0 28px -10px rgba(108, 43, 255, 0.28);
+  --glass-blur: blur(20px) saturate(175%);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-surface-elevated: var(--bg-surface-elevated);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-on-brand: var(--text-on-brand);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-brand: var(--border-brand);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-magenta: var(--brand-magenta);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-lilac: var(--brand-lilac);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-alt: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+html.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Troca de tema unificada via View Transitions API (elimina desalinhamento entre canvas, gradientes e seções) */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Foco acessível padrão Elevato */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Utilitários Liquid Glass */
+.liquid-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.liquid-glass-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* Grid modular de pontos (DESIGN.md 6.4) */
+.dot-grid {
+  background-image: radial-gradient(circle, var(--border-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes elevato-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-elevato-float {
+  animation: elevato-float 5.5s ease-in-out infinite;
+}
+
+.animate-elevato-float-delayed {
+  animation: elevato-float 6.5s ease-in-out 1.4s infinite;
+}
+
+/* Distâncias responsivas do Coverflow 3D (híbrido 9:16 e 16:9) */
+.coverflow-stage {
+  --cf-x1-portrait: 178px;
+  --cf-x2-portrait: 310px;
+  --cf-x1-landscape: 215px;
+  --cf-x2-landscape: 350px;
+}
+
+@media (min-width: 640px) {
+  .coverflow-stage {
+    --cf-x1-portrait: 226px;
+    --cf-x2-portrait: 400px;
+    --cf-x1-landscape: 310px;
+    --cf-x2-landscape: 495px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .coverflow-stage {
+    --cf-x1-portrait: 256px;
+    --cf-x2-portrait: 468px;
+    --cf-x1-landscape: 375px;
+    --cf-x2-landscape: 615px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .coverflow-stage {
+    --cf-x1-portrait: 274px;
+    --cf-x2-portrait: 506px;
+    --cf-x1-landscape: 410px;
+    --cf-x2-landscape: 670px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-strong {
+    background: color-mix(in srgb, var(--bg-surface-elevated) 94%, transparent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  .animate-elevato-float,
+  .animate-elevato-float-delayed {
+    animation: none;
+  }
 }
