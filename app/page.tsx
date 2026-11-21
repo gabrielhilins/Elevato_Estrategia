@@ -1,4 +1,4 @@
-import { Navbar } from "@/components/sections/Navbar";
+import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Videos } from "@/components/sections/Videos";
 import { Servicos } from "@/components/sections/Servicos";
@@ -10,7 +10,7 @@ import { Depoimentos } from "@/components/sections/Depoimentos";
 import { Posicionamento } from "@/components/sections/Posicionamento";
 import { CTA } from "@/components/sections/CTA";
 import { Fundadores } from "@/components/sections/Fundadores";
-import { Footer } from "@/components/sections/Footer";
+import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
   return (

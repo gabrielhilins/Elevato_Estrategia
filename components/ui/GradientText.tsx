@@ -11,6 +11,54 @@ const TAU = Math.PI * 2;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
+function buildGradientImage(
+  list: string[],
+  variant: Variant,
+  angle: number,
+  scale: number,
+  yoyo: boolean,
+  cycle: number,
+  px: number,
+  py: number,
+  pull: number
+): string {
+  if (variant === 'flow') {
+    const blobs = list.map((color, i) => {
+      const spin = cycle * TAU;
+      const rate = 0.55 + ((i * 0.618) % 1) * 0.5;
+      let x = 50 + 44 * Math.sin(spin * rate + i * 2.1);
+      let y = 50 + 40 * Math.sin(spin * (rate * 0.83 + 0.21) + i * 1.3);
+      if (i === 0) {
+        x += (px * 100 - x) * pull;
+        y += (py * 100 - y) * pull;
+      }
+      return `radial-gradient(ellipse ${(22 + 12 * scale).toFixed(1)}% ${(60 + 30 * scale).toFixed(1)}% at ${x.toFixed(2)}% ${y.toFixed(2)}%, ${color} 0%, transparent 100%)`;
+    });
+    return `${blobs.join(', ')}, linear-gradient(${angle}deg, ${list.join(', ')})`;
+  }
+
+  if (variant === 'conic') {
+    const sway = yoyo ? Math.sin(cycle * Math.PI) * 50 : cycle * 360;
+    const cx = 50 + (px * 100 - 50) * pull;
+    const cy = 260 + (py * 100 - 260) * pull;
+    return `repeating-conic-gradient(from ${(sway - 30).toFixed(2)}deg at ${cx.toFixed(2)}% ${cy.toFixed(2)}%, ${[...list, list[0]].map((color, i) => `${color} ${((i / list.length) * 60 * (3 / scale)).toFixed(2)}deg`).join(', ')})`;
+  }
+
+  const loop = [...list, list[0]];
+  const period = 100 * scale;
+  let offset: number;
+  if (yoyo) {
+    const swing = cycle % 2;
+    const t = swing < 1 ? swing : 2 - swing;
+    offset = (0.5 - Math.cos(Math.PI * t) / 2) * (period - 100);
+  } else {
+    offset = (cycle % 1) * period;
+  }
+  offset += (px - 0.5) * period * 0.5 * pull;
+  const stops = loop.map((color, i) => `${color} ${((i / (loop.length - 1)) * period - offset).toFixed(2)}%`);
+  return `repeating-linear-gradient(${angle}deg, ${stops.join(', ')})`;
+}
+
 export interface GradientTextProps {
   children: ReactNode;
   colors?: string[];
@@ -96,42 +144,18 @@ export default function GradientText({
     const paint = () => {
       const s = settingsRef.current;
       if (!s) return;
-      const list = s.colors;
       const cycle = state.time / s.speed;
-      let image: string;
-      if (s.variant === 'flow') {
-        const blobs = list.map((color, i) => {
-          const spin = cycle * TAU;
-          const rate = 0.55 + ((i * 0.618) % 1) * 0.5;
-          let x = 50 + 44 * Math.sin(spin * rate + i * 2.1);
-          let y = 50 + 40 * Math.sin(spin * (rate * 0.83 + 0.21) + i * 1.3);
-          if (i === 0) {
-            x += (state.px * 100 - x) * state.pull;
-            y += (state.py * 100 - y) * state.pull;
-          }
-          return `radial-gradient(ellipse ${(22 + 12 * s.scale).toFixed(1)}% ${(60 + 30 * s.scale).toFixed(1)}% at ${x.toFixed(2)}% ${y.toFixed(2)}%, ${color} 0%, transparent 100%)`;
-        });
-        image = `${blobs.join(', ')}, linear-gradient(${s.angle}deg, ${list.join(', ')})`;
-      } else if (s.variant === 'conic') {
-        const sway = s.yoyo ? Math.sin(cycle * Math.PI) * 50 : cycle * 360;
-        const cx = 50 + (state.px * 100 - 50) * state.pull;
-        const cy = 260 + (state.py * 100 - 260) * state.pull;
-        image = `repeating-conic-gradient(from ${(sway - 30).toFixed(2)}deg at ${cx.toFixed(2)}% ${cy.toFixed(2)}%, ${[...list, list[0]].map((color, i) => `${color} ${((i / list.length) * 60 * (3 / s.scale)).toFixed(2)}deg`).join(', ')})`;
-      } else {
-        const loop = [...list, list[0]];
-        const period = 100 * s.scale;
-        let offset: number;
-        if (s.yoyo) {
-          const swing = cycle % 2;
-          const t = swing < 1 ? swing : 2 - swing;
-          offset = (0.5 - Math.cos(Math.PI * t) / 2) * (period - 100);
-        } else {
-          offset = (cycle % 1) * period;
-        }
-        offset += (state.px - 0.5) * period * 0.5 * state.pull;
-        const stops = loop.map((color, i) => `${color} ${((i / (loop.length - 1)) * period - offset).toFixed(2)}%`);
-        image = `repeating-linear-gradient(${s.angle}deg, ${stops.join(', ')})`;
-      }
+      const image = buildGradientImage(
+        s.colors,
+        s.variant,
+        s.angle,
+        s.scale,
+        s.yoyo,
+        cycle,
+        state.px,
+        state.py,
+        state.pull
+      );
       root.style.setProperty('--gt-gradient', image);
     };
 
@@ -212,14 +236,27 @@ export default function GradientText({
     };
   }, []);
 
-  const loop = [...palette, palette[0]];
+  const resolvedVariant: Variant = VARIANTS.includes(variant) ? variant : 'linear';
+  const resolvedAngle = direction ? (ANGLES[direction] ?? angle) : angle;
+  const resolvedScale = clamp(scale, 1, 6);
+  const initialGradient = buildGradientImage(
+    palette,
+    resolvedVariant,
+    resolvedAngle,
+    resolvedScale,
+    yoyo,
+    0,
+    0.5,
+    0.5,
+    0
+  );
 
   return (
     <span
       ref={rootRef}
       className={`relative inline-flex items-center justify-center max-w-full isolate ${showBorder ? 'px-[0.75em] py-[0.35em] rounded-full before:content-[] before:absolute before:inset-0 before:p-[var(--gt-border)] before:rounded-[inherit] before:[background-image:var(--gt-gradient)] before:[-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] before:[-webkit-mask-composite:xor] before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] before:pointer-events-none' : ''}${className ? ` ${className}` : ''}`}
       style={{
-        '--gt-gradient': `linear-gradient(${direction ? (ANGLES[direction] ?? angle) : angle}deg, ${loop.join(', ')})`,
+        '--gt-gradient': initialGradient,
         '--gt-border': `${borderWidth}px`,
         '--gt-glow': clamp(glow, 0, 1),
         ...style

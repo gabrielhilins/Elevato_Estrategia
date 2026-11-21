@@ -18,6 +18,8 @@ export interface RidgelineMountainsProps {
   radius?: number;
   /** Parallax e interação do ponteiro com a névoa. Padrão: true. */
   interactive?: boolean;
+  /** Quando true, renderiza apenas a silhueta SVG estática sem executar o canvas/JS. */
+  staticOnly?: boolean;
   /** Classes extras para o container raiz. */
   className?: string;
 }
@@ -156,6 +158,44 @@ function rdfRidgeline(
   return out;
 }
 
+const STATIC_RIDGE_CLASSES = [
+  "fill-[#ECEAF4]/70 dark:fill-[#121118]/75",
+  "fill-[#DDD6F3]/75 dark:fill-[#1C172B]/80",
+  "fill-[#C4B0FA]/75 dark:fill-[#2C1E4D]/82",
+  "fill-[#966CF9]/72 dark:fill-[#49258C]/82",
+  "fill-[#6C2BFF]/68 dark:fill-[#6C2BFF]/72",
+  "fill-[#2B175E]/65 dark:fill-[#9E5CFF]/52",
+] as const;
+
+function buildStaticRidgePaths(layers: number, seed: number): Array<{
+  d: string;
+  className: string;
+}> {
+  const cols = 120;
+  const rows = 60;
+  const ceil = rows * 0.16;
+  const out: Array<{ d: string; className: string }> = [];
+
+  for (let i = 0; i < layers; i++) {
+    const ridge = rdfRidgeline(cols, rows, i, layers, seed, 0);
+    let d = `M0,${rows}`;
+    for (let x = 0; x < cols; x++) {
+      let y = ridge[x];
+      if (y < ceil) y = ceil - (ceil - y) * 0.2;
+      d += ` L${x},${y.toFixed(1)}`;
+    }
+    d += ` L${cols},${rows} Z`;
+
+    const colorIdx = Math.min(
+      STATIC_RIDGE_CLASSES.length - 1,
+      Math.round((i / Math.max(1, layers - 1)) * (STATIC_RIDGE_CLASSES.length - 1)),
+    );
+    out.push({ d, className: STATIC_RIDGE_CLASSES[colorIdx] });
+  }
+
+  return out;
+}
+
 export function RidgelineMountains({
   seed = 17,
   ridges = 6,
@@ -164,6 +204,7 @@ export function RidgelineMountains({
   drift = 0.9,
   radius = 150,
   interactive = true,
+  staticOnly = false,
   className = "",
 }: RidgelineMountainsProps) {
   const { theme, mounted } = useTheme();
@@ -173,19 +214,22 @@ export function RidgelineMountains({
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
 
   const optsRef = React.useRef({ mist, drift, radius, interactive });
+  const wakeRef = React.useRef<(() => void) | null>(null);
 
   React.useEffect(() => {
     optsRef.current = { mist, drift, radius, interactive };
+    wakeRef.current?.();
   }, [mist, drift, radius, interactive]);
 
   const tones = isDark ? ELEVATO_TONES.dark : ELEVATO_TONES.light;
   const layers = Math.max(2, Math.min(9, Math.round(ridges)));
-  const renderKey = [seed, layers, pixel, isDark ? "dark" : "light"].join("|");
+  const staticRidges = React.useMemo(
+    () => buildStaticRidgePaths(layers, seed),
+    [layers, seed],
+  );
 
-  const useIsomorphicLayoutEffect =
-    typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
-
-  useIsomorphicLayoutEffect(() => {
+  React.useLayoutEffect(() => {
+    if (staticOnly) return;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
@@ -209,11 +253,26 @@ export function RidgelineMountains({
     let colTop = new Float32Array(0);
     let colSlope = new Float32Array(0);
     let colPool = new Float32Array(0);
+    let baseTone = new Float32Array(0);
+    let baseMk = new Float32Array(0);
+    let baseHasMountain = new Uint8Array(0);
+    let rowFade = new Float32Array(0);
     let fog = new Float32Array(0);
     let fw = 1;
     let fh = 1;
     let ceil = 0;
     let fadeTo = 1;
+    let cachedShiftKey = "";
+
+    const kArr = new Float32Array(layers);
+    const toneBaseArr = new Float32Array(layers);
+    const fogDepthArr = new Float32Array(layers);
+    const shifts = new Int32Array(layers);
+
+    for (let i = 0; i < layers; i++) {
+      kArr[i] = layers > 1 ? i / (layers - 1) : 1;
+      toneBaseArr[i] = 0.16 + 0.76 * Math.pow(kArr[i], 1.55);
+    }
 
     let raf = 0;
     let visible = true;
@@ -231,6 +290,64 @@ export function RidgelineMountains({
     let pe = 0;
     let windV = 0;
     let windX = 0;
+    let fogDrift = 0;
+    let liveDrift = reduced ? 0 : Math.max(0, optsRef.current.drift);
+
+    const rebuildBaseGeometry = () => {
+      for (let i = 0; i < layers; i++) {
+        const shift = shifts[i];
+        const t = tops[i];
+        const last = t.length - 1;
+        const fd = fogDepthArr[i];
+        const pool = pools[i];
+        const layerOff = i * cols;
+        for (let x = 0; x < cols; x++) {
+          const at = x + margin + shift;
+          colTop[layerOff + x] = t[at];
+          colSlope[layerOff + x] =
+            t[Math.min(last, at + 2)] - t[Math.max(0, at - 2)];
+          colPool[layerOff + x] = fd * pool[at];
+        }
+      }
+
+      for (let y = 0; y < rows; y++) {
+        const rowOff = y * cols;
+        const skyTone = 0.05 * rdfSmooth(rows * 0.15, rows * 0.6, y);
+        for (let x = 0; x < cols; x++) {
+          let L = -1;
+          for (let i = layers - 1; i >= 0; i--) {
+            if (y >= colTop[i * cols + x]) {
+              L = i;
+              break;
+            }
+          }
+
+          const idx = rowOff + x;
+          if (L >= 0) {
+            const kk = kArr[L];
+            const layerCol = L * cols + x;
+            const topY = colTop[layerCol];
+            const d = y - topY;
+            const depth = colPool[layerCol];
+            const crest = 1 - rdfSmooth(0, depth, d) * (0.88 - 0.45 * kk);
+            let tone = toneBaseArr[L] * crest;
+            const sl = colSlope[layerCol] * 0.06;
+            tone +=
+              (sl < -0.2 ? -0.2 : sl > 0.2 ? 0.2 : sl) *
+              (1 - rdfSmooth(0, depth * 0.5, d));
+            tone +=
+              (rdfHash(x + Math.round(topY * 7), d | 0, L) - 0.5) * 0.07 * kk;
+            baseTone[idx] = tone > 0.93 ? 0.93 : tone < 0 ? 0 : tone;
+            baseMk[idx] = 0.95 - 0.5 * kk;
+            baseHasMountain[idx] = 1;
+          } else {
+            baseTone[idx] = skyTone;
+            baseMk[idx] = 0.3;
+            baseHasMountain[idx] = 0;
+          }
+        }
+      }
+    };
 
     const layout = () => {
       const rect = container.getBoundingClientRect();
@@ -246,6 +363,10 @@ export function RidgelineMountains({
       margin = Math.ceil(cols * 0.045) + 3;
       ceil = Math.max(rows * 0.16, 72 / p);
       fadeTo = Math.max(rows * 0.28, 110 / p);
+
+      for (let i = 0; i < layers; i++) {
+        fogDepthArr[i] = rows * (0.08 + 0.42 * kArr[i]);
+      }
 
       tops = [];
       pools = [];
@@ -266,9 +387,18 @@ export function RidgelineMountains({
       colTop = new Float32Array(layers * cols);
       colSlope = new Float32Array(layers * cols);
       colPool = new Float32Array(layers * cols);
-      fw = (cols >> 1) + 2;
-      fh = (rows >> 1) + 2;
+      baseTone = new Float32Array(cols * rows);
+      baseMk = new Float32Array(cols * rows);
+      baseHasMountain = new Uint8Array(cols * rows);
+      rowFade = new Float32Array(rows);
+      for (let y = 0; y < rows; y++) {
+        rowFade[y] = rdfSmooth(0, fadeTo, y);
+      }
+
+      fw = (cols >> 2) + 2;
+      fh = (rows >> 2) + 2;
       fog = new Float32Array(fw * fh);
+      cachedShiftKey = "";
       awake = true;
     };
 
@@ -288,102 +418,78 @@ export function RidgelineMountains({
       windV *= Math.pow(0.965, dt / 16.7);
       windX += (windV * dt) / 1000;
 
-      const fogT =
-        (reduced ? 0 : (now / 1000) * 0.045 * Math.max(0, o.drift)) + windX;
+      const targetDrift = reduced ? 0 : Math.max(0, o.drift);
+      liveDrift += (targetDrift - liveDrift) * slow;
+      fogDrift += (dt / 1000) * 0.045 * liveDrift;
+      const fogT = fogDrift + windX;
 
-      const sx = 9 / cols;
-      const sy = 4.4 / rows;
+      let shiftKey = "";
+      for (let i = 0; i < layers; i++) {
+        const s = Math.round(pe * (0.25 + kArr[i]) * 0.75 * (margin - 3));
+        shifts[i] = s;
+        shiftKey += i === 0 ? `${s}` : `,${s}`;
+      }
+      if (shiftKey !== cachedShiftKey) {
+        cachedShiftKey = shiftKey;
+        rebuildBaseGeometry();
+      }
+
+      const sx = 18 / cols;
+      const sy = 8.8 / rows;
       for (let gy = 0; gy < fh; gy++) {
         const ny = gy * sy;
+        const frow = gy * fw;
         for (let gx = 0; gx < fw; gx++) {
           const nx = gx * sx + fogT;
           const warp = rdfNoise(nx * 0.45 - fogT * 0.6, ny * 0.8, 77) * 0.6;
           const v = rdfFbm(nx + warp, ny + warp * 0.4, 31, 3);
-          fog[gy * fw + gx] = rdfSmooth(0.3, 0.74, v);
-        }
-      }
-
-      const rev = new Float32Array(layers);
-      const k = new Float32Array(layers);
-      const toneBase = new Float32Array(layers);
-      const fogDepth = new Float32Array(layers);
-
-      for (let i = 0; i < layers; i++) {
-        k[i] = i / (layers - 1);
-        rev[i] = 1;
-        toneBase[i] = 0.16 + 0.76 * Math.pow(k[i], 1.55);
-        fogDepth[i] = rows * (0.08 + 0.42 * k[i]);
-        const shift = Math.round(pe * (0.25 + k[i]) * 0.75 * (margin - 3));
-        const t = tops[i];
-        const last = t.length - 1;
-        for (let x = 0; x < cols; x++) {
-          const at = x + margin + shift;
-          colTop[i * cols + x] = t[at];
-          colSlope[i * cols + x] =
-            t[Math.min(last, at + 2)] - t[Math.max(0, at - 2)];
-          colPool[i * cols + x] = fogDepth[i] * pools[i][at];
+          fog[frow + gx] = rdfSmooth(0.3, 0.74, v);
         }
       }
 
       const mistK = Math.max(0, Math.min(1, o.mist));
       const r = Math.max(1, o.radius / p);
-      const r2 = r * r;
+      const invR2 = 1 / (r * r);
+      const hasClear = clear > 0.01;
 
-      for (let y = 0; y < rows; y++) {
-        const fade = rdfSmooth(0, fadeTo, y);
-        const frow = (y >> 1) * fw;
-        const by = (y & 7) * 8;
-        const dyc = (y - ey) * 1.5;
-
-        for (let x = 0; x < cols; x++) {
-          let L = -1;
-          for (let i = layers - 1; i >= 0; i--) {
-            if (y >= colTop[i * cols + x]) {
-              L = i;
-              break;
-            }
+      if (!hasClear) {
+        for (let y = 0; y < rows; y++) {
+          const rowOff = y * cols;
+          const fade = rowFade[y];
+          const frow = (y >> 2) * fw;
+          const by = (y & 7) * 8;
+          for (let x = 0; x < cols; x++) {
+            const idx = rowOff + x;
+            let m = fog[frow + (x >> 2)] * mistK * baseMk[idx];
+            if (m > 1) m = 1;
+            const tone = (baseTone[idx] * (1 - m) + 0.09 * m) * fade;
+            buf[idx] = pal[rdfDither(tone, nTones, RDF_BAYER[by + (x & 7)])];
           }
-
-          let tone = 0;
-          let mk = 0.3;
-          if (L >= 0) {
-            const kk = k[L];
-            const d = y - colTop[L * cols + x];
-            const depth = colPool[L * cols + x];
-            const crest = 1 - rdfSmooth(0, depth, d) * (0.88 - 0.45 * kk);
-            tone = toneBase[L] * crest;
-            const sl = colSlope[L * cols + x] * 0.06;
-            tone +=
-              (sl < -0.2 ? -0.2 : sl > 0.2 ? 0.2 : sl) *
-              (1 - rdfSmooth(0, depth * 0.5, d));
-            tone +=
-              (rdfHash(x + Math.round(colTop[L * cols + x] * 7), d | 0, L) -
-                0.5) *
-              0.07 *
-              kk;
-            tone *= rev[L];
-            mk = 0.95 - 0.5 * kk;
-          } else {
-            tone = 0.05 * rdfSmooth(rows * 0.15, rows * 0.6, y);
-          }
-
-          let m = fog[frow + (x >> 1)] * mistK * mk;
-          if (clear > 0.01) {
+        }
+      } else {
+        for (let y = 0; y < rows; y++) {
+          const rowOff = y * cols;
+          const fade = rowFade[y];
+          const frow = (y >> 2) * fw;
+          const by = (y & 7) * 8;
+          const dyc = (y - ey) * 1.5;
+          const dyc2 = dyc * dyc;
+          for (let x = 0; x < cols; x++) {
+            const idx = rowOff + x;
+            let tone = baseTone[idx];
+            let m = fog[frow + (x >> 2)] * mistK * baseMk[idx];
             const dx = x - ex;
-            const q = (dx * dx + dyc * dyc) / r2;
+            const q = (dx * dx + dyc2) * invR2;
             if (q < 4) {
               const c = clear * Math.exp(-q);
               m *= 1 - c * 0.92;
-              if (L >= 0) tone += c * 0.16 * rev[L];
+              if (baseHasMountain[idx]) tone += c * 0.16;
             }
+            if (tone > 0.93) tone = 0.93;
+            if (m > 1) m = 1;
+            tone = (tone * (1 - m) + 0.09 * m) * fade;
+            buf[idx] = pal[rdfDither(tone, nTones, RDF_BAYER[by + (x & 7)])];
           }
-
-          if (tone > 0.93) tone = 0.93;
-          if (m > 1) m = 1;
-          tone = (tone * (1 - m) + 0.09 * m) * fade;
-
-          buf[y * cols + x] =
-            pal[rdfDither(tone, nTones, RDF_BAYER[by + (x & 7)])];
         }
       }
 
@@ -393,8 +499,9 @@ export function RidgelineMountains({
         Math.abs(tx - ex) + Math.abs(ty - ey) > 0.05 ||
         Math.abs((inside && live ? 1 : 0) - clear) > 0.005 ||
         Math.abs((live ? pt : 0) - pe) > 0.001 ||
+        Math.abs(targetDrift - liveDrift) > 0.002 ||
         Math.abs(windV) > 0.002;
-      awake = settling || (!reduced && o.drift > 0);
+      awake = settling || (!reduced && targetDrift > 0);
     };
 
     const busy = () => {
@@ -417,8 +524,12 @@ export function RidgelineMountains({
 
     const wake = () => {
       awake = true;
-      if (!raf && visible) raf = requestAnimationFrame(loop);
+      if (!raf && visible) {
+        lastTick = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
     };
+    wakeRef.current = wake;
 
     const hostSection = container.closest("section") ?? container;
 
@@ -455,7 +566,7 @@ export function RidgelineMountains({
 
     layout();
     draw(performance.now());
-    wake();
+    if (awake) wake();
 
     hostSection.addEventListener("pointermove", onMove as EventListener);
     hostSection.addEventListener("pointerleave", onLeave);
@@ -464,13 +575,13 @@ export function RidgelineMountains({
     const ro = new ResizeObserver(() => {
       layout();
       draw(performance.now());
-      wake();
+      if (awake) wake();
     });
     ro.observe(container);
 
     const io = new IntersectionObserver((entries) => {
       visible = entries[0] ? entries[0].isIntersecting : true;
-      if (visible) {
+      if (visible && (awake || optsRef.current.drift > 0)) {
         lastTick = performance.now();
         wake();
       }
@@ -478,6 +589,7 @@ export function RidgelineMountains({
     io.observe(container);
 
     return () => {
+      wakeRef.current = null;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
@@ -485,8 +597,7 @@ export function RidgelineMountains({
       hostSection.removeEventListener("pointerleave", onLeave);
       hostSection.removeEventListener("pointerdown", onDown as EventListener);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [renderKey]);
+  }, [seed, layers, pixel, tones, staticOnly]);
 
   return (
     <div
@@ -494,10 +605,23 @@ export function RidgelineMountains({
       aria-hidden="true"
       className={`pointer-events-none relative h-full w-full overflow-hidden ${className}`}
     >
-      <canvas
-        ref={canvasRef}
-        className="absolute bottom-0 left-0 block max-w-none [image-rendering:crisp-edges] [image-rendering:pixelated]"
-      />
+      {/* Silhueta SVG determinística SSR: aparece em 0ms junto com a Navbar enquanto o canvas dither hidrata */}
+      <svg
+        viewBox="0 0 120 60"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_bottom,transparent_0%,#000_34%,#000_100%)]"
+      >
+        {staticRidges.map((ridge, idx) => (
+          <path key={idx} d={ridge.d} className={ridge.className} />
+        ))}
+      </svg>
+
+      {!staticOnly && (
+        <canvas
+          ref={canvasRef}
+          className="absolute bottom-0 left-0 block max-w-none [image-rendering:crisp-edges] [image-rendering:pixelated]"
+        />
+      )}
     </div>
   );
 }

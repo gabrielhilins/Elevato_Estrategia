@@ -1,23 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FiArrowLeft } from "react-icons/fi";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { DevelopedBy } from "@/components/ui/DevelopedBy";
 
 const CURRENT_YEAR = 2026;
 
-export function Footer() {
+interface FooterProps {
+  hideGrid?: boolean;
+  backToHome?: boolean;
+}
+
+export function Footer({ hideGrid = false, backToHome = false }: FooterProps = {}) {
   return (
     <footer
       aria-label="Rodapé institucional"
-      className="relative w-full overflow-x-clip bg-gradient-to-b from-[#FFFFFF] via-[#FAF7FF] to-[#6C2BFF]/20 pt-14 pb-10 text-primary transition-colors duration-300 sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-14 dark:from-[#08080A] dark:via-[var(--night-900)] dark:to-[var(--violet-deep-b)] dark:text-[#F7F7F5]"
+      className={`${
+        hideGrid ? "" : "grain after:opacity-[0.04]"
+      } relative w-full overflow-x-clip bg-gradient-to-b from-[#F7F7F5] via-[#FAF7FF] to-[#6C2BFF]/22 pt-14 pb-10 text-primary sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-14 dark:from-[#08080A] dark:via-[var(--night-900)] dark:to-[var(--violet-deep-b)] dark:text-[#F7F7F5]`}
     >
       {/* ==================== CAMADA ATMOSFÉRICA & GRID QUADRICULADO ==================== */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 select-none overflow-hidden"
       >
-        {/* Fundo Grid Quadriculado com fade radial suave sobre o degradê */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(8,8,10,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(8,8,10,0.05)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_92%_82%_at_50%_40%,#000_35%,transparent_100%)] dark:bg-[linear-gradient(to_right,rgba(247,247,245,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(247,247,245,0.05)_1px,transparent_1px)]" />
+        {!hideGrid && (
+          <>
+            {/* Fundo Grid Quadriculado com fade radial suave sobre o degradê */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(8,8,10,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(8,8,10,0.05)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_92%_82%_at_50%_40%,#000_35%,transparent_100%)] dark:bg-[linear-gradient(to_right,rgba(247,247,245,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(247,247,245,0.05)_1px,transparent_1px)]" />
+          </>
+        )}
 
         {/* Glow roxo/magenta adicional na base do degradê */}
         <div className="absolute inset-x-0 bottom-0 h-[220px] bg-gradient-to-t from-[#6C2BFF]/15 via-[#8A3FFC]/5 to-transparent blur-2xl dark:from-[#6C2BFF]/25 dark:via-[#8A3FFC]/10" />
@@ -29,14 +41,14 @@ export function Footer() {
             Esquerda: Logo, Slogan e Copyright
             Direita: WhatsApp, Instagram e Localização
            ======================================================== */}
-        <div className="flex flex-col items-center justify-between gap-10 text-center md:flex-row md:items-end md:gap-12 md:text-left">
+        <div className="relative flex flex-col items-center justify-between gap-10 pb-10 text-center sm:pb-12 md:flex-row md:items-end md:gap-12 md:text-left">
           {/* Lado Esquerdo: Logo, Slogan e Copyright */}
           <div
             data-aos="fade-up"
             className="flex flex-col items-center md:items-start"
           >
             <Link
-              href="#hero"
+              href={backToHome ? "/" : "#hero"}
               aria-label="Elevato Estratégia — início"
               className="inline-block transition-opacity duration-200 hover:opacity-85"
             >
@@ -115,8 +127,22 @@ export function Footer() {
         {/* ========================================================
             DIVISÃO HORIZONTAL + VOLTAR AO INÍCIO E DEVELOPED BY
            ======================================================== */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border-subtle pt-6 sm:mt-12 sm:flex-row">
-          <BackToTopButton />
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-brand/20 pt-6 sm:flex-row dark:border-white/12">
+          {backToHome ? (
+            <Link
+              href="/"
+              aria-label="Voltar para página inicial"
+              className="group inline-flex cursor-pointer items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-primary/50 transition-colors duration-200 hover:text-primary"
+            >
+              <FiArrowLeft
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:-translate-x-0.5"
+              />
+              <span>Voltar para página inicial</span>
+            </Link>
+          ) : (
+            <BackToTopButton />
+          )}
 
           <DevelopedBy />
         </div>

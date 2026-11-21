@@ -2,7 +2,7 @@
 
 > **Fonte Única de Verdade (Single Source of Truth)** para identidade visual, tokens de design, sistema de temas automático, responsividade, linguagem gráfica e arquitetura de seções da landing page oficial da agência **ELEVATO (Elevato Estratégia)**.
 >
-> **Base visual:** [Moodboard.png](public/img/marca/Moodboard.png) (Versão 1.0) e ativos oficiais em `public/img/marca/`.
+> **Base visual:** [Moodboard.png](public/img/marca/Moodboard.png) (Versão 1.0), ativos oficiais em `public/img/marca/` e peças editoriais de referência em `public/img/marca/inspiracoes/`.
 
 ---
 
@@ -19,7 +19,7 @@ A **Elevato Estratégia** é uma agência de marketing digital e comunicação e
 ### 1.2 Atmosfera & Diretrizes-Chave do Moodboard
 1. **Alternância intencional entre claro e escuro:** O ritmo visual equilibra superfícies claras frias (`#F7F7F5`) e escuras profundas (`#08080A`), reforçado pelo sistema automático de tema por horário e por blocos estratégicos de alto contraste.
 2. **Roxo como acento estratégico, nunca em excesso:** Os tons de roxo (`#6C2BFF`), violeta (`#8A3FFC`) e magenta (`#C526FF`) atuam como energia, vetor direcional e foco (CTAs, destaques, indicadores, halos suaves e toque no *liquid glass*). A base estrutural é majoritariamente neutra e limpa.
-3. **Tipografia refinada e editorial com respiro (Inter, família única):** Escalas mais controladas e sofisticadas, sem títulos inflados ou sufocados. Hierarquia nítida, contraste de pesos e generoso espaço negativo (*whitespace*).
+3. **Tipografia refinada e editorial com respiro (Manrope, família única):** Escalas controladas e sofisticadas, sem títulos inflados ou sufocados. Hierarquia nítida, contraste de pesos (incluindo itálico light em subtítulos editoriais e semibold itálico em lockups), `tabular-nums` em métricas e generoso espaço negativo (*whitespace*).
 4. **Fotografia real de pessoas como protagonista:** Uso de retratos reais, cenas autênticas de equipe, reuniões e bastidores em luz editorial/cinematográfica (ou P&B arquitetônico de alto contraste em cases). Evitar imagens genéricas artificiais.
 5. **A seta (`↗`) como linguagem visual:** O símbolo diagonal ascendente a 45° — integrado ao "a" do logotipo *Elevato* — permeia toda a interface (ícones, cortes diagonais, cantoneiras, microinterações e direção de animações).
 6. **Composições modernas, geométricas e editoriais:** Grids limpos, alinhamentos rigorosos, linhas finas (`1px`), *dot grids*, arcos orbitais luminosos e textura sutil (*film grain*) em áreas escuras.
@@ -98,26 +98,34 @@ A **Elevato Estratégia** é uma agência de marketing digital e comunicação e
 
 ---
 
-### 3.4 Superfícies, Ritmo de Seções e Acento Tipográfico
+### 3.4 Superfícies, Ritmo de Seções e Linguagem Editorial (`inspiracoes/`)
 
-**Acento tipográfico `--brand-vivid`** (`#8E24F5` Light · `#A54DFF` Dark · `#A855FF` em superfícies Noite): roxo vivo dos criativos, usado **apenas em texto** (itálico de ênfase, lockup). O roxo de ação continua `--brand-primary` (`#6C2BFF`).
+**Acento tipográfico `--brand-vivid`** (`#8E24F5` Light · `#A54DFF` Dark · `#A855FF` em superfícies Noite): roxo vivo amostrado dos criativos em `public/img/marca/inspiracoes/`, usado **apenas em texto** (itálico de ênfase, lockup `ELEVATO` em Serviços e nomes em Fundadores). O roxo de ação continua `--brand-primary` (`#6C2BFF`).
 
 **Superfícies:**
 
 | Superfície | Light | Dark | Classe / Token |
 | :--- | :--- | :--- | :--- |
-| **S0 Canvas** | `#F7F7F5` | `#08080A` | `bg-canvas` |
+| **S0 Canvas** | `#F7F7F5` | `#08080A` | `bg-canvas` (`--bg-canvas`) |
 | **S1 Névoa** | `#EDEDEF` | `#0E0A19` | `bg-canvas-alt` (`--bg-canvas-alt`) |
-| **N-Haze** (Resultados) | igual nos dois temas | igual | `--surface-night-haze` / `RESULTADOS_GRAINIENT_COLORS` (`#05030A → #6A549C`) |
-| **N-Violet** (Posicionamento, card do CTA e base do Footer no Dark) | igual nos dois temas | igual | `--surface-night-violet`, `--violet-deep-a/b` |
+| **S-Tint (Onde Chegamos)** | `#F2EFF9` | `#0B0914` | `bg-canvas-tint` (`--bg-canvas-tint`) |
+| **S-Lilac (CTA)** | `#F3EFFA` | `#0D0A18` | `bg-canvas-lilac` (`--bg-canvas-lilac`) |
+| **N-Haze (Resultados)** | igual nos dois temas | igual | `--surface-night-haze` / `RESULTADOS_GRAINIENT_COLORS` (`#05030A → #6A549C`) |
+| **N-Violet (Posicionamento, card do CTA e base do Footer no Dark)** | igual nos dois temas | igual | `--surface-night-violet`, `--violet-deep-a/b` |
 
 Paleta Noite (amostrada dos criativos): `--night-950 #07050E` · `--night-900 #120E22` · `--night-800 #1D1738` · `--night-700 #2B2150` · `--night-600 #3C2D6B` · `--night-500 #53438A` · `--haze #6A549C` · `--haze-light #A89BBA` · `--text-on-night-soft #C0AFD1`.
 
-**Sequência oficial de superfícies:** Hero S0 → Vídeos S0 → **Serviços S1** → **Resultados N-Haze** (com `.bridge-top`) → Sobre S0 → **Onde Chegamos S1** → Feeds S0 → **Portfólio Design S1** → **Posicionamento N-Violet** → Depoimentos S0 → CTA S0 (card N-Violet no Dark) → Fundadores S0 → Footer.
+**Sequência oficial de superfícies:** Hero S0 → Vídeos S0 (dissolve inferior para S1) → **Serviços S1** → **Resultados N-Haze** (com filete especular superior) → Sobre S0 → **Onde Chegamos S-Tint** (divisor curvo orbital na base para S0) → Feeds de Clientes S0 (dissolve basal para S1) → **Portfólio Design S1** → **Posicionamento N-Violet** (transições suaves com as seções vizinhas) → Depoimentos S0 → **CTA S-Lilac** (card N-Violet) → Fundadores S0 → Footer (degradê condicional sem `border-t`).
 
 **Utilitários (`@layer components`):** `.t-h2`, `.t-em`, `.t-lockup`, `.t-meta`, `.tnum`, `.on-night`, `.surface-night-haze`, `.surface-night-violet`, `.grain` (ruído sutil), `.bridge-top` (dissolve do canvas para a superfície Noite).
 
-**Moldura editorial (criativos):** `FrameTop` (seta `↗` + `elevato®`), `FrameBottom` (logo · segmento · ano) e réguas verticais de 1px (`--hairline-night`) estruturam os vazios das seções imersivas. Componentes em `components/ui/FrameStrip.tsx` e `SectionLockup.tsx`.
+**Elementos arquitetônicos e refinos derivados de `public/img/marca/inspiracoes/`:**
+- **Pauta Quíntupla vertical de 1px (`Hero`, `Serviços`, `Fundadores`):** 5 linhas verticais finas com fade vertical no terço direito do container (`max-w-[1240px]`), equilibrando o respiro editorial sem poluir o conteúdo.
+- **Arcos orbitais e linhas-guia de 1px (`Vídeos`, `Onde Chegamos`, `FeedsClientes`):** arcos concêntricos sutis, eixo horizontal com metadados (`FEED // 01 DE 31` e `DIREÇÃO VISUAL & CONTEÚDO` sem seta, espaçados das bordas laterais) e **linhas verticais laterais contínuas** que nascem em `FeedsClientes` (acima do dissolve basal) e seguem sem interrupção até os cards de `PortfolioDesign`.
+- **Cantoneiras técnicas (`⌝ / ⌞`):** aplicadas exclusivamente no card central ativo do Coverflow 3D de `Videos`.
+- **Lockup de Soluções (`Serviços`):** `ELEVATO` em display semibold itálico `--brand-vivid` + sufixo em caixa alta; descrição direta abaixo do título (sem traço vertical intermediário).
+- **Minimalismo em `Resultados`, `Sobre`, `Onde Chegamos` e `Fundadores`:** removidos selos/labels redundantes (sem bloco inferior de logo/ano em `Resultados`; sem logo nem fundo no endereço em `Sobre`; sem pílulas de países em `Onde Chegamos`, substituídas pelo subtítulo *"Do Espírito Santo para o Mundo"* em itálico light; sem eyebrow *"Elevato Fundadores"* em `Fundadores`, com retrato oficial `Retrato corporativo dos fundadores da Elevato.webp`).
+- **Rotas secundárias (`/videos`):** topo padronizado com `NavbarSecundario` (botão Voltar à esquerda, `setinha.svg` centralizada, Instagram + alternador de tema à direita), grid responsivo limpo de vídeos e `Footer` com `hideGrid` e `backToHome` (seta para a esquerda + *"Voltar para a página inicial"*).
 
 **Ritmo vertical:** `--section-y` (`clamp(4rem, 2.5rem + 4.5vw, 6.5rem)`) e `--section-y-immersive` aplicados como `py-[var(--section-y)]`. Divisores full-bleed (`border-b`) foram removidos: a troca de superfície separa as seções.
 
@@ -201,7 +209,7 @@ O projeto usa **uma única família: Inter** (`next/font/google`, variável, est
 | Papel | Peso | Recurso |
 | :--- | :--- | :--- |
 | **Display / Títulos** | `300`–`400` (frase) + `600` (palavra-chave) | Tracking negativo; o eixo `opsz` troca automaticamente para o desenho "Display" (mais fechado) em corpos ≥ 32px |
-| **Ênfase de marca** | `600` + *itálico* + `--brand-vivid` | Classe `.t-em` (última palavra do H2, destaques dentro de frases) |
+| **Ênfase de marca** | `600` + *itálico* + `--brand-vivid` | Classe `.t-em` (destaques dentro de frases) e títulos `.t-h2` |
 | **Corpo & UI** | `400` / `500` | Parágrafos, botões, navegação |
 | **Labels & metadados** | `500`, caixa-alta | Classe `.t-meta` (tracking `+0.14em`, `tabular-nums`) |
 | **Lockup de seção** | `ELEVATO` itálico `600` + RÓTULO `400` caixa-alta | Classes `.t-lockup` / `SectionLockup` |
@@ -214,7 +222,7 @@ O projeto usa **uma única família: Inter** (`next/font/google`, variável, est
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Display / H1 (Hero)** | `2.25rem` → `4.5rem` | `600` | `1.06` | `-0.035em` | Destaque em gradiente (sem itálico, por causa do `background-clip`) |
 | **Display XL (Resultados)** | `2.85rem` → `7.5rem` | `400` + `700` | `0.98` | `-0.03em` | Mantido como aprovado |
-| **H2 (`.t-h2` / `SectionTitle`)** | `2.25rem` → `4.25rem` | `400` + última palavra `.t-em` (`600` itálico roxo) | `1.02` | `-0.03em` | Caixa normal; `text-wrap: balance` |
+| **H2 (`.t-h2` / `SectionTitle`)** | `2.25rem` → `4.25rem` | `600` itálico roxo (`--brand-vivid`) | `1.02` | `-0.035em` | Caixa normal; título completo em roxo; `text-wrap: balance` |
 | **H3 / Card** | `1.1875rem` → `1.5rem` | `600` | `1.2` | `-0.02em` | |
 | **Lead / Subtítulo** | `1rem` → `1.375rem` | `400` (ênfase `600`) | `1.4` | `-0.01em` | Cor `--text-secondary` |
 | **Corpo** | `0.9375rem` → `1rem` | `400` | `1.65` | `0` | Máx. `58–65ch`; **nunca `text-justify`** |

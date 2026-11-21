@@ -55,6 +55,8 @@
   --bg-surface-alt: #e8e8ea;
   --bg-surface-elevated: #ffffff;
   --bg-canvas-alt: #ededef;
+  --bg-canvas-tint: #f2eff9;
+  --bg-canvas-lilac: #f3effa;
 
   --text-primary: #08080a;
   --text-secondary: #54545e;
@@ -131,6 +133,8 @@
   --bg-surface-alt: #17171c;
   --bg-surface-elevated: #1e1e26;
   --bg-canvas-alt: #0e0a19;
+  --bg-canvas-tint: #120e22;
+  --bg-canvas-lilac: #0e0a19;
 
   --text-primary: #f7f7f5;
   --text-secondary: #a4a4ae;
@@ -202,11 +206,13 @@
   --color-brand-lilac: var(--brand-lilac);
   --color-brand-vivid: var(--brand-vivid);
   --color-canvas-alt: var(--bg-canvas-alt);
+  --color-canvas-tint: var(--bg-canvas-tint);
+  --color-canvas-lilac: var(--bg-canvas-lilac);
 
-  /* Inter é a única família: os papéis (display/corpo/label) se distinguem por peso, tamanho e tracking */
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-editorial: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Fonte principal: Manrope */
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -246,14 +252,15 @@ blockquote {
 
 /* Sistema tipográfico e superfícies Elevato (em @layer components para que utilitários Tailwind possam sobrescrever) */
 @layer components {
-  /* Título de seção: frase em caixa normal, peso leve + última palavra em itálico roxo (DNA dos criativos) */
+  /* Título de seção: título completo em itálico roxo (DNA dos criativos) */
   .t-h2 {
     font-family: var(--font-display);
     font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);
-    font-weight: 400;
+    font-style: italic;
+    font-weight: 600;
     line-height: 1.02;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
+    letter-spacing: -0.035em;
+    color: var(--brand-vivid);
   }
 
   .t-em {
@@ -399,6 +406,37 @@ html.theme-switching *::after {
   animation: elevato-float 6.5s ease-in-out 1.4s infinite;
 }
 
+/* Entrada fluida do Hero (digitação contínua pós-hidratação, sem layout shift e sem conflito pai/filho) */
+@keyframes hero-type-char {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-type-char {
+  opacity: 0;
+  animation: hero-type-char 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-type-word {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-type-word {
+  opacity: 0;
+  animation: hero-type-word 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Distâncias responsivas do Coverflow 3D (híbrido 9:16 e 16:9) */
 .coverflow-stage {
   --cf-x1-portrait: 178px;
@@ -454,7 +492,15 @@ html.theme-switching *::after {
   }
 
   .animate-elevato-float,
-  .animate-elevato-float-delayed {
+  .animate-elevato-float-delayed,
+  .hero-type-char,
+  .hero-type-word {
     animation: none;
+  }
+
+  .hero-type-char,
+  .hero-type-word {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -26,8 +26,14 @@ function TestimonialCard({
 
   return (
     <article
-      className={`group relative flex h-full flex-col rounded-[20px] border border-border-subtle bg-surface p-6 shadow-[0_4px_18px_-10px_rgba(8,8,10,0.06)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-[0_14px_32px_-14px_rgba(108,43,255,0.14)] sm:p-7 dark:shadow-[0_6px_22px_-12px_rgba(0,0,0,0.45)] dark:hover:border-brand-accent/45 dark:hover:shadow-[0_16px_36px_-14px_rgba(108,43,255,0.22)] ${gridClassName}`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-border-subtle bg-surface p-6 shadow-[0_4px_18px_-10px_rgba(8,8,10,0.06)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-[0_14px_32px_-14px_rgba(108,43,255,0.14)] sm:p-7 dark:shadow-[0_6px_22px_-12px_rgba(0,0,0,0.45)] dark:hover:border-brand-accent/45 dark:hover:shadow-[0_16px_36px_-14px_rgba(108,43,255,0.22)] ${gridClassName}`}
     >
+      {/* Filete especular superior de 1px que acende no hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-brand/55 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:via-brand-accent/70"
+      />
+
       {/* Cabeçalho do card: avatar circular, nome e empresa */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -87,7 +93,25 @@ export function Depoimentos() {
       aria-labelledby="depoimentos-heading"
       className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas py-[var(--section-y)]"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      {/* Degradê suave no início vindo de Posicionamento + Pauta Quíntupla vertical + dissolve basal */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+      >
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[var(--violet-deep-a)]/14 to-transparent sm:h-20 dark:from-[var(--violet-deep-a)]/50" />
+        <div className="mx-auto flex h-full max-w-[1240px] justify-end px-5 sm:px-8 lg:px-10">
+          <div className="hidden h-full grid-cols-5 gap-8 opacity-40 sm:grid dark:opacity-25">
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+          </div>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-canvas-lilac" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
         {/* Cabeçalho da seção */}
         <header
           data-aos="fade-up"

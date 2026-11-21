@@ -839,7 +839,11 @@ export function GlobePulse({ className = "" }: GlobePulseProps) {
 
       ctx.restore();
 
-      animationId = window.requestAnimationFrame(draw);
+      if (isVisibleRef.current) {
+        animationId = window.requestAnimationFrame(draw);
+      } else {
+        animationId = null;
+      }
     };
 
     const resizeObserver = new ResizeObserver((entries) => {
@@ -854,8 +858,16 @@ export function GlobePulse({ className = "" }: GlobePulseProps) {
       (entries) => {
         const visible = entries[0]?.isIntersecting ?? false;
         isVisibleRef.current = visible;
-        if (visible && !pausedRef.current) {
-          lastFrameTimeRef.current = null;
+        if (visible) {
+          if (!pausedRef.current) {
+            lastFrameTimeRef.current = null;
+          }
+          if (animationId === null) {
+            animationId = window.requestAnimationFrame(draw);
+          }
+        } else if (animationId !== null) {
+          window.cancelAnimationFrame(animationId);
+          animationId = null;
         }
       },
       { threshold: 0.15 },

@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
-import { FiArrowLeft, FiPlay } from "react-icons/fi";
+import { FiPlay } from "react-icons/fi";
 import { ALL_VIDEO_WORKS, type VideoWork } from "@/data/videos";
 import { VideoModal } from "./VideoModal";
 
@@ -70,20 +69,24 @@ export function AllVideosGrid() {
 
   return (
     <section
-      aria-label="Acervo completo de vídeos"
-      className="min-h-screen w-full bg-canvas py-10 sm:py-14 lg:py-16"
+      aria-labelledby="videos-page-heading"
+      className="min-h-screen w-full bg-canvas pt-6 pb-16 sm:pt-8 sm:pb-20 lg:pt-10 lg:pb-24"
     >
       <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-8 lg:px-10">
-        <div className="mb-8 flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-4 py-2 text-sm font-medium text-secondary transition-colors duration-200 hover:border-brand/40 hover:text-primary dark:hover:border-brand-accent/50"
+        {/* Cabeçalho da página: Título "Vídeos" + Subtítulo */}
+        <header className="mx-auto mb-10 flex max-w-2xl flex-col items-center text-center sm:mb-12 lg:mb-14">
+          <h1
+            id="videos-page-heading"
+            className="t-h2 font-semibold italic tracking-[-0.035em] text-brand-vivid"
           >
-            <FiArrowLeft aria-hidden="true" className="h-4 w-4" />
-            <span>Voltar</span>
-          </Link>
-        </div>
+            Vídeos
+          </h1>
+          <p className="mt-2.5 font-sans text-[0.9375rem] font-medium tracking-[0.01em] text-secondary sm:mt-3 sm:text-[1rem] lg:text-[1.0625rem]">
+            Vídeos produzidos para posicionar e gerar resultados para nossos clientes.
+          </p>
+        </header>
 
+        {/* Grid responsivo simples dos vídeos */}
         <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
           {ALL_VIDEO_WORKS.map((video, index) => (
             <VideoGridCard

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { themeInitScript } from "@/components/theme/theme-script";
 import { SmoothScrollProvider } from "@/components/scroll/SmoothScrollProvider";
@@ -10,14 +10,10 @@ import "aos/dist/aos.css";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-// Família tipográfica única do projeto: Inter (variável, com itálico real e eixo óptico).
-// O eixo `opsz` ativa automaticamente a versão "Display" (mais fechada) em corpos grandes,
-// que é exatamente o desenho dos criativos da Elevato.
-const inter = Inter({
+// Fonte principal: Manrope (variável).
+const manrope = Manrope({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-inter",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -98,12 +94,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/img/marca/favicon-rounded.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/img/marca/favicon-rounded.png?v=2", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: ["/favicon.ico"],
+    shortcut: ["/favicon.ico?v=2"],
     apple: [
-      { url: "/img/marca/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/img/marca/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" },
     ],
   },
   openGraph: {
@@ -253,7 +249,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${inter.variable} h-full`}
+      className={`${manrope.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

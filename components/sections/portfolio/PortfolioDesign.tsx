@@ -22,6 +22,7 @@ const MOBILE_ITEMS_PER_PAGE = 4;
 const SWIPE_THRESHOLD_PX = 35;
 
 export function PortfolioDesign() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<PortfolioCategory>("artes");
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(DESKTOP_ITEMS_PER_PAGE);
@@ -51,21 +52,42 @@ export function PortfolioDesign() {
   const isBrandTab = selectedCategory === "identidade-visual";
 
   const totalPages = Math.ceil(PORTFOLIO_NICHES.length / itemsPerPage);
-
-  // Garante que currentPage não ultrapasse o totalPages caso redimensione a tela
-  useEffect(() => {
-    if (currentPage > totalPages && totalPages > 0) {
-      setCurrentPage(totalPages);
-    }
-  }, [currentPage, totalPages]);
+  const safeCurrentPage = totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
 
   // Recalcula triggers do AOS ao trocar aba ou paginação
   useEffect(() => {
     const id = window.setTimeout(() => AOS.refresh(), 60);
     return () => window.clearTimeout(id);
-  }, [selectedCategory, currentPage]);
+  }, [selectedCategory, safeCurrentPage]);
 
-  const startIndex = (currentPage - 1) * itemsPerPage;
+  // Reseta todos os cards para o conteúdo 1 (e slide 1) sempre que a seção sair da tela
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    let wasVisible = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+
+        if (entry.isIntersecting) {
+          wasVisible = true;
+        } else if (wasVisible) {
+          wasVisible = false;
+          setActivePiecePerNiche({});
+          setActiveSlidePerFormat({});
+        }
+      },
+      { threshold: 0 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const startIndex = (safeCurrentPage - 1) * itemsPerPage;
   const currentNiches = PORTFOLIO_NICHES.slice(startIndex, startIndex + itemsPerPage);
 
   const handleSelectFormat = useCallback((nicheId: string, pieceIndex: number) => {
@@ -127,10 +149,22 @@ export function PortfolioDesign() {
 
   return (
     <section
+      ref={sectionRef}
       id="portfolio"
       aria-labelledby="portfolio-heading"
       className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas-alt py-[var(--section-y)]"
     >
+      {/* Continuação das linhas verticais vindas de FeedsClientes, encerrando exatamente nos cards (sem linha no fim da seção) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[280px] select-none overflow-hidden sm:h-[330px] lg:h-[390px]"
+      >
+        <div className="mx-auto flex h-full max-w-[1240px] justify-between px-5 sm:px-8 lg:px-10">
+          <span className="hidden h-full w-px bg-gradient-to-b from-border-strong via-border-subtle to-transparent lg:block" />
+          <span className="hidden h-full w-px bg-gradient-to-b from-border-strong via-border-subtle to-transparent lg:block" />
+        </div>
+      </div>
+
       <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
         {/* Cabeçalho monumental centralizado */}
         <header
@@ -219,7 +253,7 @@ export function PortfolioDesign() {
                     >
                       <ArtVisual
                         piece={currentPiece}
-                        client={nicheCluster.client}
+                        client={nicheCluster.niche}
                         accent={nicheCluster.accent}
                         surfaceTint={nicheCluster.surfaceTint}
                         activeSlideIndex={activeSlideIdx}
@@ -235,7 +269,7 @@ export function PortfolioDesign() {
                               e.stopPropagation();
                               handleStepSlide(formatKey, totalSlides, -1);
                             }}
-                            aria-label={`Slide anterior de ${currentPiece.type} — ${nicheCluster.client}`}
+                            aria-label={`Slide anterior de ${currentPiece.type} — ${nicheCluster.niche}`}
                             className="absolute left-2.5 top-1/2 z-20 -translate-y-1/2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black/85 hover:border-white/40 active:scale-95"
                           >
                             <FiChevronLeft aria-hidden="true" className="h-4 w-4" />
@@ -247,7 +281,7 @@ export function PortfolioDesign() {
                               e.stopPropagation();
                               handleStepSlide(formatKey, totalSlides, 1);
                             }}
-                            aria-label={`Próximo slide de ${currentPiece.type} — ${nicheCluster.client}`}
+                            aria-label={`Próximo slide de ${currentPiece.type} — ${nicheCluster.niche}`}
                             className="absolute right-2.5 top-1/2 z-20 -translate-y-1/2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black/85 hover:border-white/40 active:scale-95"
                           >
                             <FiChevronRight aria-hidden="true" className="h-4 w-4" />
@@ -264,18 +298,26 @@ export function PortfolioDesign() {
                     {/* Detalhes do Nicho e Seletor dos Formatos */}
                     <div className="flex flex-1 flex-col justify-between p-4.5 sm:p-5">
                       <div>
-                        {/* Nicho em destaque */}
-                        <p className="font-editorial text-[10.5px] font-medium uppercase tracking-[0.16em] text-brand dark:text-brand-lilac">
-                          {nicheCluster.niche}
-                        </p>
+                        {/* Mini texto de apoio indicando o nicho + micro-acento diagonal */}
+                        <div className="flex items-center justify-between">
+                          <span className="block font-editorial text-[10.5px] font-medium uppercase tracking-[0.16em] text-brand dark:text-brand-lilac">
+                            Nicho
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="font-sans text-xs text-brand/45 transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand dark:text-brand-lilac/45 dark:group-hover:text-brand-lilac"
+                          >
+                            ↗
+                          </span>
+                        </div>
 
-                        {/* Nome do Cliente */}
+                        {/* Título do Nicho */}
                         <h3 className="mt-1 font-display text-[1.125rem] font-bold leading-[1.25] tracking-[-0.02em] text-primary">
-                          {nicheCluster.client}
+                          {nicheCluster.niche}
                         </h3>
 
                         {/* Texto de apoio instruindo a UX */}
-                        <p className="mt-1 font-sans text-[0.8125rem] leading-[1.5] text-secondary">
+                        <p className="mt-1.5 font-sans text-[0.8125rem] leading-[1.5] text-secondary">
                           Escolha uma opção de conteúdo:
                         </p>
                       </div>
@@ -318,8 +360,8 @@ export function PortfolioDesign() {
               >
                 <button
                   type="button"
-                  onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
-                  disabled={currentPage === 1}
+                  onClick={() => handlePageChange(Math.max(1, safeCurrentPage - 1))}
+                  disabled={safeCurrentPage === 1}
                   aria-label="Página anterior"
                   className="inline-flex h-9 cursor-pointer items-center gap-1.5 bg-transparent px-2 font-sans text-[0.8125rem] font-medium text-secondary transition-colors duration-200 hover:text-brand disabled:pointer-events-none disabled:opacity-35 dark:hover:text-brand-lilac"
                 >
@@ -329,7 +371,7 @@ export function PortfolioDesign() {
 
                 <div className="flex items-center gap-1.5 px-2">
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                    const isCurrent = page === currentPage;
+                    const isCurrent = page === safeCurrentPage;
                     return (
                       <button
                         key={page}
@@ -351,8 +393,8 @@ export function PortfolioDesign() {
 
                 <button
                   type="button"
-                  onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
-                  disabled={currentPage === totalPages}
+                  onClick={() => handlePageChange(Math.min(totalPages, safeCurrentPage + 1))}
+                  disabled={safeCurrentPage === totalPages}
                   aria-label="Próxima página"
                   className="inline-flex h-9 cursor-pointer items-center gap-1.5 bg-transparent px-2 font-sans text-[0.8125rem] font-medium text-secondary transition-colors duration-200 hover:text-brand disabled:pointer-events-none disabled:opacity-35 dark:hover:text-brand-lilac"
                 >
@@ -371,7 +413,7 @@ export function PortfolioDesign() {
             data-aos="zoom-in-up"
             className="mt-9 grid grid-cols-1 gap-6 sm:mt-11 lg:mt-12 lg:grid-cols-2 lg:gap-7"
           >
-            {BRAND_IDENTITY_PROJECTS.map((project, projectIndex) => {
+            {BRAND_IDENTITY_PROJECTS.map((project) => {
               const [markApp, appTwo, appThree, appFour] = project.applications;
 
               return (
@@ -480,6 +522,12 @@ export function PortfolioDesign() {
           </div>
         )}
       </div>
+
+      {/* Degradê suave no fim da seção caindo para a cor de Posicionamento */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--violet-deep-a)]/18 sm:h-20 dark:to-[var(--violet-deep-a)]/55"
+      />
     </section>
   );
 }

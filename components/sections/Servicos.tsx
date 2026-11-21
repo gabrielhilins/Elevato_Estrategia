@@ -72,6 +72,24 @@ function renderFormattedText(text: string) {
   });
 }
 
+function renderServiceLockup(name: string) {
+  const trimmed = name.trim();
+  if (trimmed.toLowerCase().startsWith("elevato ")) {
+    const suffix = trimmed.slice(8).trim();
+    return (
+      <span className="inline-flex items-baseline gap-2">
+        <span className="font-display text-[1.25rem] font-semibold italic tracking-[-0.035em] text-brand-vivid xl:text-[1.3125rem]">
+          ELEVATO
+        </span>
+        <span className="font-sans text-[0.9375rem] font-normal uppercase tracking-[0.08em] text-primary xl:text-[1rem]">
+          {suffix}
+        </span>
+      </span>
+    );
+  }
+  return trimmed;
+}
+
 function ServiceCard({ service }: { service: ServiceItem }) {
   const isFeatured = Boolean(service.featured);
 
@@ -106,20 +124,22 @@ function ServiceCard({ service }: { service: ServiceItem }) {
         />
       </div>
 
-      {/* Título e descrição com altura consistente */}
+      {/* Título em lockup oficial dos criativos + filete vertical roxo e descrição */}
       <div className="mt-3.5">
-        <h3 className="font-display text-[1.1875rem] font-bold leading-[1.2] tracking-[-0.02em] text-brand xl:text-[1.25rem] dark:text-brand-lilac">
-          {service.name}
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="leading-[1.2]">
+            {renderServiceLockup(service.name)}
+          </h3>
 
-        {service.badge && (
-          <p className="mt-0.5 inline-flex items-center gap-1 font-sans text-[0.72rem] font-medium tracking-[-0.01em] text-brand/85 dark:text-brand-lilac/90">
-            <FiStar aria-hidden="true" className="h-3 w-3 fill-current" />
-            <span>{service.badge}</span>
-          </p>
-        )}
+          {service.badge && (
+            <p className="inline-flex items-center gap-1 font-sans text-[0.72rem] font-medium tracking-[-0.01em] text-brand/85 dark:text-brand-lilac/90">
+              <FiStar aria-hidden="true" className="h-3 w-3 fill-current" />
+              <span>{service.badge}</span>
+            </p>
+          )}
+        </div>
 
-        <p className="mt-2 text-left font-sans text-[0.875rem] leading-[1.55] text-secondary">
+        <p className="mt-2.5 text-left font-sans text-[0.875rem] leading-[1.55] text-secondary">
           {renderFormattedText(service.description)}
         </p>
       </div>
@@ -309,7 +329,23 @@ export function Servicos() {
       aria-labelledby="servicos-heading"
       className="relative flex min-h-screen w-full scroll-mt-20 flex-col justify-center overflow-x-clip bg-canvas-alt py-[var(--section-y)]"
     >
-      <div className="mx-auto w-full max-w-[1360px] px-0 sm:px-6 lg:px-8">
+      {/* Pauta Quíntupla de 1px no plano de fundo direito (DNA P2 - LAMINA 2) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+      >
+        <div className="mx-auto flex h-full max-w-[1240px] justify-end px-5 sm:px-8 lg:px-10">
+          <div className="hidden h-full grid-cols-5 gap-8 opacity-45 sm:grid dark:opacity-25">
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+            <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />
+          </div>
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-0 sm:px-6 lg:px-8">
         {/* Cabeçalho clean e centralizado */}
         <header
           data-aos="fade-up"

@@ -18,12 +18,22 @@ const smoothstep = (edge0: number, edge1: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
+export interface ScrollExpandMediaItem {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}
+
 export interface ScrollExpandProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "children"> {
   src?: string;
+  mediaItems?: readonly ScrollExpandMediaItem[];
+  activeMediaIndex?: number;
+  onExpandedChange?: (expanded: boolean) => void;
   mediaType?: "image" | "video";
   poster?: string;
   alt?: string;
+  objectPosition?: string;
   title?: ReactNode;
   /** Bloco de cabeçalho exibido acima do card enquanto ele está recolhido */
   header?: ReactNode;
@@ -75,9 +85,13 @@ interface LayoutMetrics {
 
 export default function ScrollExpand({
   src = "",
+  mediaItems,
+  activeMediaIndex = 0,
+  onExpandedChange,
   mediaType = "image",
   poster = "",
   alt = "",
+  objectPosition = "center center",
   title = "",
   header,
   scrollHint = "",
@@ -121,6 +135,12 @@ export default function ScrollExpand({
   const progressWrapRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
+  const lastExpandedRef = useRef<boolean>(false);
+  const onExpandedChangeRef = useRef(onExpandedChange);
+
+  useEffect(() => {
+    onExpandedChangeRef.current = onExpandedChange;
+  }, [onExpandedChange]);
 
   const metricsRef = useRef<LayoutMetrics>({
     stageW: 1280,
@@ -215,8 +235,12 @@ export default function ScrollExpand({
       const p = clamp(u, 0, 1);
       const e = smoothstep(0, 1, p);
 
-      const w = c.startWidth + (100 - c.startWidth) * e;
-      const h = c.startHeight + (100 - c.startHeight) * e;
+      const isMobile = m.stageW < 640;
+      const baseStartW = isMobile ? Math.max(c.startWidth, 64) : c.startWidth;
+      const baseStartH = isMobile ? Math.max(c.startHeight, 44) : c.startHeight;
+
+      const w = baseStartW + (100 - baseStartW) * e;
+      const h = baseStartH + (100 - baseStartH) * e;
       const ix = Math.max(0, (100 - w) / 2);
       const iy = Math.max(0, (100 - h) / 2);
       const r = c.startRadius + (c.endRadius - c.startRadius) * e;
@@ -231,7 +255,7 @@ export default function ScrollExpand({
       }
 
       if (titleRef.current) {
-        const out = smoothstep(0.4, 0.88, p);
+        const out = smoothstep(0.32, 0.82, p);
         titleRef.current.style.opacity = `${1 - out}`;
         titleRef.current.style.transform = `translate3d(0, ${-28 * out}px, 0) scale(${1 + 0.06 * out})`;
       }
@@ -243,9 +267,15 @@ export default function ScrollExpand({
       }
 
       if (overlayRef.current) {
-        const inn = smoothstep(0.68, 1, p);
+        const inn = smoothstep(0.65, 1, p);
         overlayRef.current.style.opacity = `${inn}`;
         overlayRef.current.style.transform = `translate3d(0, ${18 * (1 - inn)}px, 0)`;
+        const expanded = inn > 0.5;
+        overlayRef.current.style.pointerEvents = expanded ? "auto" : "none";
+        if (expanded !== lastExpandedRef.current) {
+          lastExpandedRef.current = expanded;
+          onExpandedChangeRef.current?.(expanded);
+        }
       }
       return;
     }
@@ -345,7 +375,12 @@ export default function ScrollExpand({
 
     const measure = (force = false) => {
       const c = propsRef.current;
-      const stageH = c.useWindowScroll ? window.innerHeight : root.clientHeight;
+      const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const stageH = c.useWindowScroll
+        ? isCoarsePointer
+          ? stage.clientHeight || window.innerHeight
+          : window.innerHeight
+        : root.clientHeight;
       const stageW = stage.clientWidth || root.clientWidth || window.innerWidth;
       if (stageH <= 0 || stageW <= 0) return;
 
@@ -361,7 +396,11 @@ export default function ScrollExpand({
       lastMeasuredW = stageW;
       lastMeasuredH = stageH;
 
-      stage.style.height = `${stageH}px`;
+      if (!isCoarsePointer) {
+        stage.style.height = `${stageH}px`;
+      } else {
+        stage.style.height = "";
+      }
       stage.style.setProperty(
         "--se-title-size",
         `${clamp(stageW * 0.075, 20, 84)}px`,
@@ -418,8 +457,8 @@ export default function ScrollExpand({
 
         const restW =
           stageW < 640
-            ? stageW * 0.78
-            : Math.min(stageW * (c.startWidth / 100), 680);
+            ? stageW * 0.64
+            : Math.min(stageW * (c.startWidth / 100), 520);
         const restH = Math.min(availRestH, Math.max(150, restW * 0.6));
 
         const startTop = Math.min(
@@ -506,7 +545,8 @@ export default function ScrollExpand({
 
     const onScroll = () => {
       target = readProgress();
-      if (propsRef.current.smoothing <= 0 || reduceMotion) {
+      const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      if (propsRef.current.smoothing <= 0 || reduceMotion || isCoarsePointer) {
         current = target;
         applyProgress(current);
         return;
@@ -587,12 +627,29 @@ export default function ScrollExpand({
         loop
         playsInline
       />
+    ) : mediaItems && mediaItems.length > 0 ? (
+      <>
+        {mediaItems.map((item, idx) => (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            key={item.src}
+            className={`absolute inset-0 h-full w-full select-none object-cover transition-opacity duration-700 ease-[var(--ease-elevato)] ${
+              idx === activeMediaIndex ? "opacity-100" : "opacity-0"
+            }`}
+            src={item.src}
+            alt={item.alt}
+            style={{ objectPosition: item.objectPosition ?? objectPosition }}
+            draggable={false}
+          />
+        ))}
+      </>
     ) : (
       /* eslint-disable-next-line @next/next/no-img-element */
       <img
         className="h-full w-full select-none object-cover"
         src={src}
         alt={alt}
+        style={{ objectPosition }}
         draggable={false}
       />
     );
@@ -614,7 +671,7 @@ export default function ScrollExpand({
         <div ref={trackRef} className="relative w-full">
           <div
             ref={stageRef}
-            className="sticky top-0 h-[100svh] w-full overflow-hidden [--se-end-radius:20px] [--se-title-size:4rem]"
+            className="sticky top-0 h-[100lvh] w-full overflow-hidden bg-canvas [--se-end-radius:20px] [--se-title-size:4rem] sm:h-[100svh]"
           >
             {/* Cabeçalho em repouso (acima do frame recolhido; sobe e some ao expandir) */}
             {header ? (
@@ -629,7 +686,7 @@ export default function ScrollExpand({
             {/* Frame expansível via clip-path */}
             <div
               ref={frameRef}
-              className="absolute inset-0 z-10 [clip-path:inset(36%_22%_10%_22%_round_24px)] [will-change:clip-path]"
+              className="absolute inset-0 z-10 [clip-path:inset(42%_34%_14%_34%_round_24px)] [will-change:clip-path]"
             >
               {hasHorizontal ? (
                 <div
@@ -675,12 +732,12 @@ export default function ScrollExpand({
                   </div>
                   <div
                     ref={scrimRef}
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.75),rgba(0,0,0,0.1)_45%,rgba(0,0,0,0.35))] opacity-0"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(7,5,14,0.94)_0%,rgba(24,7,49,0.74)_30%,rgba(18,14,34,0.26)_56%,rgba(7,5,14,0.12)_82%)] opacity-0"
                   />
                   {children ? (
                     <div
                       ref={overlayRef}
-                      className="absolute inset-0 flex flex-col items-center justify-center p-[6%] text-center opacity-0 [will-change:opacity,transform]"
+                      className="pointer-events-none absolute inset-0 flex flex-col justify-end overflow-y-auto px-5 pt-20 pb-6 opacity-0 [will-change:opacity,transform] sm:px-8 sm:pb-9 lg:px-10 lg:pb-11"
                     >
                       {children}
                     </div>
@@ -692,7 +749,7 @@ export default function ScrollExpand({
             {title ? (
               <div
                 ref={titleRef}
-                className="pointer-events-none absolute inset-0 z-20 m-0 flex items-center justify-center px-[6%] text-center font-bold leading-none tracking-[-0.03em] text-white [font-size:var(--se-title-size)] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] [will-change:opacity,transform]"
+                className="pointer-events-none absolute inset-0 z-20 m-0 flex items-center justify-center px-4 text-center font-bold leading-none tracking-[-0.03em] text-white mix-blend-difference [font-size:var(--se-title-size)] [will-change:opacity,transform]"
               >
                 {title}
               </div>

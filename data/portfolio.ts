@@ -79,7 +79,7 @@ export const PORTFOLIO_DESIGN_CONTENT = {
 export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   {
     "id": "nicho-oticas",
-    "niche": "Moda & Acessórios",
+    "niche": "Ótica",
     "client": "Ótica Tendências",
     "summary": "Composições visuais sofisticadas para armações e lançamentos.",
     "accent": "#F59E0B",
@@ -143,7 +143,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-nutrologia",
-    "niche": "Saúde & Nutrologia",
+    "niche": "Nutrição",
     "client": "Clínica Dr. Nutrição Integrada",
     "summary": "Comunicação clínica com autoridade médica e visual clean.",
     "accent": "#059669",
@@ -234,7 +234,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-moveis",
-    "niche": "Arquitetura & Móveis",
+    "niche": "Móveis e Decoração",
     "client": "Ampla Planejados",
     "summary": "Linha editorial para marcenaria fina e arquitetura de interiores.",
     "accent": "#D97706",
@@ -309,7 +309,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-hamburguer",
-    "niche": "Gastronomia & Fast-Casual",
+    "niche": "Hamburgueria",
     "client": "Deveras Burger",
     "summary": "Direção de arte de alto apetite visual e campanhas de delivery.",
     "accent": "#EA580C",
@@ -362,7 +362,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-atacado-alimentacao",
-    "niche": "Alimentação & Atacado",
+    "niche": "Atacado de Alimentos",
     "client": "DuPuro Distribuidora",
     "summary": "Direção de arte para atacado de carnes e cortes selecionados.",
     "accent": "#E11D48",
@@ -407,7 +407,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-consorcio",
-    "niche": "Finanças & Consórcios",
+    "niche": "Seguros e Consórcios",
     "client": "Planeje Consórcios",
     "summary": "Artes institucionais e comerciais para planejamento financeiro.",
     "accent": "#2563EB",
@@ -477,7 +477,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-corretora-imobiliaria",
-    "niche": "Mercado Imobiliário",
+    "niche": "Corretora de Imóveis",
     "client": "Corretora Prime Imóveis",
     "summary": "Apresentação de imóveis de alto padrão e empreendimentos.",
     "accent": "#0284C7",
@@ -485,7 +485,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "pieces": [
       {
         "id": "corr-praia",
-        "type": "Carrossel Praia",
+        "type": "Carrossel 1",
         "images": [
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i1.webp",
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i2.webp",
@@ -497,7 +497,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "corr-c1",
-        "type": "Carrossel 1",
+        "type": "Carrossel 2",
         "images": [
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a1.webp",
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a2.webp",
@@ -510,7 +510,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "corr-c2",
-        "type": "Carrossel 2",
+        "type": "Carrossel 3",
         "images": [
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b1.webp",
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b2.webp",
@@ -523,7 +523,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "corr-c3",
-        "type": "Carrossel 3",
+        "type": "Carrossel 4",
         "images": [
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c1.webp",
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c2.webp",
@@ -538,7 +538,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-ecommerce",
-    "niche": "Varejo & E-commerce",
+    "niche": "E-commerce",
     "client": "Hábito Vida Suplementos",
     "summary": "Criativos para tráfego pago, banners e campanhas de conversão.",
     "accent": "#10B981",
@@ -581,7 +581,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-infusao",
-    "niche": "Medicina Especializada",
+    "niche": "Clínica Médica",
     "client": "SUI Centro de Infusão",
     "summary": "Design institucional para terapia biológica e tratamentos.",
     "accent": "#06B6D4",
@@ -688,7 +688,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-tecnologia",
-    "niche": "Tecnologia & Inovação",
+    "niche": "Tecnologia",
     "client": "Nexus Tecnologia",
     "summary": "Comunicação corporativa para soluções digitais e cloud.",
     "accent": "#6366F1",
@@ -762,7 +762,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-transportadora",
-    "niche": "Logística & Transporte",
+    "niche": "Transportadora",
     "client": "Rota Express Logística",
     "summary": "Campanhas de frota, pontualidade e segurança em transporte.",
     "accent": "#F97316",
@@ -827,7 +827,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-treinamento-canino",
-    "niche": "Pet Care & Comportamento",
+    "niche": "Adestramento de Cães",
     "client": "Nikko's Way Dog Training (USA)",
     "summary": "Design editorial em inglês para adestramento e comportamento.",
     "accent": "#14B8A6",
@@ -912,7 +912,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-odontologia",
-    "niche": "Estética Dental",
+    "niche": "Odontologia",
     "client": "Studio Oral Odontologia",
     "summary": "Design premium focado em facetas e reabilitação oral.",
     "accent": "#0EA5E9",
@@ -953,7 +953,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-imobiliaria",
-    "niche": "Imóveis & Urbanismo",
+    "niche": "Imobiliária",
     "client": "Vanguard Empreendimentos",
     "summary": "Lançamentos imobiliários e guias urbanos de bairros nobres.",
     "accent": "#84CC16",
@@ -1019,7 +1019,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   },
   {
     "id": "nicho-inteligencia-grafica",
-    "niche": "B2B & Comunicação Gráfica",
+    "niche": "Gráfica",
     "client": "Integra Inteligência Gráfica",
     "summary": "Branding e apresentação de soluções de impressão e grandes formatos.",
     "accent": "#8B5CF6",

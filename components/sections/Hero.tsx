@@ -1,16 +1,99 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiArrowDown } from "react-icons/fi";
-import { ReactTyped } from "react-typed";
 import GradientText from "@/components/ui/GradientText";
 import { RidgelineMountains } from "@/components/ui/RidgelineMountains";
 
+interface SmoothTypedTextProps {
+  text: string;
+  startDelayMs: number;
+  stepMs: number;
+  active: boolean;
+  instant?: boolean;
+}
+
+function tokenizeWithOffsets(text: string): Array<{
+  token: string;
+  isSpace: boolean;
+  startIdx: number;
+}> {
+  const parts = text.split(/(\s+)/);
+  const result: Array<{ token: string; isSpace: boolean; startIdx: number }> = [];
+  let offset = 0;
+
+  for (const token of parts) {
+    if (!token) continue;
+    result.push({
+      token,
+      isSpace: /^\s+$/.test(token),
+      startIdx: offset,
+    });
+    offset += token.length;
+  }
+
+  return result;
+}
+
+function SmoothTypedText({
+  text,
+  startDelayMs,
+  stepMs,
+  active,
+  instant = false,
+}: SmoothTypedTextProps) {
+  if (instant) {
+    return <>{text}</>;
+  }
+
+  if (!active) {
+    return (
+      <>
+        <span className="sr-only">{text}</span>
+        <span aria-hidden="true" className="opacity-0">
+          {text}
+        </span>
+      </>
+    );
+  }
+
+  const tokens = tokenizeWithOffsets(text);
+
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {tokens.map(({ token, isSpace, startIdx }, tokenIdx) => {
+          if (isSpace) {
+            return <span key={`s-${tokenIdx}`}>{token}</span>;
+          }
+
+          return (
+            <span key={`w-${tokenIdx}`} className="inline-block whitespace-nowrap">
+              {Array.from(token).map((char, i) => (
+                <span
+                  key={i}
+                  className="hero-type-char"
+                  style={{
+                    animationDelay: `${startDelayMs + (startIdx + i) * stepMs}ms`,
+                  }}
+                >
+                  {char}
+                </span>
+              ))}
+            </span>
+          );
+        })}
+      </span>
+    </>
+  );
+}
+
 export function Hero() {
-  const [titleStep, setTitleStep] = useState<0 | 1 | 2 | 3>(0);
-  const [subtitleVisible, setSubtitleVisible] = useState(false);
-  const [supportVisible, setSupportVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const [actionsVisible, setActionsVisible] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced =
@@ -19,24 +102,70 @@ export function Hero() {
 
     if (prefersReduced) {
       const id = window.requestAnimationFrame(() => {
-        setTitleStep(3);
-        setSubtitleVisible(true);
-        setSupportVisible(true);
+        setReducedMotion(true);
+        setIsReady(true);
         setActionsVisible(true);
         (window as Window & { __elevatoHeroReady?: boolean }).__elevatoHeroReady = true;
         window.dispatchEvent(new CustomEvent("elevato:hero-ready"));
       });
       return () => window.cancelAnimationFrame(id);
     }
-  }, []);
 
-  const revealActionsAndVideos = () => {
-    setActionsVisible(true);
-    window.setTimeout(() => {
-      (window as Window & { __elevatoHeroReady?: boolean }).__elevatoHeroReady = true;
-      window.dispatchEvent(new CustomEvent("elevato:hero-ready"));
-    }, 120);
-  };
+    let cancelled = false;
+    let startRaf = 0;
+    let actionsTimer = 0;
+    let videosTimer = 0;
+
+    const startChoreography = () => {
+      if (cancelled) return;
+      startRaf = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        setIsReady(true);
+
+        actionsTimer = window.setTimeout(() => {
+          setActionsVisible(true);
+        }, 2680);
+
+        videosTimer = window.setTimeout(() => {
+          (window as Window & { __elevatoHeroReady?: boolean }).__elevatoHeroReady = true;
+          window.dispatchEvent(new CustomEvent("elevato:hero-ready"));
+        }, 2780);
+      });
+    };
+
+    // Aguarda a fonte Manrope (teto de 120ms) para iniciar todas as animações no mesmo relógio sem FOUT/glitch
+    const fontsReady =
+      typeof document !== "undefined" && "fonts" in document
+        ? document.fonts.ready.catch(() => undefined)
+        : Promise.resolve();
+    const maxWait = new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 120);
+    });
+
+    Promise.race([fontsReady, maxWait]).then(startChoreography);
+
+    let scrollRafId = 0;
+    const onScroll = () => {
+      if (scrollRafId) return;
+      scrollRafId = window.requestAnimationFrame(() => {
+        scrollRafId = 0;
+        const el = contentRef.current;
+        if (!el) return;
+        const y = Math.min(window.scrollY, 520);
+        el.style.transform = `translate3d(0, ${y * 0.11}px, 0)`;
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelled = true;
+      if (startRaf) window.cancelAnimationFrame(startRaf);
+      if (actionsTimer) window.clearTimeout(actionsTimer);
+      if (videosTimer) window.clearTimeout(videosTimer);
+      window.removeEventListener("scroll", onScroll);
+      if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
+    };
+  }, []);
 
   return (
     <section
@@ -70,6 +199,7 @@ export function Hero() {
             drift={0.9}
             radius={150}
             interactive
+            staticOnly
           />
           {/* Integração orgânica do céu com o canvas */}
           <div className="absolute inset-x-0 top-0 h-[44%] bg-gradient-to-b from-canvas via-canvas/75 to-transparent" />
@@ -84,20 +214,29 @@ export function Hero() {
       </div>
 
       {/* ==================== CONTEÚDO PRINCIPAL DO HERO ==================== */}
-      <div className="relative z-20 mx-auto flex max-w-[1280px] flex-col items-center px-4 text-center sm:px-6 lg:px-8">
-        {/* Headline Principal (H1) — Digitação sequencial preservando GradientText */}
+      <div
+        ref={contentRef}
+        className="relative z-20 mx-auto flex max-w-[1280px] flex-col items-center px-4 text-center will-change-transform sm:px-6 lg:px-8"
+      >
+        {/* Headline Principal (H1) — Digitação sincronizada pós-hidratação, sem salto horizontal e sem glitch no GradientText */}
         <h1 className="min-h-[2.2em] w-full font-display text-[clamp(2.25rem,10vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-primary sm:min-h-[1.15em] sm:whitespace-nowrap sm:text-[clamp(2.1rem,5.4vw,4.5rem)] sm:leading-[1.08]">
-          {titleStep === 0 ? (
-            <ReactTyped
-              strings={["O "]}
-              typeSpeed={16}
-              showCursor={false}
-              onComplete={() => setTitleStep(1)}
-            />
-          ) : (
-            "O "
-          )}
-          {titleStep >= 1 && (
+          <SmoothTypedText
+            text="O "
+            startDelayMs={0}
+            stepMs={58}
+            active={isReady}
+            instant={reducedMotion}
+          />
+          <span
+            className={
+              reducedMotion
+                ? "inline-block"
+                : isReady
+                  ? "hero-type-word inline-block"
+                  : "inline-block opacity-0"
+            }
+            style={!reducedMotion && isReady ? { animationDelay: "145ms" } : undefined}
+          >
             <GradientText
               colors={["#C526FF", "#8A3FFC", "#6C2BFF", "#C526FF"]}
               animationSpeed={6}
@@ -105,107 +244,85 @@ export function Hero() {
               glow={0}
               className="inline-block"
             >
-              {titleStep === 1 ? (
-                <ReactTyped
-                  strings={["próximo nível"]}
-                  typeSpeed={16}
-                  showCursor={false}
-                  onComplete={() => setTitleStep(2)}
-                />
-              ) : (
-                "próximo nível"
-              )}
+              próximo
             </GradientText>
-          )}
-          {titleStep >= 2 && (
-            <>
-              <br className="sm:hidden" />
-              <span className="hidden sm:inline"> </span>
-              {titleStep === 2 ? (
-                <ReactTyped
-                  strings={["começa aqui."]}
-                  typeSpeed={16}
-                  showCursor={false}
-                  onComplete={() => {
-                    setTitleStep(3);
-                    setSubtitleVisible(true);
-                  }}
-                />
-              ) : (
-                "começa aqui."
-              )}
-            </>
-          )}
+          </span>{" "}
+          <span
+            className={
+              reducedMotion
+                ? "inline-block"
+                : isReady
+                  ? "hero-type-word inline-block"
+                  : "inline-block opacity-0"
+            }
+            style={!reducedMotion && isReady ? { animationDelay: "430ms" } : undefined}
+          >
+            <GradientText
+              colors={["#C526FF", "#8A3FFC", "#6C2BFF", "#C526FF"]}
+              animationSpeed={6}
+              variant="flow"
+              glow={0}
+              className="inline-block"
+            >
+              nível
+            </GradientText>
+          </span>
+          <br className="sm:hidden" />
+          <span className="hidden sm:inline"> </span>
+          <SmoothTypedText
+            text="começa aqui."
+            startDelayMs={720}
+            stepMs={52}
+            active={isReady}
+            instant={reducedMotion}
+          />
         </h1>
 
-        {/* Subtítulo — Espaço reservado para manter a montanha fixa; surge e digita após o H1 */}
-        <div
-          className={`w-full transition-[opacity,transform] duration-700 ease-[var(--ease-elevato)] ${
-            subtitleVisible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-3 opacity-0"
-          }`}
-        >
+        {/* Subtítulo — Velocidade média, em fluxo contínuo após o H1 */}
+        <div className="w-full">
           <p className="relative mt-3 font-display text-[0.9375rem] font-medium leading-[1.35] tracking-[-0.015em] text-primary/90 sm:mt-4 sm:text-[1.25rem] md:text-[1.35rem] lg:text-[1.5rem]">
-            <span aria-hidden="true" className="invisible">
-              Marketing, posicionamento e performance.
-            </span>
-            {subtitleVisible && (
-              <span className="absolute inset-0">
-                <ReactTyped
-                  strings={["Marketing, posicionamento e performance."]}
-                  typeSpeed={12}
-                  showCursor={false}
-                  onComplete={() => setSupportVisible(true)}
-                />
-              </span>
-            )}
+            <SmoothTypedText
+              text="Marketing, posicionamento e performance."
+              startDelayMs={1340}
+              stepMs={22}
+              active={isReady}
+              instant={reducedMotion}
+            />
           </p>
         </div>
 
-        {/* Texto de apoio — Espaço reservado; surge e digita após o subtítulo */}
-        <div
-          className={`flex w-full justify-center transition-[opacity,transform] duration-700 ease-[var(--ease-elevato)] ${
-            supportVisible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-3 opacity-0"
-          }`}
-        >
+        {/* Texto de apoio — Mais rápido, com quebra controlada no mobile e linha única em lg+ */}
+        <div className="flex w-full justify-center">
           <p className="relative mt-2 max-w-[330px] font-sans text-[0.8125rem] leading-[1.55] text-secondary sm:mt-2.5 sm:max-w-[540px] sm:text-[0.8125rem] md:max-w-[660px] md:text-[0.875rem] lg:max-w-none lg:whitespace-nowrap lg:text-[0.9375rem]">
-            <span aria-hidden="true" className="invisible">
-              Referência em produção de conteúdo para as redes sociais de empresas de diversos segmentos.
-            </span>
-            {supportVisible && (
-              <span className="absolute inset-0 lg:whitespace-nowrap">
-                <ReactTyped
-                  strings={[
-                    "Referência em produção de conteúdo para as redes sociais de empresas de diversos segmentos.",
-                  ]}
-                  typeSpeed={2}
-                  showCursor={false}
-                  onComplete={revealActionsAndVideos}
-                />
-              </span>
-            )}
+            <SmoothTypedText
+              text="Referência em produção de conteúdo para as redes sociais de empresas de diversos segmentos."
+              startDelayMs={2160}
+              stepMs={8}
+              active={isReady}
+              instant={reducedMotion}
+            />
           </p>
         </div>
 
-        {/* Indicador de rolagem — Espaço reservado; surge junto com os Vídeos após toda a copy */}
+        {/* Indicador de rolagem — Entrada suave junto com os Vídeos após a copy */}
         <div
-          className={`w-full transition-[opacity,transform,filter] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`w-full transition-[opacity,transform] duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             actionsVisible
-              ? "translate-y-0 opacity-100 blur-0"
-              : "pointer-events-none translate-y-6 opacity-0 blur-[3px]"
+              ? "translate-y-0 scale-100 opacity-100"
+              : "pointer-events-none translate-y-4 scale-[0.98] opacity-0"
           }`}
         >
           <div className="mt-7 flex w-full items-center justify-center sm:mt-8">
-            <p className="inline-flex items-center justify-center gap-2 text-[13px] font-medium leading-none tracking-[-0.01em] text-secondary sm:text-[14px]">
+            <a
+              href="#servicos"
+              className="group inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/90 px-5 py-2.5 text-[13px] font-medium leading-none tracking-[-0.01em] text-primary shadow-[0_6px_20px_-8px_rgba(8,8,10,0.12)] backdrop-blur-sm transition-all duration-200 ease-[var(--ease-elevato)] hover:-translate-y-px hover:border-brand/45 hover:shadow-[0_10px_24px_-8px_rgba(108,43,255,0.2)] sm:text-[14px] dark:bg-surface/85 dark:shadow-[0_8px_22px_-8px_rgba(0,0,0,0.55)] dark:hover:border-brand-accent/55"
+            >
               <span>deslize para conhecer mais sobre a agência</span>
               <FiArrowDown
                 aria-hidden="true"
-                className="h-3.5 w-3.5 text-brand dark:text-brand-lilac"
+                className="h-3.5 w-3.5 text-brand transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:translate-y-0.5 dark:text-brand-lilac"
               />
-            </p>
+            </a>
           </div>
         </div>
       </div>

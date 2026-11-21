@@ -66,8 +66,8 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 - **Framework:** [Next.js 16.4](https://nextjs.org/) (App Router + Turbopack)
 - **Biblioteca UI:** [React 19.3](https://react.dev/) + [TypeScript 5](https://www.typescriptlang.org/)
 - **Estilização:** [Tailwind CSS 4.3](https://tailwindcss.com/) + CSS Design Tokens (`DESIGN.md` / `app/globals.css`)
-- **Tipografia:** Space Grotesk, Inter, Sora, Manrope e Quicksand via `next/font/google`
-- **Motion & Scroll:** [Lenis](https://lenis.darkroom.engineering/), [AOS](https://michalsnik.github.io/aos/), [Motion](https://motion.dev/), [GSAP](https://gsap.com/), `react-typed`
+- **Tipografia:** Manrope (variável) via `next/font/google`
+- **Motion & Scroll:** [Lenis](https://lenis.darkroom.engineering/), [AOS](https://michalsnik.github.io/aos/), [Motion](https://motion.dev/), [GSAP](https://gsap.com/)
 - **Visualização Geográfica:** `d3-geo`, `topojson-client`, `world-atlas`
 - **Ícones:** `react-icons` (`Fi*` / `FaInstagram`)
 
@@ -80,13 +80,14 @@ agencia_elevato/
 ├── app/
 │   ├── favicon.ico          # Favicon multi-resolução arredondado
 │   ├── globals.css          # Tokens semânticos (Light/Dark), Liquid Glass e estilos globais
-│   ├── layout.tsx           # RootLayout, fontes, providers, SEO/GEO e JSON-LD
+│   ├── layout.tsx           # RootLayout, fonte Manrope, providers, SEO/GEO e JSON-LD
 │   ├── page.tsx             # Composição completa da landing page
+│   ├── videos/page.tsx      # Página dedicada com todos os vídeos (NavbarSecundario + AllVideosGrid)
 │   ├── robots.ts            # Regras de indexação (/robots.txt)
 │   └── sitemap.ts           # Mapa do site (/sitemap.xml)
 ├── components/
 │   ├── scroll/              # SmoothScrollProvider (Lenis) e AOSProvider
-│   ├── sections/            # Seções da página e subcomponentes de portfólio
+│   ├── sections/            # Seções da página, NavbarSecundario, AllVideosGrid e portfólio
 │   ├── theme/               # ThemeProvider (View Transitions) e script anti-FOUC
 │   └── ui/                  # Componentes visuais (RidgelineMountains, GlobePulse, Grainient, ScrollExpand...)
 ├── data/                    # Conteúdos estruturados (serviços, portfólio, vídeos, depoimentos, mapa...)

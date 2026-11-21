@@ -8,9 +8,10 @@
 ## 1. Visão Geral & Stack
 
 - **Framework:** Next.js `16.4.6` (App Router + Turbopack)
-- **UI:** React `19.3` + TypeScript `5` + Tailwind CSS `4.3`
-- **Motion & Scroll:** `lenis` (`lenis/react`), `aos`, `motion`, `gsap`, `react-typed`
-- **Mapas & Gráficos:** `d3-geo`, `topojson-client`, `world-atlas`, Canvas 2D (`RidgelineMountains`) e shader/gradiente (`Grainient`)
+- **UI:** React `19.3` + TypeScript `5` + Tailwind CSS `4.3` + Fonte principal `Manrope` (`next/font/google`)
+- **Motion & Scroll:** `lenis` (`lenis/react`), `aos`, `motion`, `gsap`
+- **Mapas & Gráficos:** `d3-geo`, `topojson-client`, `world-atlas`, Canvas 2D + SVG determinístico SSR (`RidgelineMountains`) e shader/gradiente (`Grainient`)
+- **Rotas:** `/` (landing page principal) e `/videos` (`app/videos/page.tsx` com `NavbarSecundario`, `AllVideosGrid` e `Footer` simplificado)
 - **Idioma da interface e comunicação:** Português do Brasil (`pt-BR`)
 
 ---
@@ -40,7 +41,7 @@
 - **Transição unificada:** usa `document.startViewTransition` com callback **100% síncrona** (`applyThemeToDocument` + `flushSync(() => emitThemeChange())`) e `.finished.catch(() => {})` para cliques rápidos.
 - **NUNCA** usar `await requestAnimationFrame(...)` dentro de `startViewTransition` — o navegador pausa `rAF` durante a espera da callback e gera `Runtime TimeoutError`.
 - **NUNCA** reintroduzir `transition: background-color` individual em `body`/`header`/`section` na troca de tema — gradientes CSS (`from-canvas`) e `<canvas>` não acompanham `background-color`, causando glitch visual em 3 faixas entre Navbar, Hero e Vídeos.
-- `RidgelineMountains.tsx` usa `useLayoutEffect` no cliente para redesenhar o `<canvas>` sincronamente dentro do `flushSync`.
+- `RidgelineMountains.tsx` renderiza uma silhueta SVG determinística já no SSR (aparecendo em `0ms` junto com a Navbar) e usa `React.useLayoutEffect` no cliente para redesenhar o `<canvas>` sincronamente dentro do `flushSync`, com cache da geometria base (`baseTone` / `baseMk`) e suporte à prop `staticOnly` (atualmente ativa em `Hero.tsx` para teste).
 
 ### 3.2 Scroll Fluido (Lenis) & Animate On Scroll (AOS)
 - **Lenis (`components/scroll/SmoothScrollProvider.tsx`):** `ReactLenis` com `root`, `autoRaf: true`, `lerp: 0.085`, `smoothWheel: true`, `anchors: true`, `autoToggle: true` e fallback para `prefers-reduced-motion: reduce`. Em `app/globals.css`, manter `html.lenis-smooth { scroll-behavior: auto !important; }`.
@@ -49,27 +50,37 @@
 - **Exceções intencionais:** `Hero`, `Videos` e `Resultados` possuem animações próprias (digitação sequencial, coverflow e count-up por `IntersectionObserver`) e não devem receber `data-aos` concorrente.
 
 ### 3.3 Regras Específicas de UI e Responsividade
-- **Navbar (`Navbar.tsx`):**
-  - Logo fixa em `setinha.svg` (sem sombra e sem alternar no scroll). Links sem sublinhado, hover roxo.
-  - **Mobile (`< lg`):** sem menu hambúrguer; barra sempre com fundo glass fixo (sem lógica de scroll), exibindo apenas logo, ícone do Instagram, alternador de tema e botão `"Entre em contato"`.
-- **Hero (`Hero.tsx`):**
-  - Sem logo acima do título; grid quadriculado preservado.
+- **Navbar (`Navbar.tsx`) e `NavbarSecundario.tsx`:**
+  - Logo fixa em `setinha.svg` (sem sombra e sem alternar no scroll). Links sem sublinhado, hover roxo, na ordem oficial da página (`Serviços` → `Resultados` → `Sobre` → `Onde chegamos` → `Portfólio` → `Depoimentos`) com scroll spy contínuo via `requestAnimationFrame` (`TRACKED_SECTIONS`) destacando em roxo (`text-brand dark:text-brand-lilac`) a seção ativa. Instagram oficial: `https://www.instagram.com/agenciaelevato/`.
+  - **Mobile (`< lg`):** sem menu hambúrguer; barra sempre com fundo glass fixo, exibindo apenas logo, ícone do Instagram, alternador de tema e botão `"Entre em contato"`.
+  - **Rotas secundárias (`NavbarSecundario.tsx`):** botão Voltar à esquerda, `setinha.svg` centralizada, Instagram + alternador de tema à direita.
+- **Hero (`Hero.tsx` & `GradientText.tsx`):**
+  - Sem logo acima do título; grid quadriculado + pauta quíntupla vertical à direita preservados.
+  - Entrada sincronizada pós-hidratação (`document.fonts.ready` com teto de `120ms` + `rAF`), usando `SmoothTypedText` (`.hero-type-char` / `.hero-type-word`) com hierarquia de velocidades: **título mais lento** (`58ms/52ms`), **subtítulo médio** (`22ms`) e **texto de apoio mais rápido** (`8ms`). `GradientText` pré-calcula o gradiente `flow` no primeiro render (sem salto `linear → radial`).
   - **Mobile:** `h1` grande quebrando em 2 linhas (`"O próximo nível"` / `"começa aqui."`), voltando a 1 linha em `sm+`. Texto de apoio compacto com quebra controlada no mobile e linha única em `lg+`.
-  - Botão `"conheça mais sobre a agência"` exibe a seta para baixo sem fundo circular.
-- **Vídeos (`Videos.tsx`):**
-  - Botão `"clique para ver em tela cheia"` usa `bg-[#08080A]/75`, `backdrop-blur-sm`, `[transform:translateZ(0)]` e `whitespace-nowrap` para impedir texto borrado por subpixel em GPUs mobile.
+  - Botão `"deslize para conhecer mais sobre a agência"` exibe a seta para baixo sem fundo circular.
+- **Vídeos (`Videos.tsx` & `app/videos/page.tsx`):**
+  - Entrada escalonada 3D do centro para as laterais (sem `filter: blur()` na seção), preload restrito aos 5 posters visíveis com atualização única de estado e montagem dos `<video>` apenas após `hasEntered`.
+  - Botão `"clique para ver em tela cheia"` **sem fundo** (`bg-transparent`), com `[transform:translateZ(0)]`, `drop-shadow` e `whitespace-nowrap`.
+  - Botão `"Ver todos os vídeos"` abaixo do coverflow em estilo outline (texto roxo, sem fundo, apenas borda) levando para `/videos`.
 - **Serviços (`Servicos.tsx` & `data/servicos.ts`):**
-  - Seção `min-h-screen`, wrapper interno obrigatoriamente com `w-full`, entregáveis 1 por linha com suporte a negrito (`**texto**`).
+  - Seção `min-h-screen`, wrapper interno obrigatoriamente com `w-full`, sem traço vertical entre título e descrição nos cards, entregáveis 1 por linha com suporte a negrito (`**texto**`).
   - Drag customizado restrito a `pointerType === "mouse"` para preservar scroll touch nativo e `snap-mandatory` no mobile/tablet.
-- **Portfólio (`PortfolioDesign.tsx`):**
-  - Botões `Anterior` e `Próxima` sem fundo (apenas texto e ícone).
-  - Limite responsivo por página na aba Artes: **4 cards no mobile** (`< 640px`) e **6 cards** em `>= 640px`.
+- **Resultados, Sobre & Onde Chegamos (`Resultados.tsx`, `Sobre.tsx`, `OndeChegamos.tsx`, `GlobePulse.tsx`):**
+  - `Resultados`: sem bloco inferior de logo/ano.
+  - `Sobre`: sem logo e sem fundo no texto de endereço.
+  - `OndeChegamos`: sem labels/pílulas de países, com subtítulo *"Do Espírito Santo para o Mundo"* em itálico light (`font-light italic`). `GlobePulse` cancela o `requestAnimationFrame` quando sai da viewport (`IntersectionObserver`) para evitar engasgos de scroll.
+- **Portfólio (`FeedsClientes.tsx` & `PortfolioDesign.tsx`):**
+  - Linhas verticais laterais contínuas saindo de `FeedsClientes` (acima do dissolve basal) até os cards de `PortfolioDesign` (sem linha vertical no final de `PortfolioDesign`).
+  - Em `FeedsClientes`, `FEED // 01 DE 31` e `DIREÇÃO VISUAL & CONTEÚDO` (sem seta) têm espaçamento lateral (`px-16`), e apenas slides na janela `±2` do ativo montam `<Image>` para manter o scroll fluido.
+  - Em `PortfolioDesign`, botões `Anterior` e `Próxima` sem fundo; limite responsivo na aba Artes: **4 cards no mobile** (`< 640px`) e **6 cards** em `>= 640px`.
 - **Posicionamento (`Posicionamento.tsx`):**
-  - Sem bordas superior/inferior; frase centralizada, leve e itálica, com quebra fluida no mobile e linha única em `sm+`.
+  - Sem bordas superior/inferior e sem montanha; frase centralizada, leve e itálica, com quebra fluida no mobile e linha única em `sm+`.
 - **CTA & Fundadores (`CTA.tsx`, `Fundadores.tsx`):**
-  - Componentes separados. No CTA, `"sabe como fazer isso."` usa estilo marca-texto (`bg-brand text-white`); dois botões (WhatsApp + Instagram outline roxo); celulares diagonais sem pílulas `@` ou labels extras e com hover apenas em `translateY` no link interno.
+  - Componentes separados. No CTA, `"sabe como fazer isso."` usa estilo marca-texto (`bg-brand text-white`); dois botões (WhatsApp + Instagram outline roxo); celulares diagonais sem pílulas `@` ou labels extras.
+  - Em `Fundadores`, sem eyebrow *"Elevato Fundadores"*, usando `public/img/fundadores/Retrato corporativo dos fundadores da Elevato.webp`.
 - **Footer (`Footer.tsx`):**
-  - Sem borda superior (`border-t`), degradê condicional (branco → roxo no Light / preto → roxo no Dark), logos `Logo 2 light.svg` e `Logo 2 dark.svg`, copyright quebrado em 2 linhas e assinatura `DevelopedBy` da GGABS.
+  - Sem borda superior (`border-t`) e sem linha vertical central; degradê condicional (branco → roxo no Light / preto → roxo no Dark), logos `Logo 2 light.svg` e `Logo 2 dark.svg`, copyright quebrado em 2 linhas, assinatura `DevelopedBy` da GGABS e props opcionais `hideGrid` e `backToHome` para rotas secundárias.
 
 ---
 
@@ -77,9 +88,9 @@
 
 - **Domínio canônico:** `https://www.elevatoagencia.com.br` (configurável via `NEXT_PUBLIC_SITE_URL`).
 - **Title oficial:** `"Elevato Estratégia"`.
-- **Ativos gerados via FFmpeg a partir de `public/img/marca/icone cor e fundo.png`:**
-  - `public/favicon.ico` e `app/favicon.ico`: multi-resolução (`32×32`, `64×64`, `128×128`) com bordas arredondadas.
-  - `public/img/marca/favicon-rounded.png` (`512×512`) e `public/img/marca/apple-touch-icon.png` (`180×180`).
+- **Ativos gerados via FFmpeg a partir de `public/img/marca/perfil.webp` (originalmente `perfil.jpg`):**
+  - `public/favicon.ico` e `app/favicon.ico`: multi-resolução (`16×16`, `32×32`, `48×48`, `64×64`, `128×128`), circular e sem fundo branco.
+  - `public/img/marca/favicon-rounded.png` (`512×512`) e `public/img/marca/apple-touch-icon.png` (`180×180`), circulares sem fundo branco.
   - `public/img/marca/og-elevato.jpg` (`1200×1200`, ~73 KB, sem espaços na URL) para preview confiável no WhatsApp e redes sociais.
 - **Dados estruturados & Crawl:** `JSON-LD` (`MarketingAgency`, `LocalBusiness`, `OfferCatalog`, `Review`, `WebSite` com `creator: GGABS TECH & DESIGN`) em `app/layout.tsx`, acompanhado de `app/robots.ts` e `app/sitemap.ts`.
 

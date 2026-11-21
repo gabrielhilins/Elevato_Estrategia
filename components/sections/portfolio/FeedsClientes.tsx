@@ -37,22 +37,26 @@ function getInitials(name: string): string {
 function FeedScreenSlide({
   feed,
   index,
+  shouldRenderMedia,
 }: {
   feed: ClientFeedItem;
   index: number;
+  shouldRenderMedia: boolean;
 }) {
   if (feed.screenshot) {
     return (
       <div className="relative h-full w-full shrink-0 select-none bg-[#0D0D12]">
-        <Image
-          src={feed.screenshot}
-          alt={`Feed do cliente ${index + 1}`}
-          fill
-          priority={index === 0}
-          sizes="(max-width: 640px) 270px, 300px"
-          draggable={false}
-          className="pointer-events-none object-cover object-center"
-        />
+        {shouldRenderMedia && (
+          <Image
+            src={feed.screenshot}
+            alt={`Feed do cliente ${index + 1}`}
+            fill
+            priority={index === 0}
+            sizes="(max-width: 640px) 270px, 300px"
+            draggable={false}
+            className="pointer-events-none object-cover object-center"
+          />
+        )}
       </div>
     );
   }
@@ -371,6 +375,43 @@ export function FeedsClientes() {
       onKeyDown={handleKeyDown}
       className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas py-[var(--section-y)]"
     >
+      {/* Geometria orbital assimétrica de 1px + linhas verticais laterais contínuas até os cards de PortfolioDesign */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+      >
+        {/* Arcos concêntricos finos irradiando atrás do celular */}
+        <div className="absolute left-1/2 top-[52%] h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/12 sm:h-[600px] sm:w-[600px] lg:h-[680px] lg:w-[680px] dark:border-white/8" />
+        <div className="absolute left-1/2 top-[52%] h-[660px] w-[660px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/8 sm:h-[780px] sm:w-[780px] lg:h-[880px] lg:w-[880px] dark:border-white/5" />
+
+        {/* Eixo horizontal de 1px com metadados editoriais nas laterais (lg+) */}
+        <div className="absolute inset-0 mx-auto hidden max-w-[1240px] items-center justify-between px-16 lg:flex">
+          <div className="flex w-[240px] flex-col items-start gap-2">
+            <span className="t-meta text-muted">
+              FEED // {String(activeIndex + 1).padStart(2, "0")} DE{" "}
+              {String(total).padStart(2, "0")}
+            </span>
+            <span className="h-px w-full bg-gradient-to-r from-border-strong to-transparent" />
+          </div>
+
+          <div className="flex w-[240px] flex-col items-end gap-2">
+            <span className="t-meta text-brand dark:text-brand-lilac">
+              DIREÇÃO VISUAL &amp; CONTEÚDO
+            </span>
+            <span className="h-px w-full bg-gradient-to-l from-border-strong to-transparent" />
+          </div>
+        </div>
+
+        {/* Dissolve basal suave preparando a superfície S1 Névoa de PortfolioDesign */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-canvas-alt" />
+
+        {/* Linhas verticais laterais de 1px acima do dissolve basal para tocar perfeitamente na continuação de PortfolioDesign */}
+        <div className="absolute inset-0 mx-auto flex max-w-[1240px] justify-between px-5 sm:px-8 lg:px-10">
+          <span className="hidden h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-border-strong lg:block" />
+          <span className="hidden h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-border-strong lg:block" />
+        </div>
+      </div>
+
       <div className="relative z-10 mx-auto max-w-[1240px] px-3 sm:px-8 lg:px-10">
         {/* Cabeçalho limpo */}
         <header
@@ -453,7 +494,7 @@ export function FeedsClientes() {
 
                 {/* Pista deslizante de capturas de perfil */}
                 <div
-                  className="flex h-full w-full will-change-transform"
+                  className="flex h-full w-full"
                   style={{
                     transform: `translate3d(calc(${-activeIndex * 100}% + ${dragOffset}px), 0, 0)`,
                     transition: isDragging
@@ -461,9 +502,20 @@ export function FeedsClientes() {
                       : "transform 460ms cubic-bezier(0.22, 1, 0.36, 1)",
                   }}
                 >
-                  {CLIENT_FEEDS.map((feed, idx) => (
-                    <FeedScreenSlide key={feed.id} feed={feed} index={idx} />
-                  ))}
+                  {CLIENT_FEEDS.map((feed, idx) => {
+                    const dist = Math.min(
+                      Math.abs(idx - activeIndex),
+                      total - Math.abs(idx - activeIndex),
+                    );
+                    return (
+                      <FeedScreenSlide
+                        key={feed.id}
+                        feed={feed}
+                        index={idx}
+                        shouldRenderMedia={dist <= 2}
+                      />
+                    );
+                  })}
                 </div>
 
                 {/* Indicador inferior (Home Bar) fixo */}
@@ -521,6 +573,27 @@ export function FeedsClientes() {
           <p className="mt-1 font-sans text-[11.5px] text-muted sm:hidden">
             {FEEDS_CONTENT.swipeHint}
           </p>
+
+          {/* Conector vertical tracejado roxo (⇣) conectando FeedsClientes a PortfolioDesign (DNA ELEVATO PULSO/ROTA) */}
+          <div
+            aria-hidden="true"
+            className="mt-8 flex flex-col items-center text-brand-vivid opacity-75 sm:mt-10"
+          >
+            <span className="h-8 w-px border-l border-dashed border-current" />
+            <svg
+              viewBox="0 0 12 12"
+              fill="none"
+              className=" -mt-1 h-3 w-3"
+            >
+              <path
+                d="M2.5 4.5L6 8L9.5 4.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
         </div>
       </div>
     </section>

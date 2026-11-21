@@ -8,12 +8,29 @@ import { useTheme } from "@/components/theme/ThemeProvider";
 
 const NAV_LINKS = [
   { label: "Serviços", href: "#servicos" },
-  { label: "Sobre", href: "#sobre" },
   { label: "Resultados", href: "#resultados" },
+  { label: "Sobre", href: "#sobre" },
+  { label: "Onde chegamos", href: "#onde-chegamos" },
   { label: "Portfólio", href: "#portfolio" },
   { label: "Depoimentos", href: "#depoimentos" },
-  { label: "Onde chegamos", href: "#onde-chegamos" },
 ] as const;
+
+const INSTAGRAM_URL = "https://www.instagram.com/agenciaelevato/";
+
+const TRACKED_SECTIONS: ReadonlyArray<{ id: string; href: string }> = [
+  { id: "hero", href: "" },
+  { id: "videos", href: "" },
+  { id: "servicos", href: "#servicos" },
+  { id: "resultados", href: "#resultados" },
+  { id: "sobre", href: "#sobre" },
+  { id: "onde-chegamos", href: "#onde-chegamos" },
+  { id: "feeds-clientes", href: "#portfolio" },
+  { id: "portfolio", href: "#portfolio" },
+  { id: "posicionamento", href: "" },
+  { id: "depoimentos", href: "#depoimentos" },
+  { id: "contato", href: "" },
+  { id: "fundadores", href: "" },
+];
 
 function ThemeToggleButton({ compact = false }: { compact?: boolean }) {
   const { theme, mounted, toggleTheme } = useTheme();
@@ -49,14 +66,56 @@ function ThemeToggleButton({ compact = false }: { compact?: boolean }) {
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("");
 
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 28);
+    let rafId: number | null = null;
+
+    const updateNavbarState = () => {
+      rafId = null;
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 28);
+
+      if (scrollY < 40) {
+        setActiveHref("");
+        return;
+      }
+
+      const refY = Math.min(window.innerHeight * 0.35, 280);
+      let matchedHref = "";
+
+      for (const section of TRACKED_SECTIONS) {
+        const el = document.getElementById(section.id);
+        if (!el) continue;
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= refY && rect.bottom > refY) {
+          matchedHref = section.href;
+          break;
+        }
+      }
+
+      setActiveHref(matchedHref);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateNavbarState);
+    };
+
+    updateNavbarState();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("hashchange", scheduleUpdate);
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("hashchange", scheduleUpdate);
+    };
   }, []);
 
   return (
@@ -75,6 +134,14 @@ export function Navbar() {
               : "h-[60px] border-border-subtle bg-[var(--glass-bg-strong)] shadow-[0_14px_38px_-14px_rgba(8,8,10,0.18)] backdrop-blur-xl sm:h-[62px] dark:shadow-[0_18px_48px_-12px_rgba(0,0,0,0.7)] lg:h-[76px] lg:border-transparent lg:bg-transparent lg:shadow-none lg:backdrop-blur-none lg:dark:shadow-none"
           }`}
         >
+          {/* Filete especular superior sutil ao rolar */}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-brand-accent/45 to-transparent transition-opacity duration-500 ${
+              isScrolled ? "opacity-100" : "opacity-0 lg:opacity-0"
+            }`}
+          />
+
           {/* ==================== DESKTOP / NOTEBOOK (lg+) ==================== */}
           <div className="hidden w-full items-center justify-between lg:flex">
             {/* Logo Setinha Fixa em degradê */}
@@ -98,24 +165,37 @@ export function Navbar() {
             {/* Div dos links de navegação: centralizada no espaço restante para manter a mesma distância da logo e do bloco de ações à direita */}
             <div className="flex flex-1 items-center justify-center px-4 xl:px-6">
               <ul className="flex items-center gap-5 xl:gap-7">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="whitespace-nowrap py-2 text-[13.5px] font-medium tracking-[-0.01em] text-secondary transition-colors duration-200 hover:text-brand dark:hover:text-brand-lilac xl:text-[14.5px]"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
+                {NAV_LINKS.map((link) => {
+                  const isActive = activeHref === link.href;
+                  return (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        aria-current={isActive ? "location" : undefined}
+                        className={`whitespace-nowrap py-2 text-[13.5px] font-medium tracking-[-0.01em] transition-colors duration-200 hover:text-brand dark:hover:text-brand-lilac xl:text-[14.5px] ${
+                          isActive
+                            ? "text-brand dark:text-brand-lilac"
+                            : "text-secondary"
+                        }`}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
-            {/* Lado Direito: Instagram (sem fundo), Modo Claro/Escuro (sem fundo), Botão Entre em contato */}
+            {/* Lado Direito: Divisor 1px + Instagram (sem fundo), Modo Claro/Escuro (sem fundo), Botão Entre em contato */}
             <div className="flex shrink-0 items-center gap-2 xl:gap-3">
+              <span
+                aria-hidden="true"
+                className="mr-1 h-4 w-px bg-border-strong/75"
+              />
+
               {/* Ícone Instagram sem fundo */}
               <a
-                href="https://instagram.com"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram da Elevato Estratégia"
@@ -159,7 +239,7 @@ export function Navbar() {
             <div className="flex items-center gap-1 sm:gap-2">
               {/* Instagram Mobile sem fundo */}
               <a
-                href="https://instagram.com"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram da Elevato Estratégia"
