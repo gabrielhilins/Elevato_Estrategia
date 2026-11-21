@@ -131,7 +131,7 @@ export function Navbar() {
               {/* Botão Entre em Contato */}
               <a
                 href="#contato"
-                className="group ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-4.5 py-2.5 text-[13.5px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_rgba(108,43,255,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_28px_-6px_rgba(138,63,252,0.68)] xl:px-5 xl:text-[14px]"
+                className="group ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-4.5 py-2.5 text-[13.5px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_8px_20px_-8px_rgba(108,43,255,0.45)] transition-all duration-200 hover:-translate-y-px hover:bg-brand-hover hover:shadow-[0_12px_24px_-8px_rgba(108,43,255,0.55)] xl:px-5 xl:text-[14px]"
               >
                 <span>Entre em contato</span>
                 <FiArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -174,7 +174,7 @@ export function Navbar() {
               {/* Botão Entre em Contato Mobile */}
               <a
                 href="#contato"
-                className="group ml-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-3.5 py-2 text-[12px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_20px_-6px_rgba(108,43,255,0.55)] transition-all duration-200 active:scale-95 sm:px-4 sm:py-2.5 sm:text-[13.5px]"
+                className="group ml-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-3.5 py-2 text-[12px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_8px_18px_-8px_rgba(108,43,255,0.45)] transition-all duration-200 active:scale-95 sm:px-4 sm:py-2.5 sm:text-[13.5px]"
               >
                 <span>Entre em contato</span>
                 <FiArrowUpRight className="h-3 w-3 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

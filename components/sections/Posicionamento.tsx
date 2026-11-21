@@ -5,35 +5,42 @@ export function Posicionamento() {
     <section
       id="posicionamento"
       aria-label="Posicionamento de marca"
-      className="relative flex min-h-[360px] w-full items-center justify-center overflow-hidden bg-[#08080A] py-16 sm:min-h-[400px] sm:py-20 lg:min-h-[440px] lg:py-24"
+      className="on-night surface-night-violet grain relative isolate flex min-h-[30rem] w-full flex-col overflow-hidden sm:min-h-[36rem] lg:min-h-[42rem]"
     >
-      {/* Imagem de fundo da sede com opacidade e presença equilibradas */}
-      <div className="pointer-events-none absolute inset-0 select-none overflow-hidden">
+      {/* Foto da sede em duotone violeta (a luminância da foto pinta sobre o violeta da superfície) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden"
+      >
         <Image
           src="/img/sede/ambiente-posicionamento.webp"
-          alt="Ambiente da sede Elevato com iluminação roxa"
+          alt=""
           fill
           priority={false}
           sizes="100vw"
-          className="object-cover object-[center_38%] opacity-50"
+          className="object-cover object-[center_38%] opacity-20 mix-blend-luminosity"
         />
-
-        {/* Overlay escuro translúcido para garantir contraste e legibilidade com a nova tonalidade roxa */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[#08080A]/50"
-        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--violet-deep-a)]/75 via-[var(--violet-deep-a)]/20 to-[var(--violet-deep-a)]/85" />
       </div>
 
-      {/* Conteúdo central */}
-      <div
-        data-aos="zoom-in"
-        data-aos-duration="900"
-        className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center justify-center px-4 text-center sm:px-6"
-      >
-        <p className="max-w-xs font-sans text-[1.125rem] font-light italic leading-[1.4] tracking-[-0.01em] text-[#F7F7F5]/85 xs:max-w-md sm:max-w-none sm:whitespace-nowrap sm:text-[1.25rem] md:text-[1.375rem] lg:text-[1.5rem]">
-          Nosso foco é construir um posicionamento forte para a sua marca.
-        </p>
+      {/* Réguas verticais de 1px, como nos criativos */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
+        <span className="absolute inset-y-0 left-[5%] w-px bg-[var(--hairline-night)]" />
+        <span className="absolute inset-y-0 left-[9%] hidden w-px bg-white/10 sm:block" />
+        <span className="absolute inset-y-0 left-[22%] hidden w-px bg-[var(--hairline-night)] lg:block" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
+        <div
+          data-aos="fade-up"
+          data-aos-duration="800"
+          className="flex flex-1 flex-col items-center justify-center py-14 text-center sm:py-16"
+        >
+          <p className="max-w-[22ch] text-[clamp(1.875rem,1.2rem+2.8vw,3.5rem)] font-light leading-[1.1] tracking-[-0.03em] text-[var(--text-on-night-soft)] sm:max-w-[26ch]">
+            Nosso foco é construir um <em className="t-em">posicionamento forte</em>{" "}
+            para a sua marca.
+          </p>
+        </div>
       </div>
     </section>
   );

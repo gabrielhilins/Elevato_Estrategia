@@ -340,11 +340,26 @@ export default function ScrollExpand({
     let target = 0;
     let running = false;
 
-    const measure = () => {
+    let lastMeasuredW = 0;
+    let lastMeasuredH = 0;
+
+    const measure = (force = false) => {
       const c = propsRef.current;
       const stageH = c.useWindowScroll ? window.innerHeight : root.clientHeight;
       const stageW = stage.clientWidth || root.clientWidth || window.innerWidth;
       if (stageH <= 0 || stageW <= 0) return;
+
+      // Evita recalcular a altura da pista por micro-variações da barra de endereço no mobile
+      if (
+        !force &&
+        lastMeasuredW === stageW &&
+        Math.abs(stageH - lastMeasuredH) < 120
+      ) {
+        return;
+      }
+
+      lastMeasuredW = stageW;
+      lastMeasuredH = stageH;
 
       stage.style.height = `${stageH}px`;
       stage.style.setProperty(
@@ -500,19 +515,24 @@ export default function ScrollExpand({
     };
 
     const onResize = () => {
-      measure();
+      measure(false);
       target = readProgress();
       current = target;
       applyProgress(current);
     };
 
-    measure();
+    measure(true);
     target = readProgress();
     current = target;
     applyProgress(current);
 
     if (document.fonts?.ready) {
-      document.fonts.ready.then(onResize);
+      document.fonts.ready.then(() => {
+        measure(true);
+        target = readProgress();
+        current = target;
+        applyProgress(current);
+      });
     }
 
     const scroller = useWindowScroll ? window : root;

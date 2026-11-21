@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer
       aria-label="Rodapé institucional"
-      className="relative w-full overflow-x-clip bg-gradient-to-b from-[#FFFFFF] via-[#FAF7FF] to-[#6C2BFF]/20 pt-14 pb-10 text-primary transition-colors duration-300 sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-14 dark:from-[#08080A] dark:via-[#120B24] dark:to-[#6C2BFF]/35 dark:text-[#F7F7F5]"
+      className="relative w-full overflow-x-clip bg-gradient-to-b from-[#FFFFFF] via-[#FAF7FF] to-[#6C2BFF]/20 pt-14 pb-10 text-primary transition-colors duration-300 sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-14 dark:from-[#08080A] dark:via-[var(--night-900)] dark:to-[var(--violet-deep-b)] dark:text-[#F7F7F5]"
     >
       {/* ==================== CAMADA ATMOSFÉRICA & GRID QUADRICULADO ==================== */}
       <div

@@ -68,14 +68,14 @@ export function CTA() {
     <section
       id="contato"
       aria-labelledby="cta-heading"
-      className="relative flex min-h-[90vh] w-full scroll-mt-20 flex-col justify-center overflow-x-clip bg-canvas py-16 sm:py-20 lg:min-h-screen lg:py-24"
+      className="relative flex min-h-[90vh] w-full scroll-mt-20 flex-col justify-center overflow-x-clip bg-canvas py-[var(--section-y)] lg:min-h-screen"
     >
       <div className="mx-auto w-full max-w-[1340px] px-4 sm:px-8 lg:px-10">
         {/* ==================== PALCO / CONTAINER EDITORIAL DO CTA ==================== */}
         <div
           data-aos="fade-up"
           data-aos-duration="800"
-          className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-gradient-to-br from-surface via-surface to-[#F4EEFF]/80 px-6 py-14 shadow-[0_24px_70px_-28px_rgba(8,8,10,0.14)] sm:rounded-[36px] sm:px-12 sm:py-20 lg:px-16 lg:py-24 xl:px-20 xl:py-28 dark:border-white/10 dark:from-[#101016] dark:via-[#0D0D13] dark:to-[#170E2B] dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.78)]"
+          className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-gradient-to-br from-surface via-surface to-[#F4EEFF]/80 px-6 py-14 shadow-[0_24px_70px_-28px_rgba(8,8,10,0.14)] sm:rounded-[36px] sm:px-12 sm:py-20 lg:px-16 lg:py-24 xl:px-20 xl:py-28 dark:border-white/10 dark:from-[var(--violet-deep-a)] dark:via-[var(--night-800)] dark:to-[var(--violet-deep-b)] dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.78)]"
         >
           {/* Filete especular superior em degradê da marca */}
           <span
@@ -127,12 +127,8 @@ export function CTA() {
                   href="https://wa.me/5527981446677?text=Ol%C3%A1!%20Quero%20contar%20a%20hist%C3%B3ria%20da%20minha%20marca%20com%20a%20Elevato%20Estrat%C3%A9gia."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex min-h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-brand px-7 py-3.5 font-sans text-[0.96875rem] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_28px_-8px_rgba(108,43,255,0.56)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_16px_34px_-8px_rgba(138,63,252,0.7)] sm:w-auto"
+                  className="group relative inline-flex min-h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-brand px-7 py-3.5 font-sans text-[0.96875rem] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_10px_24px_-10px_rgba(108,43,255,0.45)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-px hover:bg-brand-hover hover:shadow-[0_14px_28px_-10px_rgba(108,43,255,0.55)] sm:w-auto"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/22 to-transparent transition-transform duration-700 ease-[var(--ease-elevato)] group-hover:translate-x-full"
-                  />
                   <span className="relative">Quero contar minha história com vocês</span>
                   <FiArrowUpRight
                     aria-hidden="true"

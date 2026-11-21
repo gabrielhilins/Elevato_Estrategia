@@ -15,6 +15,7 @@ import {
   type PortfolioCategory,
 } from "@/data/portfolio";
 import { ArtVisual, BrandApplicationVisual } from "./PortfolioArtworkPreview";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 
 const DESKTOP_ITEMS_PER_PAGE = 6;
 const MOBILE_ITEMS_PER_PAGE = 4;
@@ -128,7 +129,7 @@ export function PortfolioDesign() {
     <section
       id="portfolio"
       aria-labelledby="portfolio-heading"
-      className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas py-16 sm:py-20 lg:py-24"
+      className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas-alt py-[var(--section-y)]"
     >
       <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
         {/* Cabeçalho monumental centralizado */}
@@ -136,12 +137,7 @@ export function PortfolioDesign() {
           data-aos="fade-up"
           className="mx-auto flex max-w-3xl flex-col items-center text-center"
         >
-          <h2
-            id="portfolio-heading"
-            className="font-display text-[2.5rem] font-bold uppercase leading-[0.98] tracking-[0.08em] text-primary sm:text-[3.75rem] sm:tracking-[0.1em] lg:text-[4.5rem] lg:tracking-[0.12em]"
-          >
-            {PORTFOLIO_DESIGN_CONTENT.title}
-          </h2>
+          <SectionTitle id="portfolio-heading">{PORTFOLIO_DESIGN_CONTENT.title}</SectionTitle>
           <p className="mt-3 max-w-[58ch] font-sans text-[0.875rem] leading-[1.6] text-secondary sm:mt-4 sm:text-[0.9375rem] lg:text-[1rem]">
             {PORTFOLIO_DESIGN_CONTENT.subtitle}
           </p>

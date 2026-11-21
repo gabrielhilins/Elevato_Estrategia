@@ -42,7 +42,7 @@ export function Hero() {
     <section
       id="hero"
       aria-label="Apresentação Elevato Estratégia"
-      className="relative z-10 w-full overflow-hidden bg-canvas pt-[116px] pb-[168px] sm:pt-[132px] sm:pb-[192px] lg:pt-[140px] lg:pb-[210px] xl:pt-[152px] xl:pb-[218px]"
+      className="relative z-10 w-full overflow-hidden bg-canvas pt-[116px] pb-[196px] sm:pt-[132px] sm:pb-[224px] lg:pt-[140px] lg:pb-[244px] xl:pt-[152px] xl:pb-[256px]"
     >
       {/* ==================== CAMADA ATMOSFÉRICA & MONTANHAS ==================== */}
       <div
@@ -86,7 +86,7 @@ export function Hero() {
       {/* ==================== CONTEÚDO PRINCIPAL DO HERO ==================== */}
       <div className="relative z-20 mx-auto flex max-w-[1280px] flex-col items-center px-4 text-center sm:px-6 lg:px-8">
         {/* Headline Principal (H1) — Digitação sequencial preservando GradientText */}
-        <h1 className="min-h-[2.2em] w-full font-display text-[clamp(2.25rem,10vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.035em] text-primary sm:min-h-[1.15em] sm:whitespace-nowrap sm:text-[clamp(2.1rem,5.4vw,4.5rem)] sm:leading-[1.08]">
+        <h1 className="min-h-[2.2em] w-full font-display text-[clamp(2.25rem,10vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-primary sm:min-h-[1.15em] sm:whitespace-nowrap sm:text-[clamp(2.1rem,5.4vw,4.5rem)] sm:leading-[1.08]">
           {titleStep === 0 ? (
             <ReactTyped
               strings={["O "]}
@@ -171,7 +171,7 @@ export function Hero() {
               : "translate-y-3 opacity-0"
           }`}
         >
-          <p className="relative mt-2 max-w-[300px] font-sans text-[0.71875rem] leading-[1.55] text-secondary sm:mt-2.5 sm:max-w-[540px] sm:text-[0.8125rem] md:max-w-[660px] md:text-[0.875rem] lg:max-w-none lg:whitespace-nowrap lg:text-[0.9375rem]">
+          <p className="relative mt-2 max-w-[330px] font-sans text-[0.8125rem] leading-[1.55] text-secondary sm:mt-2.5 sm:max-w-[540px] sm:text-[0.8125rem] md:max-w-[660px] md:text-[0.875rem] lg:max-w-none lg:whitespace-nowrap lg:text-[0.9375rem]">
             <span aria-hidden="true" className="invisible">
               Referência em produção de conteúdo para as redes sociais de empresas de diversos segmentos.
             </span>
@@ -190,7 +190,7 @@ export function Hero() {
           </p>
         </div>
 
-        {/* Botão indicador de rolagem — Espaço reservado; surge junto com os Vídeos após toda a copy */}
+        {/* Indicador de rolagem — Espaço reservado; surge junto com os Vídeos após toda a copy */}
         <div
           className={`w-full transition-[opacity,transform,filter] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             actionsVisible
@@ -199,16 +199,13 @@ export function Hero() {
           }`}
         >
           <div className="mt-7 flex w-full items-center justify-center sm:mt-8">
-            <a
-              href="#videos"
-              className="liquid-glass group inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full px-6 py-2.5 text-[13.5px] font-medium leading-none tracking-[-0.01em] text-secondary transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:border-[var(--glass-border-hover)] hover:text-primary hover:shadow-[0_8px_24px_-6px_rgba(108,43,255,0.22)] sm:text-[14.5px]"
-            >
-              <span>conheça mais sobre a agência</span>
+            <p className="inline-flex items-center justify-center gap-2 text-[13px] font-medium leading-none tracking-[-0.01em] text-secondary sm:text-[14px]">
+              <span>deslize para conhecer mais sobre a agência</span>
               <FiArrowDown
                 aria-hidden="true"
-                className="h-3.5 w-3.5 text-brand transition-transform duration-300 group-hover:translate-y-0.5 dark:text-brand-lilac"
+                className="h-3.5 w-3.5 text-brand dark:text-brand-lilac"
               />
-            </a>
+            </p>
           </div>
         </div>
       </div>

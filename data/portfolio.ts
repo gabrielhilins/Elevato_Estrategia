@@ -59,7 +59,7 @@ export interface ClientFeedItem {
 }
 
 export const PORTFOLIO_DESIGN_CONTENT = {
-  title: "PORTFÓLIO",
+  title: "Portfólio",
   subtitle:
     "Peças criadas com direção criativa estratégica e projetos completos de identidade visual pensados para posicionar marcas.",
   tabs: [
@@ -1243,7 +1243,7 @@ export const BRAND_IDENTITY_PROJECTS: readonly BrandIdentityProject[] = [
 ];
 
 export const FEEDS_CONTENT = {
-  title: "FEEDS DE CLIENTES",
+  title: "Feeds de clientes",
   subtitle: "Feeds que construímos juntos.",
   swipeHint: "Deslize ou use as setas para navegar",
 } as const;

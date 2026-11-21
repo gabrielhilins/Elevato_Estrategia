@@ -34,6 +34,7 @@ import {
   type ServiceIconKey,
   type ServiceItem,
 } from "@/data/servicos";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 
 const DELIVERABLE_ICONS: Record<ServiceIconKey, IconType> = {
   share: FiShare2,
@@ -118,7 +119,7 @@ function ServiceCard({ service }: { service: ServiceItem }) {
           </p>
         )}
 
-        <p className="mt-2 text-left font-sans text-[0.8125rem] leading-[1.55] text-secondary sm:text-justify">
+        <p className="mt-2 text-left font-sans text-[0.875rem] leading-[1.55] text-secondary">
           {renderFormattedText(service.description)}
         </p>
       </div>
@@ -137,7 +138,7 @@ function ServiceCard({ service }: { service: ServiceItem }) {
                 aria-hidden="true"
                 className="h-3 w-3 shrink-0 stroke-[2] text-brand dark:text-brand-lilac"
               />
-              <span className="font-sans text-[0.71875rem] font-medium leading-[1.3] text-primary/90">
+              <span className="font-sans text-[0.8125rem] font-medium leading-[1.3] text-primary/90">
                 {item.label}
               </span>
             </li>
@@ -151,7 +152,7 @@ function ServiceCard({ service }: { service: ServiceItem }) {
           href="#contato"
           onPointerDown={(e) => e.stopPropagation()}
           aria-label={`Saiba mais sobre ${service.name}`}
-          className={`group/btn inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[10px] px-3.5 py-2 text-[0.84375rem] font-semibold tracking-[-0.01em] transition-all duration-200 ease-[var(--ease-elevato)] ${
+          className={`group/btn inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-[0.84375rem] font-semibold tracking-[-0.01em] transition-all duration-200 ease-[var(--ease-elevato)] ${
             isFeatured
               ? "bg-gradient-to-r from-[#6C2BFF] via-[#7E34FF] to-[#9836FF] text-white shadow-[0_8px_20px_-6px_rgba(108,43,255,0.5)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_12px_24px_-6px_rgba(108,43,255,0.65)]"
               : "border border-brand/25 bg-brand/10 text-brand hover:border-brand hover:bg-brand hover:text-white hover:shadow-[0_8px_18px_-6px_rgba(108,43,255,0.4)] dark:border-brand-accent/35 dark:bg-brand/18 dark:text-brand-lilac dark:hover:border-brand dark:hover:bg-brand dark:hover:text-white"
@@ -306,7 +307,7 @@ export function Servicos() {
     <section
       id="servicos"
       aria-labelledby="servicos-heading"
-      className="relative flex min-h-screen w-full scroll-mt-20 flex-col justify-center overflow-x-clip border-b border-border-subtle py-14 sm:py-20 lg:py-24"
+      className="relative flex min-h-screen w-full scroll-mt-20 flex-col justify-center overflow-x-clip bg-canvas-alt py-[var(--section-y)]"
     >
       <div className="mx-auto w-full max-w-[1360px] px-0 sm:px-6 lg:px-8">
         {/* Cabeçalho clean e centralizado */}
@@ -314,12 +315,7 @@ export function Servicos() {
           data-aos="fade-up"
           className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center sm:px-0"
         >
-          <h2
-            id="servicos-heading"
-            className="font-display text-[2.25rem] font-bold uppercase leading-[0.98] tracking-[0.08em] text-primary sm:text-[3.5rem] sm:tracking-[0.1em] lg:text-[4.5rem] lg:tracking-[0.12em]"
-          >
-            SERVIÇOS
-          </h2>
+          <SectionTitle id="servicos-heading">Serviços</SectionTitle>
           <p className="mt-2 font-sans text-[0.875rem] font-medium tracking-[0.01em] text-secondary sm:mt-2.5 sm:text-[0.9375rem] lg:text-[1rem]">
             Conheça nossas soluções
           </p>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import {
   DEPOIMENTOS_CONTENT,
   TESTIMONIALS,
@@ -71,7 +72,7 @@ function TestimonialCard({
 
       {/* Texto do depoimento */}
       <blockquote className="mt-5 border-t border-border-subtle pt-5">
-        <p className="text-justify font-sans text-[0.9375rem] leading-[1.68] text-primary/85 sm:text-[0.96875rem]">
+        <p className="text-left font-sans text-[0.9375rem] leading-[1.68] text-primary/85 sm:text-[0.96875rem]">
           &ldquo;{item.quote}&rdquo;
         </p>
       </blockquote>
@@ -84,7 +85,7 @@ export function Depoimentos() {
     <section
       id="depoimentos"
       aria-labelledby="depoimentos-heading"
-      className="relative w-full scroll-mt-20 overflow-x-clip border-b border-border-subtle bg-canvas py-16 sm:py-20 lg:py-24"
+      className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas py-[var(--section-y)]"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
         {/* Cabeçalho da seção */}
@@ -92,12 +93,7 @@ export function Depoimentos() {
           data-aos="fade-up"
           className="mx-auto flex max-w-3xl flex-col items-center text-center"
         >
-          <h2
-            id="depoimentos-heading"
-            className="font-display text-[2.125rem] font-bold uppercase leading-[0.98] tracking-[0.08em] text-primary sm:text-[3.25rem] sm:tracking-[0.1em] lg:text-[4.25rem] lg:tracking-[0.12em]"
-          >
-            {DEPOIMENTOS_CONTENT.title}
-          </h2>
+          <SectionTitle id="depoimentos-heading">{DEPOIMENTOS_CONTENT.title}</SectionTitle>
           <p className="mt-2.5 font-sans text-[0.9375rem] font-medium tracking-[0.01em] text-secondary sm:text-[1rem] lg:text-[1.0625rem]">
             {DEPOIMENTOS_CONTENT.subtitle}
           </p>
@@ -117,7 +113,7 @@ export function Depoimentos() {
             return (
               <div
                 key={item.id}
-                data-aos="flip-up"
+                data-aos="fade-up"
                 data-aos-delay={index * 90}
                 className={gridClassName}
               >

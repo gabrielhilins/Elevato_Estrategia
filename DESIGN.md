@@ -19,7 +19,7 @@ A **Elevato Estratégia** é uma agência de marketing digital e comunicação e
 ### 1.2 Atmosfera & Diretrizes-Chave do Moodboard
 1. **Alternância intencional entre claro e escuro:** O ritmo visual equilibra superfícies claras frias (`#F7F7F5`) e escuras profundas (`#08080A`), reforçado pelo sistema automático de tema por horário e por blocos estratégicos de alto contraste.
 2. **Roxo como acento estratégico, nunca em excesso:** Os tons de roxo (`#6C2BFF`), violeta (`#8A3FFC`) e magenta (`#C526FF`) atuam como energia, vetor direcional e foco (CTAs, destaques, indicadores, halos suaves e toque no *liquid glass*). A base estrutural é majoritariamente neutra e limpa.
-3. **Tipografia refinada e editorial com respiro:** Escalas mais controladas e sofisticadas, sem títulos inflados ou sufocados. Hierarquia nítida, contraste de pesos e generoso espaço negativo (*whitespace*).
+3. **Tipografia refinada e editorial com respiro (Inter, família única):** Escalas mais controladas e sofisticadas, sem títulos inflados ou sufocados. Hierarquia nítida, contraste de pesos e generoso espaço negativo (*whitespace*).
 4. **Fotografia real de pessoas como protagonista:** Uso de retratos reais, cenas autênticas de equipe, reuniões e bastidores em luz editorial/cinematográfica (ou P&B arquitetônico de alto contraste em cases). Evitar imagens genéricas artificiais.
 5. **A seta (`↗`) como linguagem visual:** O símbolo diagonal ascendente a 45° — integrado ao "a" do logotipo *Elevato* — permeia toda a interface (ícones, cortes diagonais, cantoneiras, microinterações e direção de animações).
 6. **Composições modernas, geométricas e editoriais:** Grids limpos, alinhamentos rigorosos, linhas finas (`1px`), *dot grids*, arcos orbitais luminosos e textura sutil (*film grain*) em áreas escuras.
@@ -98,6 +98,31 @@ A **Elevato Estratégia** é uma agência de marketing digital e comunicação e
 
 ---
 
+### 3.4 Superfícies, Ritmo de Seções e Acento Tipográfico
+
+**Acento tipográfico `--brand-vivid`** (`#8E24F5` Light · `#A54DFF` Dark · `#A855FF` em superfícies Noite): roxo vivo dos criativos, usado **apenas em texto** (itálico de ênfase, lockup). O roxo de ação continua `--brand-primary` (`#6C2BFF`).
+
+**Superfícies:**
+
+| Superfície | Light | Dark | Classe / Token |
+| :--- | :--- | :--- | :--- |
+| **S0 Canvas** | `#F7F7F5` | `#08080A` | `bg-canvas` |
+| **S1 Névoa** | `#EDEDEF` | `#0E0A19` | `bg-canvas-alt` (`--bg-canvas-alt`) |
+| **N-Haze** (Resultados) | igual nos dois temas | igual | `--surface-night-haze` / `RESULTADOS_GRAINIENT_COLORS` (`#05030A → #6A549C`) |
+| **N-Violet** (Posicionamento, card do CTA e base do Footer no Dark) | igual nos dois temas | igual | `--surface-night-violet`, `--violet-deep-a/b` |
+
+Paleta Noite (amostrada dos criativos): `--night-950 #07050E` · `--night-900 #120E22` · `--night-800 #1D1738` · `--night-700 #2B2150` · `--night-600 #3C2D6B` · `--night-500 #53438A` · `--haze #6A549C` · `--haze-light #A89BBA` · `--text-on-night-soft #C0AFD1`.
+
+**Sequência oficial de superfícies:** Hero S0 → Vídeos S0 → **Serviços S1** → **Resultados N-Haze** (com `.bridge-top`) → Sobre S0 → **Onde Chegamos S1** → Feeds S0 → **Portfólio Design S1** → **Posicionamento N-Violet** → Depoimentos S0 → CTA S0 (card N-Violet no Dark) → Fundadores S0 → Footer.
+
+**Utilitários (`@layer components`):** `.t-h2`, `.t-em`, `.t-lockup`, `.t-meta`, `.tnum`, `.on-night`, `.surface-night-haze`, `.surface-night-violet`, `.grain` (ruído sutil), `.bridge-top` (dissolve do canvas para a superfície Noite).
+
+**Moldura editorial (criativos):** `FrameTop` (seta `↗` + `elevato®`), `FrameBottom` (logo · segmento · ano) e réguas verticais de 1px (`--hairline-night`) estruturam os vazios das seções imersivas. Componentes em `components/ui/FrameStrip.tsx` e `SectionLockup.tsx`.
+
+**Ritmo vertical:** `--section-y` (`clamp(4rem, 2.5rem + 4.5vw, 6.5rem)`) e `--section-y-immersive` aplicados como `py-[var(--section-y)]`. Divisores full-bleed (`border-b`) foram removidos: a troca de superfície separa as seções.
+
+---
+
 ## 4. Diretrizes do Efeito *Liquid Glass* (com Toque Roxo Elevato)
 
 O acabamento *liquid glass* traduz modernidade, tecnologia e sofisticação tátil — **sempre infundido com um toque sutil do roxo da marca** (`#6C2BFF` / `#8A3FFC` / `#D9C7FF`) na refração e nas bordas especulares.
@@ -169,32 +194,39 @@ O acabamento *liquid glass* traduz modernidade, tecnologia e sofisticação tát
 
 Seguindo rigorosamente a hierarquia e a diretriz *"Tipografia menor, mais sofisticada, com respiro"* do Moodboard:
 
-### 5.1 Famílias Tipográficas (Google Fonts / `next/font/google`)
+### 5.1 Família Tipográfica (única): Inter
 
-| Papel | Fonte | Pesos | Uso Principal |
-| :--- | :--- | :--- | :--- |
-| **Display & Títulos** | `Space Grotesk` | `500`, `600`, `700` | H1–H4, KPIs numéricos (`+60`, `+420%`, `6x`), destaques |
-| **Corpo & UI** | `Inter` | `400`, `500`, `600` | Parágrafos, descrições, botões, formulários, navegação |
-| **Apoio Editorial & Labels** | `Sora` | `400`, `500`, `600` | Eyebrows/overlines em caixa alta, tags técnicas, subtítulos curtos |
-| **Alternativa Neutra** | `Manrope` | `400`, `500`, `600` | Alternativa/fallback neutro para tabelas ou micro-copy |
+O projeto usa **uma única família: Inter** (`next/font/google`, variável, estilos `normal` + `italic`, eixo óptico `opsz`). Display, corpo, labels e métricas se distinguem **apenas por peso, tamanho, itálico e tracking**. Não carregar outra família.
 
-### 5.2 Escala Tipográfica Fluida (Refinada & Responsiva)
+| Papel | Peso | Recurso |
+| :--- | :--- | :--- |
+| **Display / Títulos** | `300`–`400` (frase) + `600` (palavra-chave) | Tracking negativo; o eixo `opsz` troca automaticamente para o desenho "Display" (mais fechado) em corpos ≥ 32px |
+| **Ênfase de marca** | `600` + *itálico* + `--brand-vivid` | Classe `.t-em` (última palavra do H2, destaques dentro de frases) |
+| **Corpo & UI** | `400` / `500` | Parágrafos, botões, navegação |
+| **Labels & metadados** | `500`, caixa-alta | Classe `.t-meta` (tracking `+0.14em`, `tabular-nums`) |
+| **Lockup de seção** | `ELEVATO` itálico `600` + RÓTULO `400` caixa-alta | Classes `.t-lockup` / `SectionLockup` |
 
-| Nível | Família | Mobile (`360–430px`) | Notebook (`1280–1440px`) | Line-Height | Letter-Spacing | Peso |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Display / H1 (Hero)** | Space Grotesk | `2.125rem` (`34px`) | `3.25rem` (`52px`) — máx `3.75rem` (`60px`) | `1.06` | `-0.03em` | `600`/`700` |
-| **H2 (Título de Seção)** | Space Grotesk | `2.75rem` (`44px`) | `4.25rem`–`4.75rem` (`68px`–`76px`) | `0.98`–`1.02` | `+0.08em` a `+0.12em` (UPPERCASE) | `700` |
-| **H3 (Subseção / Card)** | Space Grotesk | `1.1875rem` (`19px`) | `1.25rem`–`1.35rem` (`20px`–`22px`) | `1.2` | `-0.02em` | `600`/`700` |
-| **KPI / Métrica** | Space Grotesk | `2.25rem` (`36px`) | `3.5rem` (`56px`) | `1.0` | `-0.03em` | `600` |
-| **Lead / Subtítulo** | Inter | `0.875rem` (`14px`) | `0.9375rem`–`1rem` (`15px`–`16px`) | `1.55` | `+0.01em` | `400`/`500` |
-| **Body (Padrão)** | Inter | `0.875rem` (`14px`) | `1rem` (`16px`) | `1.65` | `0` | `400` |
-| **Body Small** | Inter | `0.8125rem` (`13px`) | `0.875rem` (`14px`) | `1.55` | `0` | `400`/`500` |
-| **Eyebrow / Overline** | Sora | `0.6875rem` (`11px`) | `0.75rem` (`12px`) | `1.3` | `+0.18em` (UPPERCASE) | `500` |
-| **Botão / CTA** | Inter | `0.875rem` (`14px`) | `0.9375rem` (`15px`) | `1.0` | `-0.01em` | `500`/`600` |
+> O único `UPPERCASE` permitido é o **rótulo do lockup** e os **metadados** (`.t-meta`). Títulos **nunca** em caixa-alta espaçada (regra antiga `+0.12em` revogada: os criativos reais usam frase em caixa normal com contraste de peso).
 
-> **Regra de Hierarquia Visual de Cabeçalhos de Seção:** O título H2 em caixa alta deve ter escala monumental e *letter-spacing* expandido (`0.08em` a `0.12em`), de modo que sua extensão horizontal/largura de texto seja visualmente predominante em relação ao subtítulo abaixo. O subtítulo atua de forma discreta, elegante e refinada.
->
-> **Regra de Legibilidade:** Largura máxima de blocos de texto corrido limitada a `58ch`–`65ch`. Números de métricas devem usar `font-variant-numeric: tabular-nums`.
+### 5.2 Escala Tipográfica (Inter)
+
+| Nível | Mobile (`360–430px`) → Notebook (`1280–1440px`) | Peso | Line-Height | Letter-Spacing | Notas |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Display / H1 (Hero)** | `2.25rem` → `4.5rem` | `600` | `1.06` | `-0.035em` | Destaque em gradiente (sem itálico, por causa do `background-clip`) |
+| **Display XL (Resultados)** | `2.85rem` → `7.5rem` | `400` + `700` | `0.98` | `-0.03em` | Mantido como aprovado |
+| **H2 (`.t-h2` / `SectionTitle`)** | `2.25rem` → `4.25rem` | `400` + última palavra `.t-em` (`600` itálico roxo) | `1.02` | `-0.03em` | Caixa normal; `text-wrap: balance` |
+| **H3 / Card** | `1.1875rem` → `1.5rem` | `600` | `1.2` | `-0.02em` | |
+| **Lead / Subtítulo** | `1rem` → `1.375rem` | `400` (ênfase `600`) | `1.4` | `-0.01em` | Cor `--text-secondary` |
+| **Corpo** | `0.9375rem` → `1rem` | `400` | `1.65` | `0` | Máx. `58–65ch`; **nunca `text-justify`** |
+| **Corpo pequeno** | `0.8125rem` → `0.875rem` | `400` / `500` | `1.55` | `0` | **Piso de 13px** (exceção: texto legal e chips sobre mídia) |
+| **Lockup** | `0.875rem` | `ELEVATO` `600` itálico / rótulo `400` | `1.2` | `-0.03em` / `+0.04em` | |
+| **Label / Metadado** | `0.6875rem` → `0.75rem` | `500` caixa-alta | `1.3` | `+0.14em` | `tabular-nums` |
+| **KPI** | `3rem` → `5.25rem` | `700` | `1.0` | `-0.03em` | `tabular-nums lining-nums` |
+| **Botão / CTA** | `0.875rem` → `0.9375rem` | `600` | `1.0` | `-0.01em` | |
+
+**Renderização global (`app/globals.css`):** `-webkit-font-smoothing: antialiased`, `text-rendering: optimizeLegibility`, `font-kerning: normal`, `font-optical-sizing: auto`, `font-synthesis: none`, `font-feature-settings: "kern","liga","calt"`; `text-wrap: balance` em `h1–h3` e `pretty` em `p, li, blockquote`.
+
+> **Regra de Legibilidade:** largura máxima de texto corrido `58ch`–`65ch`. Métricas usam `font-variant-numeric: tabular-nums lining-nums`.
 
 ### 5.3 Biblioteca Oficial de Ícones
 - O projeto adota **`react-icons`** (`react-icons/fi`, `react-icons/fa6`, etc.) como a fonte única e padrão de ícones para microinterações, botões, redes sociais e navegação.
@@ -309,7 +341,7 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 - **Atmosfera & Elementos Visuais:**
   - Fundo com arco orbital fino luminoso (`╭`), glow roxo/magenta sutil posicionado assimetricamente e linha diagonal `45°` de acento.
   - Eyebrow em *liquid glass* (`ESTRATÉGIA · PESSOAS · IDEIAS · RESULTADOS`) com ponto luminoso em `#6C2BFF`.
-  - Headline principal em `Space Grotesk` (ex.: *"Estratégia que move marcas adiante."*) com destaque cromático pontual em `#6C2BFF`/`#8A3FFC` ou gradiente da marca em apenas 1–2 palavras-chave.
+  - Headline principal em `Inter` (ex.: *"Estratégia que move marcas adiante."*) com destaque cromático pontual em `#6C2BFF`/`#8A3FFC` ou gradiente da marca em apenas 1–2 palavras-chave.
   - Subtítulo conciso em `Inter` explicando a atuação integrada (estratégia, conteúdo, audiovisual, design e performance).
   - Par de CTAs: **CTA Primário** sólido `#6C2BFF` com seta `↗` animada + **CTA Secundário** em *liquid glass* com borda roxa sutil.
   - Composição visual editorial de apoio (retrato/cena real estratégica ou composição com fragmentos de seta `⌝` + micro-card flutuante em *liquid glass* com KPI-síntese).
@@ -358,7 +390,7 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 - **Direção Visual:**
   - Seção de **alto impacto visual** inspirada nos cards roxo/escuro do Moodboard (`+60` / `+420%` e `Case: Da visão ao resultado`).
   - Pode adotar faixa de contraste estratégico (superfície com degradê roxo controlado ou cards com *dot grid* modular + glow sutil + painéis *liquid glass* para métricas secundárias).
-  - Números grandes em `Space Grotesk` (`tabular-nums`) acompanhados de rótulos curtos em `Inter` e uma linha fina horizontal/diagonal separadora.
+  - Números grandes em `Inter` (`tabular-nums`) acompanhados de rótulos curtos em `Inter` e uma linha fina horizontal/diagonal separadora.
 - **Adaptação Notebook vs. Mobile:**
   - *Notebook:* Linha de 4 métricas principais (ou layout 2×2 com bloco narrativo editorial ao lado).
   - *Mobile:* Grid `2×2` bem espaçado com números escalados com precisão (`32px`–`36px`) para evitar quebras desarmônicas.
@@ -482,4 +514,4 @@ Para assegurar que o design da landing page transpareça sofisticação humana, 
 6. **PROIBIDO: Emojis ou símbolos clichês de IA (✨, 🚀, 💡, ⚡) em títulos e CTAs:**
    - A Elevato é uma agência de comunicação estratégica e posicionamento corporativo sério. Toda comunicação visual deve ser editorial, tipográfica e fundamentada.
 7. **Priorizar design editorial minimalista:**
-   - Respiro generoso (*whitespace*), alinhamento rigoroso, hierarquia tipográfica precisa com Space Grotesk e Inter, e protagonismo absoluto das peças e projetos reais da agência.
+   - Respiro generoso (*whitespace*), alinhamento rigoroso, hierarquia tipográfica precisa com Inter (família única), e protagonismo absoluto das peças e projetos reais da agência.

@@ -3,13 +3,20 @@
 import Image from "next/image";
 import { FiArrowDown, FiImage } from "react-icons/fi";
 import ScrollExpand from "@/components/ui/ScrollExpand";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import {
   SOBRE_CONTENT,
   SOBRE_GALLERY_ITEMS,
   type SobreGalleryItem,
 } from "@/data/sobre";
 
-function SobreSlideCard({ item }: { item: SobreGalleryItem }) {
+function SobreSlideCard({
+  item,
+  priority = false,
+}: {
+  item: SobreGalleryItem;
+  priority?: boolean;
+}) {
   return (
     <figure className="group relative h-full w-full overflow-hidden rounded-[inherit] bg-[#DCDCE0] dark:bg-[#191920]">
       {item.src ? (
@@ -18,6 +25,10 @@ function SobreSlideCard({ item }: { item: SobreGalleryItem }) {
           alt={item.alt}
           fill
           sizes="100vw"
+          unoptimized
+          priority={priority}
+          loading="eager"
+          decoding="async"
           draggable={false}
           style={{ objectPosition: item.objectPosition ?? "center center" }}
           className="pointer-events-none object-cover transition-transform duration-700 ease-[var(--ease-elevato)] group-hover:scale-[1.02]"
@@ -40,17 +51,8 @@ function SobreSlideCard({ item }: { item: SobreGalleryItem }) {
 
 const SOBRE_HEADER = (
   <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
-    <h2
-      data-aos="fade-up"
-      className="font-display text-[2.25rem] font-bold uppercase leading-[0.98] tracking-[0.08em] text-primary sm:text-[3.5rem] sm:tracking-[0.1em] lg:text-[4.25rem] lg:tracking-[0.12em]"
-    >
-      {SOBRE_CONTENT.title}
-    </h2>
-    <p
-      data-aos="fade-up"
-      data-aos-delay="120"
-      className="mt-4 max-w-[62ch] font-sans text-[0.875rem] leading-[1.62] text-secondary sm:mt-5 sm:text-[0.9375rem] lg:text-[1rem]"
-    >
+    <SectionTitle>{SOBRE_CONTENT.title}</SectionTitle>
+    <p className="mt-4 max-w-[62ch] font-sans text-[0.875rem] leading-[1.62] text-secondary sm:mt-5 sm:text-[0.9375rem] lg:text-[1rem]">
       {SOBRE_CONTENT.subtitle}
     </p>
   </header>
@@ -63,8 +65,8 @@ const SOBRE_SCROLL_HINT = (
   </span>
 );
 
-const SOBRE_SLIDES = SOBRE_GALLERY_ITEMS.map((item) => (
-  <SobreSlideCard key={item.id} item={item} />
+const SOBRE_SLIDES = SOBRE_GALLERY_ITEMS.map((item, index) => (
+  <SobreSlideCard key={item.id} item={item} priority={index === 0} />
 ));
 
 export function Sobre() {
@@ -72,7 +74,7 @@ export function Sobre() {
     <section
       id="sobre"
       aria-label="Sobre nós"
-      className="relative w-full scroll-mt-0 border-b border-border-subtle bg-canvas"
+      className="relative w-full scroll-mt-0 bg-canvas pb-10 sm:pb-14 lg:pb-16"
     >
       <ScrollExpand
         useWindowScroll
@@ -83,11 +85,11 @@ export function Sobre() {
         startWidth={46}
         startRadius={24}
         endRadius={0}
-        mediaZoom={1.2}
-        scrollDistance={0.9}
-        horizontalScrollPerSlide={0.75}
-        holdDistance={0.2}
-        smoothing={0.1}
+        mediaZoom={1.08}
+        scrollDistance={0.85}
+        horizontalScrollPerSlide={0.7}
+        holdDistance={0.15}
+        smoothing={0}
       />
     </section>
   );

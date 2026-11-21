@@ -1,6 +1,7 @@
 "use client";
 
 import { GlobePulse } from "@/components/ui/GlobePulse";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { ONDE_CHEGAMOS_CONTENT } from "@/data/onde-chegamos";
 
 export function OndeChegamos() {
@@ -8,7 +9,7 @@ export function OndeChegamos() {
     <section
       id="onde-chegamos"
       aria-labelledby="onde-chegamos-heading"
-      className="relative flex min-h-svh w-full scroll-mt-0 items-center justify-center overflow-x-clip border-b border-border-subtle bg-canvas py-14 sm:py-16"
+      className="relative flex min-h-svh w-full scroll-mt-0 items-center justify-center overflow-x-clip bg-canvas-alt py-[var(--section-y)]"
     >
       {/* Atmosfera sutil da marca Elevato */}
       <div
@@ -22,25 +23,43 @@ export function OndeChegamos() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center px-5 sm:px-8 lg:px-10">
-        {/* Título monumental minimalista (abaixo do globo no mobile; acima no desktop) */}
-        <h2
+      <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center px-5 sm:px-8 lg:px-10">
+        {/* Título (abaixo do globo no mobile; acima no desktop) */}
+        <SectionTitle
           id="onde-chegamos-heading"
-          data-aos="fade-down"
-          className="order-2 mt-7 text-center font-display text-[2.25rem] font-bold uppercase leading-[0.98] tracking-[0.08em] text-primary sm:order-1 sm:mt-0 sm:text-[3.5rem] sm:tracking-[0.1em] lg:text-[4.25rem] lg:tracking-[0.12em]"
+          data-aos="fade-up"
+          data-aos-duration="700"
+          className="order-2 mt-7 text-center sm:order-1 sm:mt-0"
         >
           {ONDE_CHEGAMOS_CONTENT.title}
-        </h2>
+        </SectionTitle>
 
         {/* Globo em rotação guiada: começa aproximado no Sudeste → afasta → EUA → Portugal */}
         <div
-          data-aos="zoom-in"
-          data-aos-duration="950"
-          data-aos-delay="120"
+          data-aos="fade-up"
+          data-aos-duration="750"
+          data-aos-delay="80"
           className="relative order-1 w-[min(90vw,62svh,440px)] sm:order-2 sm:mt-8 sm:w-[min(78vw,68svh,540px)] lg:mt-9 lg:w-[min(70vw,72svh,570px)]"
         >
           <GlobePulse />
         </div>
+
+        {/* Metadados editoriais nas laterais do globo (apenas desktop) */}
+        <dl className="absolute bottom-0 left-10 order-3 hidden max-w-[16rem] lg:block">
+          <dt className="t-meta text-muted">Origem</dt>
+          <dd className="mt-2 text-[0.9375rem] font-medium leading-snug tracking-[-0.01em] text-primary">
+            Vitória, ES
+            <span className="tnum mt-1 block text-[0.8125rem] font-normal text-secondary">
+              -20.320446, -40.336963
+            </span>
+          </dd>
+        </dl>
+        <dl className="absolute bottom-0 right-10 order-3 hidden max-w-[16rem] text-right lg:block">
+          <dt className="t-meta text-muted">Alcance</dt>
+          <dd className="mt-2 text-[0.9375rem] font-medium leading-snug tracking-[-0.01em] text-primary">
+            Brasil · EUA · Portugal
+          </dd>
+        </dl>
       </div>
     </section>
   );

@@ -30,12 +30,16 @@ export const RESULTADOS_METRICS: readonly MetricItem[] = [
   },
 ];
 
+/**
+ * Rampa "Noite Violeta" extraída dos criativos da Elevato (preto-violeta → índigo → neblina lilás).
+ * Substitui o roxo elétrico chapado; o brilho lilás fica no fim da rampa, longe do bloco de texto.
+ */
 export const RESULTADOS_GRAINIENT_COLORS = [
-  "#2B0C72",
-  "#4F17D6",
-  "#6C2BFF",
-  "#8A3FFC",
-  "#C526FF",
+  "#05030A",
+  "#1B0B33",
+  "#2E1055",
+  "#4C2F85",
+  "#6A549C",
 ];
 
 export const RESULTADOS_CONTENT = {

@@ -9,7 +9,7 @@ export interface TestimonialItem {
 }
 
 export const DEPOIMENTOS_CONTENT = {
-  title: "DEPOIMENTOS",
+  title: "Depoimentos",
   subtitle: "O que nossos clientes dizem",
 } as const;
 

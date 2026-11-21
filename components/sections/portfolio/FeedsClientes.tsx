@@ -21,6 +21,7 @@ import {
   FEEDS_CONTENT,
   type ClientFeedItem,
 } from "@/data/portfolio";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 
 const SWIPE_THRESHOLD_PX = 42;
 
@@ -253,8 +254,9 @@ export function FeedsClientes() {
   const [dragOffset, setDragOffset] = useState(0);
 
   const screenRef = useRef<HTMLDivElement>(null);
-  const dragStartXRef = useRef<number | null>(null);
+  const dragStartRef = useRef<{ x: number; y: number } | null>(null);
   const dragDeltaXRef = useRef(0);
+  const gestureAxisRef = useRef<"x" | "y" | null>(null);
   const hasCapturedRef = useRef(false);
 
   const goPrev = useCallback(() => {
@@ -267,37 +269,62 @@ export function FeedsClientes() {
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 && event.pointerType === "mouse") return;
-    dragStartXRef.current = event.clientX;
+    dragStartRef.current = { x: event.clientX, y: event.clientY };
     dragDeltaXRef.current = 0;
+    gestureAxisRef.current = null;
     hasCapturedRef.current = false;
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (dragStartXRef.current === null) return;
-    const delta = event.clientX - dragStartXRef.current;
-    dragDeltaXRef.current = delta;
+    const start = dragStartRef.current;
+    if (!start) return;
 
-    if (!hasCapturedRef.current && Math.abs(delta) > 8) {
-      hasCapturedRef.current = true;
-      setIsDragging(true);
-      try {
-        screenRef.current?.setPointerCapture?.(event.pointerId);
-      } catch {
-        // Ignora caso pointer capture não esteja disponível
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+
+    // Se o gesto foi identificado como scroll vertical, não interfere no scroll da página/Lenis
+    if (gestureAxisRef.current === "y") return;
+
+    if (gestureAxisRef.current === null) {
+      const absX = Math.abs(deltaX);
+      const absY = Math.abs(deltaY);
+
+      if (absY > 6 && absY >= absX) {
+        gestureAxisRef.current = "y";
+        dragStartRef.current = null;
+        return;
+      }
+
+      if (absX > 10 && absX > absY * 1.25) {
+        gestureAxisRef.current = "x";
+      } else {
+        return;
       }
     }
 
-    if (hasCapturedRef.current) {
-      // Leve resistência nas extremidades para feedback tátil natural
-      const isAtEdge =
-        (activeIndex === 0 && delta > 0) ||
-        (activeIndex === total - 1 && delta < 0);
-      setDragOffset(isAtEdge ? delta * 0.35 : delta);
+    dragDeltaXRef.current = deltaX;
+
+    if (!hasCapturedRef.current) {
+      hasCapturedRef.current = true;
+      setIsDragging(true);
+      if (event.pointerType === "mouse") {
+        try {
+          screenRef.current?.setPointerCapture?.(event.pointerId);
+        } catch {
+          // Ignora caso pointer capture não esteja disponível
+        }
+      }
     }
+
+    // Leve resistência nas extremidades para feedback tátil natural
+    const isAtEdge =
+      (activeIndex === 0 && deltaX > 0) ||
+      (activeIndex === total - 1 && deltaX < 0);
+    setDragOffset(isAtEdge ? deltaX * 0.35 : deltaX);
   };
 
   const finishDrag = (event?: PointerEvent<HTMLDivElement>) => {
-    if (event && hasCapturedRef.current) {
+    if (event && hasCapturedRef.current && event.pointerType === "mouse") {
       try {
         screenRef.current?.releasePointerCapture?.(event.pointerId);
       } catch {
@@ -305,10 +332,10 @@ export function FeedsClientes() {
       }
     }
 
-    if (dragStartXRef.current === null) return;
+    const hadStart = dragStartRef.current !== null;
     const delta = dragDeltaXRef.current;
 
-    if (hasCapturedRef.current) {
+    if (hadStart && hasCapturedRef.current) {
       if (delta <= -SWIPE_THRESHOLD_PX) {
         goNext();
       } else if (delta >= SWIPE_THRESHOLD_PX) {
@@ -316,8 +343,9 @@ export function FeedsClientes() {
       }
     }
 
-    dragStartXRef.current = null;
+    dragStartRef.current = null;
     dragDeltaXRef.current = 0;
+    gestureAxisRef.current = null;
     hasCapturedRef.current = false;
     setIsDragging(false);
     setDragOffset(0);
@@ -341,7 +369,7 @@ export function FeedsClientes() {
       aria-labelledby="feeds-clientes-heading"
       aria-roledescription="carousel"
       onKeyDown={handleKeyDown}
-      className="relative w-full scroll-mt-20 overflow-x-clip border-b border-border-subtle bg-canvas py-16 sm:py-20 lg:py-24"
+      className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas py-[var(--section-y)]"
     >
       <div className="relative z-10 mx-auto max-w-[1240px] px-3 sm:px-8 lg:px-10">
         {/* Cabeçalho limpo */}
@@ -349,12 +377,7 @@ export function FeedsClientes() {
           data-aos="fade-up"
           className="mx-auto flex max-w-3xl flex-col items-center px-2 text-center"
         >
-          <h2
-            id="feeds-clientes-heading"
-            className="font-display text-[2.125rem] font-bold uppercase leading-[1] tracking-[0.08em] text-primary sm:text-[3.25rem] sm:tracking-[0.1em] lg:text-[4rem] lg:tracking-[0.12em]"
-          >
-            {FEEDS_CONTENT.title}
-          </h2>
+          <SectionTitle id="feeds-clientes-heading">{FEEDS_CONTENT.title}</SectionTitle>
 
           <p className="mt-2.5 font-sans text-[0.9375rem] font-medium tracking-[0.01em] text-secondary sm:text-[1rem] lg:text-[1.0625rem]">
             {FEEDS_CONTENT.subtitle}
@@ -377,8 +400,8 @@ export function FeedsClientes() {
 
           {/* MOLDURA FIXA DO CELULAR */}
           <div
-            data-aos="zoom-in-up"
-            data-aos-duration="850"
+            data-aos="fade-up"
+            data-aos-duration="750"
             data-aos-delay="100"
             className="relative shrink-0"
           >

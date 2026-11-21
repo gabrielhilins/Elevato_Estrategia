@@ -25,7 +25,7 @@ export interface HighlightedTerritory {
 }
 
 export const ONDE_CHEGAMOS_CONTENT = {
-  title: "ONDE CHEGAMOS",
+  title: "Onde chegamos",
   exploreHint: "Arraste para explorar ou toque em um destino",
 } as const;
 

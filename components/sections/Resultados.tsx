@@ -119,7 +119,7 @@ export function Resultados() {
       ref={sectionRef}
       id="resultados"
       aria-labelledby="resultados-heading"
-      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#6C2BFF] py-20 text-[#F7F7F5] selection:bg-white selection:text-[#6C2BFF] sm:py-24 lg:py-28"
+      className="relative flex min-h-screen w-full items-center overflow-hidden bridge-top bg-[var(--night-900)] py-20 text-[#F7F7F5] selection:bg-white selection:text-[var(--night-900)] sm:py-24 lg:py-28"
     >
       {/* Fundo interativo Grainient nas cores da Elevato (roxo em modo claro e escuro) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">

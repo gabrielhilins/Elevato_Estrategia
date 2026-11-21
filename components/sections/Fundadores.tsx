@@ -1,11 +1,13 @@
 import Image from "next/image";
+import { FrameArrow } from "@/components/ui/FrameStrip";
+import { SectionLockup } from "@/components/ui/SectionLockup";
 
 export function Fundadores() {
   return (
     <section
       id="fundadores"
       aria-label="Fundadores da Elevato Estratégia"
-      className="relative w-full overflow-x-clip border-t border-border-subtle bg-canvas pt-16 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20"
+      className="relative w-full overflow-x-clip bg-canvas py-[var(--section-y)]"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
@@ -26,18 +28,27 @@ export function Fundadores() {
             </div>
           </div>
 
-          {/* Nomes e Subtítulo */}
+          {/* Nomes e subtítulo, ancorados por régua vertical e seta monumental em baixa opacidade */}
           <div
             data-aos="fade-left"
             data-aos-delay="150"
             data-aos-duration="850"
-            className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:pl-4 lg:text-left"
+            className="relative flex flex-col items-center py-6 text-center lg:col-span-7 lg:items-start lg:py-16 lg:pl-12 lg:text-left"
           >
-            <h3 className="font-display text-[1.75rem] font-normal italic leading-[1.18] tracking-[-0.025em] text-primary sm:text-[2.25rem] lg:text-[2.5rem]">
-              Palloma Spala e Ivan Boone
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 hidden w-px bg-gradient-to-b from-transparent via-border-strong to-transparent lg:block"
+            />
+            <FrameArrow className="pointer-events-none absolute -right-4 top-1/2 z-0 hidden h-[320px] w-[320px] -translate-y-1/2 text-brand opacity-[0.06] lg:block" />
+
+            <SectionLockup label="Fundadores" className="relative z-10" />
+
+            <h3 className="relative z-10 mt-5 text-[1.75rem] font-light leading-[1.12] tracking-[-0.03em] text-primary sm:text-[2.25rem] lg:text-[2.75rem]">
+              Palloma Spala <span className="font-normal text-secondary">e</span>{" "}
+              <em className="t-em">Ivan Boone</em>
             </h3>
 
-            <p className="mt-2 font-sans text-[0.9375rem] font-normal italic tracking-[0.01em] text-secondary sm:text-[1.0625rem]">
+            <p className="relative z-10 mt-3 text-[0.9375rem] font-normal tracking-[-0.005em] text-secondary sm:text-[1.0625rem]">
               Fundadores da Elevato Estratégia
             </p>
           </div>
