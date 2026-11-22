@@ -3,73 +3,74 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
-import { FaInstagram } from "react-icons/fa6";
+import { FaHeart, FaInstagram, FaUserGroup } from "react-icons/fa6";
 
-interface InstagramPhoneProps {
+interface InstagramBackdropCardProps {
   href: string;
   src: string;
   alt: string;
-  priority?: boolean;
   className?: string;
 }
 
-function InstagramPhone({
+function InstagramBackdropCard({
   href,
   src,
   alt,
-  priority = false,
   className = "",
-}: InstagramPhoneProps) {
+}: InstagramBackdropCardProps) {
   return (
-    <div className={`group relative w-[256px] shrink-0 hover:z-30 sm:w-[258px] md:w-[276px] lg:w-[292px] xl:w-[308px] ${className}`}>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={alt}
-        className="block transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:-translate-y-2.5"
-      >
-        {/* Chassis minimalista estilo iPhone */}
-        <div className="relative overflow-hidden rounded-[38px] border border-black/15 bg-gradient-to-b from-[#2F2F38] via-[#17171D] to-[#0A0A0E] p-[7px] shadow-[0_28px_60px_-20px_rgba(8,8,10,0.42)] transition-[border-color,box-shadow] duration-300 ease-[var(--ease-elevato)] group-hover:border-brand-accent/60 group-hover:shadow-[0_32px_68px_-16px_rgba(108,43,255,0.38)] dark:border-white/15 dark:shadow-[0_32px_68px_-18px_rgba(0,0,0,0.88)] dark:group-hover:border-brand-accent/70 dark:group-hover:shadow-[0_34px_72px_-16px_rgba(138,63,252,0.44)]">
-          {/* Reflexo metálico lateral do chassi */}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={alt}
+      className={`group/phone pointer-events-auto block w-[148px] shrink-0 transition-all duration-300 ease-[var(--ease-elevato)] hover:z-40 hover:scale-[1.06] sm:w-[190px] md:w-[210px] lg:w-[216px] xl:w-[232px] ${className}`}
+    >
+      <div className="relative overflow-hidden rounded-[22px] border border-white/12 bg-[#0D0E12]/95 p-[4px] opacity-80 shadow-[0_24px_54px_-16px_rgba(0,0,0,0.85)] transition-all duration-300 ease-[var(--ease-elevato)] group-hover/phone:border-brand-accent/70 group-hover/phone:opacity-100 group-hover/phone:shadow-[0_28px_64px_-14px_rgba(138,63,252,0.5)] sm:rounded-[26px] sm:p-[5px]">
+        {/* Filete especular no topo */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        />
+
+        <div className="relative flex aspect-[39/50] w-full flex-col overflow-hidden rounded-[18px] bg-[#0D0E12] sm:rounded-[21px]">
+          {/* Barra segura superior para a Dynamic Island */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
-          />
+            className="relative z-20 flex h-[20px] w-full shrink-0 items-center justify-center bg-[#0D0E12] sm:h-[24px]"
+          >
+            <span className="h-[10px] w-[42px] rounded-full bg-black ring-1 ring-white/10 sm:h-[12px] sm:w-[48px]" />
+          </div>
 
-          {/* Tela com a captura oficial aprovada */}
-          <div className="relative aspect-[39/52] w-full overflow-hidden rounded-[31px] bg-[#0B0D12]">
-            {/* Dynamic Island */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-[8px] z-20 h-[15px] w-[58px] -translate-x-1/2 rounded-full bg-black ring-1 ring-white/10"
-            />
-
+          <div className="relative w-full flex-1 overflow-hidden">
             <Image
               src={src}
               alt={alt}
               fill
-              priority={priority}
-              sizes="(max-width: 640px) 256px, 308px"
+              sizes="(max-width: 640px) 160px, 235px"
               className="select-none object-cover object-top"
             />
 
-            {/* Fade sutil na base para encerrar o enquadramento com elegância */}
+            {/* Vignette escura nas bordas e na base para fundir na ilustração como na referência */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[#08080A]/85 via-[#08080A]/40 to-transparent"
+              className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_95%_90%_at_50%_38%,transparent_42%,rgba(13,14,18,0.78)_100%)] transition-opacity duration-300 group-hover/phone:opacity-40"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-[#120924] via-[#120924]/70 to-transparent"
             />
           </div>
         </div>
-      </a>
-    </div>
+      </div>
+    </a>
   );
 }
 
 export function CTA() {
   const sectionRef = useRef<HTMLElement>(null);
-  const phoneOneParallaxRef = useRef<HTMLDivElement>(null);
-  const phoneTwoParallaxRef = useRef<HTMLDivElement>(null);
+  const phoneLeftParallaxRef = useRef<HTMLDivElement>(null);
+  const phoneRightParallaxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced =
@@ -83,15 +84,15 @@ export function CTA() {
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
         const section = sectionRef.current;
-        const p1 = phoneOneParallaxRef.current;
-        const p2 = phoneTwoParallaxRef.current;
+        const p1 = phoneLeftParallaxRef.current;
+        const p2 = phoneRightParallaxRef.current;
         if (!section || !p1 || !p2) return;
         const rect = section.getBoundingClientRect();
         const vh = window.innerHeight || 800;
         if (rect.bottom < 0 || rect.top > vh) return;
         const offset = (rect.top + rect.height / 2 - vh / 2) / vh;
-        p1.style.transform = `translate3d(0, ${offset * -14}px, 0)`;
-        p2.style.transform = `translate3d(0, ${offset * 14}px, 0)`;
+        p1.style.transform = `translate3d(0, ${offset * -12}px, 0)`;
+        p2.style.transform = `translate3d(0, ${offset * 12}px, 0)`;
       });
     };
 
@@ -110,18 +111,18 @@ export function CTA() {
       aria-labelledby="cta-heading"
       className="relative flex min-h-[90vh] w-full scroll-mt-20 flex-col justify-center overflow-x-clip bg-canvas-lilac py-[var(--section-y)] lg:min-h-screen"
     >
-      {/* Dissolve inferior suave retornando para S0 Canvas de Fundadores */}
+      {/* Dissolve inferior suave retornando para S0 Canvas do Footer */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-canvas"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1340px] px-4 sm:px-8 lg:px-10">
-        {/* ==================== PALCO / CONTAINER EDITORIAL DO CTA (N-Violet Imersivo em Light & Dark) ==================== */}
+        {/* ==================== PALCO UNIFICADO: CTA + FUNDADORES (N-Violet Imersivo) ==================== */}
         <div
           data-aos="fade-up"
           data-aos-duration="800"
-          className="on-night surface-night-violet grain relative overflow-hidden rounded-[28px] border border-white/12 px-6 py-14 text-[#F7F7F5] shadow-[0_28px_76px_-24px_rgba(18,14,34,0.62)] sm:rounded-[36px] sm:px-12 sm:py-20 lg:px-16 lg:py-24 xl:px-20 xl:py-28 dark:border-white/10 dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.82)]"
+          className="on-night surface-night-violet grain relative overflow-hidden rounded-[28px] border border-white/12 px-6 pt-14 pb-12 text-[#F7F7F5] shadow-[0_28px_76px_-24px_rgba(18,14,34,0.62)] sm:rounded-[36px] sm:px-12 sm:pt-20 sm:pb-16 lg:px-16 lg:pt-22 lg:pb-18 xl:px-20 xl:pt-24 xl:pb-20 dark:border-white/10 dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.82)]"
         >
           {/* Filete especular superior em degradê da marca */}
           <span
@@ -129,7 +130,7 @@ export function CTA() {
             className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-gradient-to-r from-transparent via-brand-accent/70 to-transparent"
           />
 
-          {/* Linhas ortogonais de 1px emoldurando o quadrante esquerdo do card (DNA ELEVATO MOVIMENTO) */}
+          {/* Linhas ortogonais de 1px emoldurando o quadrante esquerdo do card */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 select-none overflow-hidden"
@@ -144,17 +145,17 @@ export function CTA() {
             className="dot-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_85%_80%_at_70%_50%,#000_25%,transparent_100%)]"
           />
 
-          {/* Halos atmosféricos da marca concentrados atrás dos celulares */}
+          {/* Halos atmosféricos concentrados atrás da ilustração dos fundadores */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-brand/28 blur-[110px] sm:h-[540px] sm:w-[540px]"
+            className="pointer-events-none absolute -right-12 top-1/2 h-[440px] w-[440px] -translate-y-1/2 rounded-full bg-brand/30 blur-[115px] sm:h-[560px] sm:w-[560px]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-[18%] -bottom-24 h-[280px] w-[380px] rounded-full bg-brand-magenta/20 blur-[95px]"
+            className="pointer-events-none absolute right-[16%] -bottom-24 h-[280px] w-[380px] rounded-full bg-brand-magenta/22 blur-[95px]"
           />
 
-          <div className="relative z-10 grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
+          <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* ==================== COLUNA DE TEXTO E BOTÕES ==================== */}
             <div
               data-aos="fade-right"
@@ -184,7 +185,9 @@ export function CTA() {
                   rel="noopener noreferrer"
                   className="group relative inline-flex min-h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-brand px-7 py-3.5 font-sans text-[0.96875rem] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_10px_24px_-10px_rgba(108,43,255,0.55)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-px hover:bg-brand-hover hover:shadow-[0_14px_28px_-10px_rgba(138,63,252,0.65)] sm:w-auto"
                 >
-                  <span className="relative">Quero contar minha história com vocês</span>
+                  <span className="relative">
+                    Quero contar minha história com vocês
+                  </span>
                   <FiArrowUpRight
                     aria-hidden="true"
                     className="relative h-4 w-4 shrink-0 transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -198,7 +201,10 @@ export function CTA() {
                   rel="noopener noreferrer"
                   className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-brand-accent bg-transparent px-7 py-3 font-sans text-[0.96875rem] font-semibold leading-none tracking-[-0.01em] text-[#E6DAFF] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:bg-brand/20 hover:text-white hover:shadow-[0_10px_24px_-6px_rgba(108,43,255,0.3)] sm:w-auto"
                 >
-                  <FaInstagram aria-hidden="true" className="h-4 w-4 shrink-0 text-current" />
+                  <FaInstagram
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-current"
+                  />
                   <span>Acompanhe a Elevato no Instagram</span>
                   <FiArrowUpRight
                     aria-hidden="true"
@@ -208,41 +214,110 @@ export function CTA() {
               </div>
             </div>
 
-            {/* ==================== COLUNA DOS CELULARES EM DIAGONAL ==================== */}
-            <div className="relative flex items-center justify-center py-6 sm:py-10 lg:col-span-7">
-              {/* Anéis geométricos decorativos sutis atrás da composição diagonal */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-accent/25 sm:h-[470px] sm:w-[470px] lg:h-[520px] lg:w-[520px]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/15 sm:h-[360px] sm:w-[360px] lg:h-[400px] lg:w-[400px]"
-              />
+            {/* ==================== ILUSTRAÇÃO UNIFICADA: SETA OFICIAL + INSTAGRAMS + FUNDADORES ==================== */}
+            <div className="relative flex flex-col items-center justify-center pt-4 lg:col-span-7 lg:pt-0">
+              <div className="relative flex w-full max-w-[660px] flex-col items-center justify-end">
+                {/* CAMADA 1: Seta Oficial da Elevato (vetorial pura, fiel ao formato da marca) com opacidade atrás dos fundadores */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 -top-2 z-0 -translate-x-1/2 sm:-top-6"
+                >
+                  <svg
+                    viewBox="0 0 351 323"
+                    fill="none"
+                    className="h-[230px] w-[250px] opacity-28 drop-shadow-[0_0_54px_rgba(138,63,252,0.5)] sm:h-[300px] sm:w-[326px] lg:h-[340px] lg:w-[370px]"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="cta-official-arrow-grad"
+                        x1="8%"
+                        y1="92%"
+                        x2="92%"
+                        y2="10%"
+                      >
+                        <stop offset="0%" stopColor="#C526FF" stopOpacity="0.15" />
+                        <stop offset="48%" stopColor="#8A3FFC" stopOpacity="0.78" />
+                        <stop offset="100%" stopColor="#9B6BFF" stopOpacity="0.95" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M320 42H74C54.1177 42 38 58.1177 38 78V100H213L8 290H96L260 135V290H284C303.882 290 320 273.882 320 254V42Z"
+                      fill="url(#cta-official-arrow-grad)"
+                    />
+                  </svg>
+                </div>
 
-              {/* Composição diagonal dos 2 aparelhos com parallax diferencial em wrapper dedicado */}
-              <div className="relative z-10 flex flex-col items-center justify-center gap-8 sm:flex-row sm:items-center sm:gap-0">
-                {/* Celular 1 — Palloma Spala (inclinado à esquerda, elevado) */}
-                <div data-aos="zoom-in-up" data-aos-delay="180" data-aos-duration="850" className="relative z-20">
-                  <div ref={phoneOneParallaxRef} className="will-change-transform">
-                    <InstagramPhone
-                      href="https://www.instagram.com/pallomaspala/"
-                      src="/img/instas/IMG_3319.webp"
-                      alt="Perfil do Instagram de Palloma Spala com 104 mil seguidores"
-                      className="-rotate-[4deg] sm:-mr-6 sm:-translate-y-6 sm:-rotate-[7deg] lg:-mr-8 lg:-translate-y-7"
+                {/* CAMADA 2: Telas do Instagram inclinadas nas laterais atrás dos ombros dos fundadores */}
+                <div className="pointer-events-none absolute inset-x-0 top-[14%] z-10 flex items-center justify-between px-0 sm:top-[10%] sm:px-2 lg:px-0">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-delay="180"
+                    data-aos-duration="850"
+                  >
+                    <div
+                      ref={phoneLeftParallaxRef}
+                      className="will-change-transform"
+                    >
+                      <InstagramBackdropCard
+                        href="https://www.instagram.com/agenciaelevato/"
+                        src="/img/instas/elevato.webp"
+                        alt="Perfil do Instagram da Agência Elevato Estratégia"
+                        className="-ml-2 -rotate-[11deg] sm:ml-0 sm:-rotate-[12deg]"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    data-aos="fade-left"
+                    data-aos-delay="260"
+                    data-aos-duration="850"
+                  >
+                    <div
+                      ref={phoneRightParallaxRef}
+                      className="will-change-transform"
+                    >
+                      <InstagramBackdropCard
+                        href="https://www.instagram.com/pallomaspala/"
+                        src="/img/instas/palloma.webp"
+                        alt="Perfil do Instagram de Palloma Spala com 104 mil seguidores"
+                        className="-mr-2 rotate-[11deg] sm:mr-0 sm:rotate-[12deg]"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* CAMADA 3: Retrato recortado dos Fundadores em primeiro plano (mostrando até a logo nas camisas) */}
+                <div
+                  data-aos="zoom-in-up"
+                  data-aos-delay="140"
+                  data-aos-duration="850"
+                  className="pointer-events-none relative z-20 mt-6 w-[92%] max-w-[460px] sm:mt-8 sm:w-[84%] sm:max-w-[520px] lg:w-[86%] lg:max-w-[540px]"
+                >
+                  <div className="relative aspect-[848/570] w-full">
+                    <Image
+                      src="/img/fundadores/fundadores-cutout.webp"
+                      alt="Fundadores da Elevato Estratégia"
+                      fill
+                      priority={false}
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 520px, 540px"
+                      className="select-none object-contain object-bottom drop-shadow-[0_22px_48px_rgba(7,5,14,0.88)]"
                     />
                   </div>
                 </div>
-                {/* Celular 2 — Agência Elevato (inclinado à direita, rebaixado em diagonal) */}
-                <div data-aos="zoom-in-up" data-aos-delay="300" data-aos-duration="850" className="relative z-10">
-                  <div ref={phoneTwoParallaxRef} className="will-change-transform">
-                    <InstagramPhone
-                      href="https://www.instagram.com/agenciaelevato/"
-                      src="/img/instas/IMG_3316.webp"
-                      alt="Perfil do Instagram da Agência Elevato Estratégia"
-                      className="rotate-[4deg] sm:-ml-4 sm:translate-y-8 sm:rotate-[7deg] lg:-ml-6 lg:translate-y-9"
-                    />
-                  </div>
+
+                {/* CAMADA 4: Badges flutuantes de engajamento social (inspirados na referência) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[12%] left-[4%] z-30 flex h-12 w-12 -rotate-[12deg] items-center justify-center rounded-2xl border border-white/15 bg-[#0B0914]/90 text-brand-lilac shadow-[0_14px_30px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-[14%] sm:left-[7%] sm:h-14 sm:w-14"
+                >
+                  <FaHeart className="h-5 w-5 text-[#B975FF] drop-shadow-[0_0_10px_rgba(185,117,255,0.6)] sm:h-6 sm:w-6" />
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[14%] right-[4%] z-30 flex h-12 w-12 rotate-[12deg] items-center justify-center rounded-2xl border border-white/15 bg-[#0B0914]/90 text-brand-lilac shadow-[0_14px_30px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-[16%] sm:right-[7%] sm:h-14 sm:w-14"
+                >
+                  <FaUserGroup className="h-5 w-5 text-[#B975FF] drop-shadow-[0_0_10px_rgba(185,117,255,0.6)] sm:h-6 sm:w-6" />
                 </div>
               </div>
             </div>

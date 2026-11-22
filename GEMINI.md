@@ -28,9 +28,8 @@
 8. `Portfolio` (`components/sections/Portfolio.tsx` → `FeedsClientes.tsx` + `PortfolioDesign.tsx`)
 9. `Posicionamento` (`components/sections/Posicionamento.tsx`)
 10. `Depoimentos` (`components/sections/Depoimentos.tsx`)
-11. `CTA` (`components/sections/CTA.tsx`)
-12. `Fundadores` (`components/sections/Fundadores.tsx`)
-13. `Footer` (`components/sections/Footer.tsx`)
+11. `CTA` (`components/sections/CTA.tsx` — unificado com Fundadores)
+12. `Footer` (`components/sections/Footer.tsx`)
 
 ---
 
@@ -68,17 +67,24 @@
   - Drag customizado restrito a `pointerType === "mouse"` para preservar scroll touch nativo e `snap-mandatory` no mobile/tablet.
 - **Resultados, Sobre & Onde Chegamos (`Resultados.tsx`, `Sobre.tsx`, `OndeChegamos.tsx`, `GlobePulse.tsx`):**
   - `Resultados`: sem bloco inferior de logo/ano.
-  - `Sobre`: sem logo e sem fundo no texto de endereço.
+  - `Sobre`: sem expansão dinâmica (`ScrollExpand` descontinuado). Ocupa 100vw com respiro inicial onde o topo da foto da equipe (`Agência criativa cheia de vida.webp`) já desponta na primeira dobra.
+    - **Desktop (`lg+`):** scroll horizontal cinematográfico em 3 atos dentro de container `lg:h-[310svh]` e palco sticky `100svh` com `w-[300vw]` (Painel 1: equipe panorâmica 100vw; Painel 2: mosaico arquitetônico com sala de estratégia, equipe reunida, `ambiente-3.webp` exibindo o manifesto *"Posicionamento vem antes da venda"* e salas executivas; Painel 3: lounge criativo `sede-3.webp` + grid 2×2 com detalhes audiovisuais: claquete, câmera analógica, quadros de arte e porta de vidro).
+    - **Mobile (`< lg`):** foto Hero da equipe (`h-[68svh]`) seguida por grid contínuo e perfeitamente simétrico de 2 colunas (`grid-cols-2 gap-0`) com exatamente **10 fotos organizadas em 5 pares** (`SOBRE_MOBILE_GALLERY`), todas com `aspect-[4/3]`, garantindo zero células vazias ou lacunas em branco.
   - `OndeChegamos`: sem labels/pílulas de países, com subtítulo *"Do Espírito Santo para o Mundo"* em itálico light (`font-light italic`). `GlobePulse` cancela o `requestAnimationFrame` quando sai da viewport (`IntersectionObserver`) para evitar engasgos de scroll.
 - **Portfólio (`FeedsClientes.tsx` & `PortfolioDesign.tsx`):**
   - Linhas verticais laterais contínuas saindo de `FeedsClientes` (acima do dissolve basal) até os cards de `PortfolioDesign` (sem linha vertical no final de `PortfolioDesign`).
   - Em `FeedsClientes`, `FEED // 01 DE 31` e `DIREÇÃO VISUAL & CONTEÚDO` (sem seta) têm espaçamento lateral (`px-16`), e apenas slides na janela `±2` do ativo montam `<Image>` para manter o scroll fluido.
-  - Em `PortfolioDesign`, botões `Anterior` e `Próxima` sem fundo; limite responsivo na aba Artes: **4 cards no mobile** (`< 640px`) e **6 cards** em `>= 640px`.
+  - Em `PortfolioDesign`:
+    - Layout de **colagem editorial minimalista** (sem molduras pesadas de card, sem tags flutuantes coloridas sobrepostas e com cantos suavemente arredondados `rounded-2xl`).
+    - Botão *"Ver mais"* expansível com estilo adaptativo ao tema (superfície translúcida com texto acessível e transição suave).
+    - Limite responsivo na aba Artes: **4 cards no mobile** (`< 640px`) e **6 cards** em `>= 640px`.
+    - Na aba **Identidade visual**: exibição focada exclusivamente nos cases principais (**Bubu** e **Matte Club**), estruturados rigorosamente na ordem: 1) Logo principal em destaque, 2) Paleta de cores à esquerda, e 3) Dois mockups de aplicação da marca.
 - **Posicionamento (`Posicionamento.tsx`):**
-  - Sem bordas superior/inferior e sem montanha; frase centralizada, leve e itálica, com quebra fluida no mobile e linha única em `sm+`.
-- **CTA & Fundadores (`CTA.tsx`, `Fundadores.tsx`):**
-  - Componentes separados. No CTA, `"sabe como fazer isso."` usa estilo marca-texto (`bg-brand text-white`); dois botões (WhatsApp + Instagram outline roxo); celulares diagonais sem pílulas `@` ou labels extras.
-  - Em `Fundadores`, sem eyebrow *"Elevato Fundadores"*, usando `public/img/fundadores/Retrato corporativo dos fundadores da Elevato.webp`.
+  - Sem bordas superior/inferior e sem montanha; frase centralizada, leve e itálica, com quebra fluida no mobile e linha única em `sm+`, sobre `bg-canvas`.
+- **CTA & Fundadores (`CTA.tsx`):**
+  - **Seções unificadas em `CTA.tsx`:** composição visual integrada contendo o recorte fotográfico sem fundo dos fundadores Palloma Spala e Ivan Boone (`public/img/fundadores/fundadores-cutout.png`), a seta oficial da Elevato (`public/img/marca/setinha.svg`) ampliada ao fundo com opacidade suave (`opacity-25 dark:opacity-20`), e os dois celulares diagonais com os perfis do Instagram ladeando os fundadores.
+  - Sem crachás ou textos redundantes com nomes dos fundadores sobrepostos à imagem.
+  - Frase *"sabe como fazer isso."* em estilo marca-texto (`bg-brand text-white`); dois botões de ação (WhatsApp primário + Instagram outline roxo).
 - **Footer (`Footer.tsx`):**
   - Sem borda superior (`border-t`) e sem linha vertical central; degradê condicional (branco → roxo no Light / preto → roxo no Dark), logos `Logo 2 light.svg` e `Logo 2 dark.svg`, copyright quebrado em 2 linhas, assinatura `DevelopedBy` da GGABS e props opcionais `hideGrid` e `backToHome` para rotas secundárias.
 

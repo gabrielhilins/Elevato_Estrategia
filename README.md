@@ -29,9 +29,9 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 - **Experiências Interativas Customizadas:**
   - **Montanhas Procedurais em Dither (`RidgelineMountains`):** renderização em `<canvas>` 2D sincronizada com Light/Dark Mode e parallax suave.
   - **Coverflow 3D de Vídeos (`Videos` + `VideoModal`):** carrossel interativo com arraste por toque/mouse e reprodução em tela cheia via Portal.
-  - **Expansão por Scroll (`ScrollExpand`):** narrativa visual da sede da Elevato com transição de quadro vertical para galeria horizontal.
+  - **Galeria Arquitetônica da Sede (`Sobre`):** apresentação da infraestrutura e do manifesto da agência com scroll horizontal cinematográfico em 3 atos no desktop (`lg+`) e mosaico simétrico contínuo de 10 fotografias (5 pares uniformes) no mobile.
   - **Globo Geográfico Interativo (`GlobePulse`):** projeção ortográfica em `d3-geo` + `topojson-client` + `world-atlas` destacando Espírito Santo, Rio de Janeiro, Belo Horizonte, Estados Unidos e Portugal.
-  - **Portfólio Interativo:** carrossel de feeds em mockup de iPhone com swipe nativo e grade de design (Artes por nicho + Identidade Visual) com paginação responsiva (4 cards no mobile / 6 no desktop).
+  - **Portfólio Interativo:** carrossel de feeds em mockup de iPhone com swipe nativo e grade de design (colagem editorial minimalista de artes por nicho + identidade visual estruturada para Bubu e Matte Club) com paginação responsiva (4 cards no mobile / 6 no desktop).
 - **SEO & GEO Completos:**
   - Metadados enriquecidos, `metadataBase`, canonical e tags geográficas (`BR-ES`, Vitória – ES).
   - Preview otimizado para WhatsApp, Instagram, LinkedIn e X/Twitter (`og:image` em `1200×1200` leve e sem espaços na URL).
@@ -50,14 +50,13 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 | 02 | **Vídeos** | `components/sections/Videos.tsx` | Coverflow 3D de produções audiovisuais com player modal em tela cheia |
 | 03 | **Serviços** | `components/sections/Servicos.tsx` | Carrossel responsivo com as 5 soluções: *Base, Movimento, Pulso, Rota e Tecnologia* |
 | 04 | **Resultados** | `components/sections/Resultados.tsx` | Fundo shader `Grainient` e contagem animada (+4.000 vídeos, +5.000 copies, +2.000 designs) |
-| 05 | **Sobre Nós** | `components/sections/Sobre.tsx` | Apresentação institucional com galeria `ScrollExpand` da sede em Vitória – ES |
+| 05 | **Sobre Nós** | `components/sections/Sobre.tsx` | Apresentação institucional com galeria horizontal em 3 atos (desktop) e mosaico de 5 pares (mobile) da sede em Vitória – ES |
 | 06 | **Onde Chegamos** | `components/sections/OndeChegamos.tsx` | Globo interativo destacando atuação nacional e internacional |
-| 07 | **Portfólio** | `components/sections/Portfolio.tsx` | Feeds de clientes no mockup de celular + grade de Artes e Identidade Visual |
+| 07 | **Portfólio** | `components/sections/Portfolio.tsx` | Feeds de clientes no mockup de celular + grade de colagem editorial de Artes e Identidade Visual |
 | 08 | **Posicionamento** | `components/sections/Posicionamento.tsx` | Faixa editorial de impacto visual sobre o posicionamento de marca |
 | 09 | **Depoimentos** | `components/sections/Depoimentos.tsx` | Provas sociais reais de clientes atendidos pela agência |
-| 10 | **CTA** | `components/sections/CTA.tsx` | Bloco de conversão com composição diagonal dos perfis no Instagram e botões de ação |
-| 11 | **Fundadores** | `components/sections/Fundadores.tsx` | Retrato editorial de Palloma Spala e Ivan Boone |
-| 12 | **Footer** | `components/sections/Footer.tsx` | Identidade da marca, contatos, endereço, botão voltar ao topo e assinatura GGABS |
+| 10 | **CTA & Fundadores** | `components/sections/CTA.tsx` | Bloco unificado de conversão com retrato recortado dos fundadores (Palloma e Ivan), seta Elevato ao fundo e telas do Instagram |
+| 11 | **Footer** | `components/sections/Footer.tsx` | Identidade da marca, contatos, endereço, botão voltar ao topo e assinatura GGABS |
 
 ---
 

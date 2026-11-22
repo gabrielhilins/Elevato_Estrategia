@@ -115,16 +115,16 @@ A **Elevato Estratégia** é uma agência de marketing digital e comunicação e
 
 Paleta Noite (amostrada dos criativos): `--night-950 #07050E` · `--night-900 #120E22` · `--night-800 #1D1738` · `--night-700 #2B2150` · `--night-600 #3C2D6B` · `--night-500 #53438A` · `--haze #6A549C` · `--haze-light #A89BBA` · `--text-on-night-soft #C0AFD1`.
 
-**Sequência oficial de superfícies:** Hero S0 → Vídeos S0 (dissolve inferior para S1) → **Serviços S1** → **Resultados N-Haze** (com filete especular superior) → Sobre S0 → **Onde Chegamos S-Tint** (divisor curvo orbital na base para S0) → Feeds de Clientes S0 (dissolve basal para S1) → **Portfólio Design S1** → **Posicionamento N-Violet** (transições suaves com as seções vizinhas) → Depoimentos S0 → **CTA S-Lilac** (card N-Violet) → Fundadores S0 → Footer (degradê condicional sem `border-t`).
+**Sequência oficial de superfícies:** Hero S0 → Vídeos S0 (dissolve inferior para S1) → **Serviços S1** → **Resultados N-Haze** (com filete especular superior) → Sobre S0 → **Onde Chegamos S-Tint** (divisor curvo orbital na base para S0) → Feeds de Clientes S0 (dissolve basal para S1) → **Portfólio Design S1** → **Posicionamento N-Violet** (transições suaves com as seções vizinhas) → Depoimentos S0 → **CTA S-Lilac** (card N-Violet com fundadores integrados à seta oficial e telas do Instagram) → Footer (degradê condicional sem `border-t`).
 
 **Utilitários (`@layer components`):** `.t-h2`, `.t-em`, `.t-lockup`, `.t-meta`, `.tnum`, `.on-night`, `.surface-night-haze`, `.surface-night-violet`, `.grain` (ruído sutil), `.bridge-top` (dissolve do canvas para a superfície Noite).
 
 **Elementos arquitetônicos e refinos derivados de `public/img/marca/inspiracoes/`:**
-- **Pauta Quíntupla vertical de 1px (`Hero`, `Serviços`, `Fundadores`):** 5 linhas verticais finas com fade vertical no terço direito do container (`max-w-[1240px]`), equilibrando o respiro editorial sem poluir o conteúdo.
+- **Pauta Quíntupla vertical de 1px (`Hero`, `Serviços`, `CTA`):** 5 linhas verticais finas com fade vertical no terço direito do container (`max-w-[1240px]`), equilibrando o respiro editorial sem poluir o conteúdo.
 - **Arcos orbitais e linhas-guia de 1px (`Vídeos`, `Onde Chegamos`, `FeedsClientes`):** arcos concêntricos sutis, eixo horizontal com metadados (`FEED // 01 DE 31` e `DIREÇÃO VISUAL & CONTEÚDO` sem seta, espaçados das bordas laterais) e **linhas verticais laterais contínuas** que nascem em `FeedsClientes` (acima do dissolve basal) e seguem sem interrupção até os cards de `PortfolioDesign`.
 - **Cantoneiras técnicas (`⌝ / ⌞`):** aplicadas exclusivamente no card central ativo do Coverflow 3D de `Videos`.
 - **Lockup de Soluções (`Serviços`):** `ELEVATO` em display semibold itálico `--brand-vivid` + sufixo em caixa alta; descrição direta abaixo do título (sem traço vertical intermediário).
-- **Minimalismo em `Resultados`, `Sobre`, `Onde Chegamos` e `Fundadores`:** removidos selos/labels redundantes (sem bloco inferior de logo/ano em `Resultados`; sem logo nem fundo no endereço em `Sobre`; sem pílulas de países em `Onde Chegamos`, substituídas pelo subtítulo *"Do Espírito Santo para o Mundo"* em itálico light; sem eyebrow *"Elevato Fundadores"* em `Fundadores`, com retrato oficial `Retrato corporativo dos fundadores da Elevato.webp`).
+- **Minimalismo em `Resultados`, `Sobre`, `Onde Chegamos` e `CTA`:** removidos selos/labels redundantes (sem bloco inferior de logo/ano em `Resultados`; sem logo nem fundo no endereço em `Sobre`; sem pílulas de países em `Onde Chegamos`, substituídas pelo subtítulo *"Do Espírito Santo para o Mundo"* em itálico light; no `CTA`, os fundadores integram a ilustração visual central com a seta ao fundo sem etiquetas ou crachás artificiais de texto).
 - **Rotas secundárias (`/videos`):** topo padronizado com `NavbarSecundario` (botão Voltar à esquerda, `setinha.svg` centralizada, Instagram + alternador de tema à direita), grid responsivo limpo de vídeos e `Footer` com `hideGrid` e `backToHome` (seta para a esquerda + *"Voltar para a página inicial"*).
 
 **Ritmo vertical:** `--section-y` (`clamp(4rem, 2.5rem + 4.5vw, 6.5rem)`) e `--section-y-immersive` aplicados como `py-[var(--section-y)]`. Divisores full-bleed (`border-b`) foram removidos: a troca de superfície separa as seções.
@@ -406,13 +406,14 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 ---
 
 ### Seção 5 — `Sobre`
-- **Objetivo:** Humanizar a marca, apresentar a história, liderança/equipe e filosofia da Elevato (*"Pessoas movem estratégia."* / *"Estratégia na prática."*).
+- **Objetivo:** Humanizar a marca, apresentar a infraestrutura de ponta, equipe presencial e o manifesto prático da Elevato (*"Pessoas movem estratégia."* / *"Posicionamento vem antes da venda"*).
 - **Direção Visual:**
-  - **Fotografia real de pessoas como protagonista** (diretriz central do Moodboard): foto editorial de alta qualidade da equipe/fundadores em ação, enquadrada com cantoneiras de fragmento de seta (`⌝`) e selo flutuante em *liquid glass*.
-  - Texto narrativo enxuto e direto sobre método (`PESSOAS · PROCESSOS · RESULTADOS`), valores e atendimento próximo.
-- **Adaptação Notebook vs. Mobile:**
-  - *Notebook:* Layout editorial 2 colunas (6 cols fotografia editorial + 6 cols narrativa e pilares).
-  - *Mobile:* Fotografia em destaque com proporção controlada (`4:3` ou `4:5`) seguida do texto e pilares em lista limpa.
+  - **Narrativa visual imersiva da sede em Vitória – ES:** sem expansão dinâmica artificial (`ScrollExpand` descontinuado). A seção ocupa 100vw com respiro inicial de cabeçalho onde o topo da fotografia da equipe já surge convidando à rolagem.
+  - **Desktop & Laptops (`lg+`):** scroll horizontal contínuo em 3 atos cinematográficos:
+    1. *Ato 1 (100vw × 100vh):* Foto panorâmica da equipe completa reunida na agência (`Agência criativa cheia de vida.webp`).
+    2. *Ato 2 (100vw × 100vh):* Mosaico arquitetônico com a porta/símbolo da Sala de Estratégia, mesa de trabalho colaborativo, `ambiente-3.webp` destacando o manifesto *"Posicionamento vem antes da venda"* com iluminação quente, e salas executivas de reunião.
+    3. *Ato 3 (100vw × 100vh):* Lounge criativo com poltronas de couro marrom e letreiro neon (`sede-3.webp`), complementado por um grid 2×2 de autoridade audiovisual (claquete de cinema, câmera clássica com peças de xadrez, quadros de arte contemporânea e porta de vidro jateado da marca).
+  - **Mobile (< `lg`):** foto panorâmica Hero inicial seguida de um grid contínuo de 2 colunas com proporção uniforme (`aspect-[4/3]`) contendo **exatamente 10 fotos em 5 pares simétricos** (`SOBRE_MOBILE_GALLERY`), eliminando qualquer lacuna ou espaço em branco órfão.
 
 ---
 
@@ -428,13 +429,13 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 ---
 
 ### Seção 7 — `Portfolio`
-- **Objetivo:** Apresentar cases selecionados de branding, redes sociais, campanhas, design e web, conectando **visão → execução → resultado**.
+- **Objetivo:** Apresentar a direção criativa da Elevato através de feeds reais de clientes e projetos autorais de design gráfico e identidade visual.
 - **Direção Visual:**
-  - Filtros de categoria opcionais em pills *liquid glass* (ex.: `Todos`, `Estratégia`, `Branding`, `Social & Conteúdo`, `Performance`, `Web`).
-  - Cards editoriais inspirados no card *"Case: Da visão ao resultado"* do Moodboard: imagem de capa de alto impacto (com corte diagonal sutil ou overlay suave no hover), tag de segmento, título do case, resumo de 1 linha e micro-métrica de resultado (ex.: `+200% crescimento`, `6x mais leads`) + seta `↗`.
-- **Adaptação Notebook vs. Mobile:**
-  - *Notebook:* Grid 2 ou 3 colunas (ou Bento 2+3) com amplo respiro e hover elegante (zoom sutil `1.03` na imagem + borda roxa).
-  - *Mobile:* 1 coluna vertical (ou carrossel horizontal opcional com snap) mantendo imagens nítidas em `16:10` ou `4:3` e leitura imediata.
+  - **Feeds de Clientes (`FeedsClientes.tsx`):** carrossel interativo em mockup de smartphone com navegação contínua, janela de montagem `±2` para máxima fluidez, metadados laterais limpos (`FEED // 01 DE 31`) e linhas laterais verticais contínuas que conectam visualmente a seção superior à grade de design.
+  - **Design & Identidade Visual (`PortfolioDesign.tsx`):**
+    - Seletor de abas minimalista (*"Design"* e *"Identidade visual"*).
+    - **Aba Design (Artes por nicho):** colagem editorial fluida sem caixas de card ou molduras artificiais, sem tags/badges flutuantes sobrepostas e com cantos suavemente arredondados (`rounded-2xl`). Paginação responsiva (4 artes no mobile `< 640px` e 6 artes no desktop `≥ 640px`) com botão *"Ver mais"* expansível com visual adaptado ao tema.
+    - **Aba Identidade visual:** apresentação curada dos cases principais (**Bubu** e **Matte Club**), seguindo a hierarquia visual: 1) Logo principal em destaque, 2) Paleta de cores à esquerda, e 3) Dois mockups de aplicação da marca.
 
 ---
 
@@ -461,14 +462,19 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 
 ---
 
-### Seção 10 — `CTA`
-- **Objetivo:** Converter o visitante interessado em lead qualificado (agendamento de diagnóstico estratégico / conversa via WhatsApp ou formulário objetivo).
+### Seção 10 — `CTA` (com Fundadores Unificados)
+- **Objetivo:** Converter o visitante qualificado e apresentar a liderança fundadora da agência em uma única composição de alto impacto e autoridade humana.
 - **Direção Visual:**
-  - Container destacado (`rounded-3xl`) com degradê estratégico controlado (`#08080A` / `#17171C` com iluminação radial `#6C2BFF` → `#C526FF`), arco luminoso sutil e acabamento *liquid glass* no card interno ou botões.
-  - Headline direta e convidativa (ex.: *"Pronto para levar sua marca mais longe?"*), subtítulo curto quebrando fricção e ação clara (botão primário de alta conversão com seta `↗` + canal direto secundário).
+  - **Ilustração visual autoral centralizada:**
+    - Recorte em PNG sem fundo dos fundadores **Palloma Spala e Ivan Boone** (`public/img/fundadores/fundadores-cutout.png`), capturando do peito para cima com postura confiante e vestuário institucional da Elevato.
+    - Seta oficial da marca (`public/img/marca/setinha.svg`) em escala monumental posicionada ao fundo com opacidade controlada (`opacity-25 dark:opacity-20`), transmitindo elevação e energia sem competir com os retratos.
+    - Telas anguladas e flutuantes de smartphone com os perfis oficiais do Instagram ladeando os fundadores, compondo um conjunto unificado de autoridade digital e prova de presença.
+    - Sem etiquetas, crachás artificiais ou textos sobrepostos aos rostos dos fundadores.
+  - Headline direta com ênfase visual *"sabe como fazer isso."* em estilo marca-texto (`bg-brand text-white`).
+  - Par de botões de ação: botão primário de alta conversão para o WhatsApp + botão secundário em estilo outline roxo direcionando ao Instagram oficial.
 - **Adaptação Notebook vs. Mobile:**
-  - *Notebook:* Card amplo horizontalizado ou centralizado (`max-w-[1080px]`) com padding generoso (`p-12`–`p-16`).
-  - *Mobile:* Card compacto (`p-7`–`p-8`), botão principal em largura total (`w-full`) para fácil toque.
+  - *Notebook:* Composição horizontal equilibrada dentro do card `max-w-[1240px]`, com os fundadores e as telas do Instagram centralizados com profundidade e respiro generoso.
+  - *Mobile:* Empilhamento conciso com a composição visual dos fundadores em destaque, mantendo botões de ação confortáveis para toque.
 
 ---
 

@@ -93,12 +93,11 @@ export function Depoimentos() {
       aria-labelledby="depoimentos-heading"
       className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas py-[var(--section-y)]"
     >
-      {/* Degradê suave no início vindo de Posicionamento + Pauta Quíntupla vertical + dissolve basal */}
+      {/* Pauta Quíntupla vertical + dissolve basal */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 select-none overflow-hidden"
       >
-        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[var(--violet-deep-a)]/14 to-transparent sm:h-20 dark:from-[var(--violet-deep-a)]/50" />
         <div className="mx-auto flex h-full max-w-[1240px] justify-end px-5 sm:px-8 lg:px-10">
           <div className="hidden h-full grid-cols-5 gap-8 opacity-40 sm:grid dark:opacity-25">
             <span className="h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-transparent" />

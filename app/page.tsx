@@ -9,7 +9,6 @@ import { Portfolio } from "@/components/sections/Portfolio";
 import { Depoimentos } from "@/components/sections/Depoimentos";
 import { Posicionamento } from "@/components/sections/Posicionamento";
 import { CTA } from "@/components/sections/CTA";
-import { Fundadores } from "@/components/sections/Fundadores";
 import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
@@ -27,7 +26,6 @@ export default function Home() {
         <Posicionamento />
         <Depoimentos />
         <CTA />
-        <Fundadores />
       </main>
       <Footer />
     </>

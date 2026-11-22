@@ -1,210 +1,223 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { motion } from "motion/react";
-import { FiArrowDown, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
-import ScrollExpand, { type ScrollExpandMediaItem } from "@/components/ui/ScrollExpand";
-import { SOBRE_CONTENT, SOBRE_GALLERY_ITEMS } from "@/data/sobre";
+import { useEffect, useRef } from "react";
+import { SectionTitle } from "@/components/ui/SectionTitle";
+import {
+  SOBRE_CONTENT,
+  SOBRE_HERO_IMAGE,
+  SOBRE_MOBILE_GALLERY,
+  SOBRE_MOSAIC_BOTTOM,
+  SOBRE_MOSAIC_TOP,
+  type SobreGalleryItem,
+} from "@/data/sobre";
 
-const SEDE_OBJECT_POSITIONS: Record<string, string> = {
-  "sede-2": "center 32%",
-  "sede-agencia-criativa": "center 30%",
-  "sede-3": "center 35%",
-  "sede-equipe-escritorio": "center 20%",
-};
+const clamp = (v: number, min: number, max: number) =>
+  v < min ? min : v > max ? max : v;
 
-const SEDE_MEDIA_ITEMS: readonly ScrollExpandMediaItem[] = SOBRE_GALLERY_ITEMS.filter(
-  (item): item is typeof item & { src: string } => Boolean(item.src),
-).map((item) => ({
-  src: item.src,
-  alt: item.alt,
-  objectPosition: SEDE_OBJECT_POSITIONS[item.id] ?? item.objectPosition ?? "center center",
-}));
+function MosaicPhoto({
+  item,
+  sizes,
+  priority = false,
+  className = "",
+}: {
+  item: SobreGalleryItem;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  return (
+    <figure
+      className={`group relative overflow-hidden bg-[#16161C] ${className}`}
+    >
+      <Image
+        src={item.src}
+        alt={item.alt}
+        fill
+        priority={priority}
+        sizes={sizes}
+        draggable={false}
+        style={{ objectPosition: item.objectPosition ?? "center center" }}
+        className="pointer-events-none select-none object-cover transition-transform duration-700 ease-[var(--ease-elevato)] group-hover:scale-[1.025]"
+      />
+    </figure>
+  );
+}
 
 export function Sobre() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
 
-  // Alterna suavemente entre as fotos da sede apenas após 4 segundos que a seção foi expandida
   useEffect(() => {
-    if (!isExpanded || userPaused || SEDE_MEDIA_ITEMS.length <= 1) return;
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    const track = trackRef.current;
+    const stage = stageRef.current;
+    const strip = stripRef.current;
+    if (!track || !stage || !strip) return;
 
-    // Aguarda 4 segundos de carência após a expansão antes de iniciar a primeira troca automática
-    let intervalId: number | undefined;
-    const timeoutId = window.setTimeout(() => {
-      setActiveSlide((prev) => (prev + 1) % SEDE_MEDIA_ITEMS.length);
-      intervalId = window.setInterval(() => {
-        setActiveSlide((prev) => (prev + 1) % SEDE_MEDIA_ITEMS.length);
-      }, 5500);
-    }, 4000);
+    const mqDesktop = window.matchMedia("(min-width: 1024px)");
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let rafId = 0;
+
+    const updateHorizontalScroll = () => {
+      rafId = 0;
+      if (!mqDesktop.matches || mqReduced.matches) {
+        strip.style.transform = "translate3d(0, 0, 0)";
+        return;
+      }
+
+      const stageW = stage.clientWidth || window.innerWidth;
+      const stageH = stage.clientHeight || window.innerHeight;
+      const maxTranslateX = Math.max(0, strip.scrollWidth - stageW);
+      const scrollSpan = Math.max(1, track.offsetHeight - stageH);
+      const rect = track.getBoundingClientRect();
+
+      // Só começa a deslizar horizontalmente quando a imagem 100vw × 100vh encosta no topo da viewport (rect.top <= 0)
+      const progress = clamp(-rect.top / scrollSpan, 0, 1);
+      strip.style.transform = `translate3d(${-maxTranslateX * progress}px, 0, 0)`;
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateHorizontalScroll);
+    };
+
+    updateHorizontalScroll();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
+    mqDesktop.addEventListener("change", onScrollOrResize);
 
     return () => {
-      window.clearTimeout(timeoutId);
-      if (intervalId !== undefined) {
-        window.clearInterval(intervalId);
-      }
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      mqDesktop.removeEventListener("change", onScrollOrResize);
     };
-  }, [isExpanded, userPaused]);
-
-  const handleSelectPhoto = (index: number) => {
-    setUserPaused(true);
-    setActiveSlide(index);
-  };
-
-  const handleStepPhoto = (delta: number) => {
-    setUserPaused(true);
-    setActiveSlide((prev) => (prev + delta + SEDE_MEDIA_ITEMS.length) % SEDE_MEDIA_ITEMS.length);
-  };
+  }, []);
 
   return (
     <section
       id="sobre"
-      aria-label="Sobre nós"
+      aria-labelledby="sobre-heading"
       className="relative w-full scroll-mt-0 bg-canvas"
     >
-      <ScrollExpand
-        useWindowScroll
-        mediaItems={SEDE_MEDIA_ITEMS}
-        activeMediaIndex={isExpanded ? activeSlide : 0}
-        onExpandedChange={setIsExpanded}
-        startWidth={30}
-        startHeight={42}
-        startRadius={24}
-        endRadius={0}
-        mediaZoom={1.1}
-        overlayScrim={1}
-        scrollDistance={1.05}
-        holdDistance={0.3}
-        smoothing={0.08}
-        title={
-          <span className="whitespace-nowrap font-display text-[clamp(3.25rem,13vw,9.5rem)] font-semibold leading-none tracking-[-0.04em]">
-            {SOBRE_CONTENT.title}
-          </span>
-        }
-        scrollHint={
-          <span className="inline-flex items-center gap-1.5">
-            <span>{SOBRE_CONTENT.scrollHint}</span>
-            <FiArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
-          </span>
-        }
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="on-night mx-auto flex w-full max-w-[760px] flex-col items-center text-center text-white"
+      {/* Cabeçalho com respiro calibrado para que o topo da foto 100vw × 100vh já apareça na primeira dobra */}
+      <div className="mx-auto flex max-w-[1240px] flex-col items-center px-5 pt-16 pb-10 text-center sm:px-8 sm:pt-20 sm:pb-12 lg:px-10 lg:pt-24 lg:pb-14">
+        <header
+          data-aos="fade-up"
+          className="mx-auto flex max-w-3xl flex-col items-center text-center"
         >
-          {/* Slogan em itálico com acento roxo vivo dos criativos */}
-          <h2 className="font-display text-[1.625rem] font-medium italic leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.125rem] lg:text-[2.5rem]">
-            Estratégia que move <em className="t-em">marcas adiante.</em>
-          </h2>
+          <SectionTitle id="sobre-heading">{SOBRE_CONTENT.title}</SectionTitle>
+          <p className="mt-4 max-w-[62ch] font-sans text-[0.875rem] leading-[1.64] text-secondary sm:mt-5 sm:text-[0.9375rem] lg:text-[1rem]">
+            {SOBRE_CONTENT.subtitle}
+          </p>
+        </header>
+      </div>
 
-          {/* Descrição justificada, fiel ao texto original */}
-          <div className="mt-3.5 max-w-[60ch] space-y-2.5 text-justify font-sans text-[0.875rem] leading-[1.62] text-white/90 [text-align-last:center] sm:text-[0.9375rem] lg:text-[1rem]">
-            <p>
-              Estruturamos o marketing da sua empresa, construímos seu
-              posicionamento digital e geramos resultados com conteúdo
-              estratégico personalizado.
-            </p>
-            <p>
-              Estamos em Vitória, no Espírito Santo, com equipe própria,
-              presencial e equipamentos completos para atender empresas de
-              diversos segmentos.
-            </p>
+      {/* ==================== DESKTOP & TABLET PAISAGEM (lg+): 100VW × 100VH COM SCROLL HORIZONTAL EM MOSAICO ==================== */}
+      <div
+        ref={trackRef}
+        className="relative hidden w-full lg:block lg:h-[310svh] motion-reduce:lg:h-auto"
+      >
+        <div
+          ref={stageRef}
+          className="sticky top-0 h-[100svh] w-full overflow-hidden motion-reduce:static motion-reduce:h-auto"
+        >
+          <div
+            ref={stripRef}
+            className="flex h-full w-[300vw] flex-nowrap will-change-transform motion-reduce:w-full motion-reduce:flex-col"
+          >
+            {/* Painel 1 (100vw × 100svh): Foto Hero panorâmica da equipe na sede (já visível abaixo do texto antes do sticky) */}
+            <div className="h-full w-screen shrink-0 motion-reduce:h-[100svh] motion-reduce:w-full">
+              <MosaicPhoto
+                item={SOBRE_HERO_IMAGE}
+                priority
+                sizes="100vw"
+                className="h-full w-full"
+              />
+            </div>
+
+            {/* Painel 2 (100vw × 100svh): Mosaico Arquitetônico 3 Colunas (Vertical alta + 2 empilhadas no centro + 2 empilhadas à direita) */}
+            <div className="grid h-full w-screen shrink-0 grid-cols-12 gap-0 motion-reduce:h-[100svh] motion-reduce:w-full">
+              <MosaicPhoto
+                item={SOBRE_MOSAIC_TOP.tallLeft}
+                sizes="34vw"
+                className="col-span-4 h-full w-full"
+              />
+
+              <div className="col-span-5 grid h-full grid-rows-2 gap-0">
+                <MosaicPhoto
+                  item={SOBRE_MOSAIC_TOP.centerTop}
+                  sizes="42vw"
+                  className="h-full w-full"
+                />
+                <MosaicPhoto
+                  item={SOBRE_MOSAIC_TOP.centerBottom}
+                  sizes="42vw"
+                  className="h-full w-full"
+                />
+              </div>
+
+              <div className="col-span-3 grid h-full grid-rows-2 gap-0">
+                <MosaicPhoto
+                  item={SOBRE_MOSAIC_TOP.rightTop}
+                  sizes="25vw"
+                  className="h-full w-full"
+                />
+                <MosaicPhoto
+                  item={SOBRE_MOSAIC_TOP.rightBottom}
+                  sizes="25vw"
+                  className="h-full w-full"
+                />
+              </div>
+            </div>
+
+            {/* Painel 3 (100vw × 100svh): Mosaico Lounge + 2×2 Detalhes Estratégicos da Sede */}
+            <div className="grid h-full w-screen shrink-0 grid-cols-12 gap-0 motion-reduce:h-[100svh] motion-reduce:w-full">
+              <MosaicPhoto
+                item={SOBRE_MOSAIC_BOTTOM.featureLeft}
+                sizes="50vw"
+                className="col-span-6 h-full w-full"
+              />
+
+              <div className="col-span-6 grid h-full grid-cols-2 grid-rows-2 gap-0">
+                {SOBRE_MOSAIC_BOTTOM.details.map((detailItem) => (
+                  <MosaicPhoto
+                    key={detailItem.id}
+                    item={detailItem}
+                    sizes="25vw"
+                    className="h-full w-full"
+                  />
+                ))}
+              </div>
+            </div>
           </div>
+        </div>
+      </div>
 
-          {/* Endereço e redes sem fundo no texto */}
-          <div className="mt-5 flex w-full max-w-[540px] flex-col items-center justify-center gap-3 border-t border-white/15 pt-4 sm:flex-row sm:gap-4">
-            <p className="text-[0.8125rem] font-medium tracking-[-0.01em] text-white/85 sm:text-[0.875rem]">
-              Vitória, ES · R. Dionísio Rosendo, 155
-            </p>
+      {/* ==================== MOBILE & TABLET RETRATO (< lg): MOSAICO VERTICAL CONTÍNUO ==================== */}
+      <div className="w-full lg:hidden">
+        {/* Foto Hero inicial logo abaixo do texto */}
+        <MosaicPhoto
+          item={SOBRE_HERO_IMAGE}
+          priority
+          sizes="100vw"
+          className="h-[68svh] w-full sm:h-[82svh]"
+        />
 
-            <span
-              aria-hidden="true"
-              className="hidden h-4 w-px bg-white/25 sm:block"
+        {/* Grid contínuo de 2 colunas com proporção uniforme para os 5 pares simétricos (zero espaços vazios) */}
+        <div className="grid w-full grid-cols-2 gap-0">
+          {SOBRE_MOBILE_GALLERY.map((item) => (
+            <MosaicPhoto
+              key={item.id}
+              item={item}
+              sizes="50vw"
+              className="aspect-[4/3] w-full sm:aspect-[16/11]"
             />
-
-            <div className="flex items-center gap-2.5">
-              <a
-                href="https://www.instagram.com/agenciaelevato/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram da Elevato Estratégia"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/65 hover:text-white"
-              >
-                <FaInstagram className="h-4 w-4" />
-              </a>
-              <a
-                href="https://wa.me/5527981446677"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp da Elevato Estratégia"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/65 hover:text-white"
-              >
-                <FaWhatsapp className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* Seletor centralizado das 4 fotos da sede */}
-          <div className="mt-5 flex items-center justify-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => handleStepPhoto(-1)}
-              aria-label="Foto anterior da sede"
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/35 text-white/90 backdrop-blur-md transition-all duration-200 hover:border-white/60 hover:bg-black/55 hover:text-white sm:h-9 sm:w-9"
-            >
-              <FiChevronLeft aria-hidden="true" className="h-4 w-4" />
-            </button>
-
-            <div className="flex items-center gap-2 sm:gap-2.5">
-              {SEDE_MEDIA_ITEMS.map((item, idx) => {
-                const isActive = idx === activeSlide;
-                return (
-                  <button
-                    key={item.src}
-                    type="button"
-                    onClick={() => handleSelectPhoto(idx)}
-                    aria-label={`Ver foto ${idx + 1} da sede`}
-                    aria-pressed={isActive}
-                    className={`group relative aspect-[16/10] w-[58px] cursor-pointer overflow-hidden rounded-lg border transition-all duration-300 ease-[var(--ease-elevato)] sm:w-[82px] lg:w-[96px] ${
-                      isActive
-                        ? "scale-[1.04] border-white opacity-100 shadow-[0_8px_22px_rgba(0,0,0,0.55)] ring-2 ring-brand-accent/70"
-                        : "border-white/35 opacity-85 hover:border-white/80 hover:opacity-100"
-                    }`}
-                  >
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      unoptimized
-                      sizes="110px"
-                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => handleStepPhoto(1)}
-              aria-label="Próxima foto da sede"
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/35 text-white/90 backdrop-blur-md transition-all duration-200 hover:border-white/60 hover:bg-black/55 hover:text-white sm:h-9 sm:w-9"
-            >
-              <FiChevronRight aria-hidden="true" className="h-4 w-4" />
-            </button>
-          </div>
-        </motion.div>
-      </ScrollExpand>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

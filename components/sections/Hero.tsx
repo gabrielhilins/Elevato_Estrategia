@@ -317,7 +317,7 @@ export function Hero() {
               href="#servicos"
               className="group inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/90 px-5 py-2.5 text-[13px] font-medium leading-none tracking-[-0.01em] text-primary shadow-[0_6px_20px_-8px_rgba(8,8,10,0.12)] backdrop-blur-sm transition-all duration-200 ease-[var(--ease-elevato)] hover:-translate-y-px hover:border-brand/45 hover:shadow-[0_10px_24px_-8px_rgba(108,43,255,0.2)] sm:text-[14px] dark:bg-surface/85 dark:shadow-[0_8px_22px_-8px_rgba(0,0,0,0.55)] dark:hover:border-brand-accent/55"
             >
-              <span>deslize para conhecer mais sobre a agência</span>
+              <span>Deslize para conhecer mais sobre a agência</span>
               <FiArrowDown
                 aria-hidden="true"
                 className="h-3.5 w-3.5 text-brand transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:translate-y-0.5 dark:text-brand-lilac"

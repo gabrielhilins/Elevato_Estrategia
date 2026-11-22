@@ -4,7 +4,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { DevelopedBy } from "@/components/ui/DevelopedBy";
 
-const CURRENT_YEAR = 2026;
+const CURRENT_YEAR = new Date().getFullYear();
 
 interface FooterProps {
   hideGrid?: boolean;

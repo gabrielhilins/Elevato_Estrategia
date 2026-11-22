@@ -1,38 +1,458 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from "react";
+import Image from "next/image";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react";
 import AOS from "aos";
 import {
   FiArrowLeft,
   FiArrowRight,
+  FiArrowUpRight,
   FiChevronLeft,
   FiChevronRight,
+  FiX,
 } from "react-icons/fi";
 import {
   BRAND_IDENTITY_PROJECTS,
   PORTFOLIO_DESIGN_CONTENT,
   PORTFOLIO_NICHES,
+  type BrandIdentityProject,
   type PortfolioCategory,
+  type PortfolioNicheCluster,
 } from "@/data/portfolio";
-import { ArtVisual, BrandApplicationVisual } from "./PortfolioArtworkPreview";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 const DESKTOP_ITEMS_PER_PAGE = 6;
 const MOBILE_ITEMS_PER_PAGE = 4;
 const SWIPE_THRESHOLD_PX = 35;
 
+interface CollageTile {
+  src: string;
+  pieceIndex: number;
+  slideIndex: number;
+  pieceType: string;
+}
+
+interface ActiveModalState {
+  niche: PortfolioNicheCluster;
+  pieceIndex: number;
+  slideIndex: number;
+}
+
+interface ActiveBrandModalState {
+  project: BrandIdentityProject;
+  slideIndex: number;
+}
+
+function getCollageTiles(niche: PortfolioNicheCluster): CollageTile[] {
+  const tiles: CollageTile[] = [];
+  const seen = new Set<string>();
+  const maxSlides = Math.max(
+    ...niche.pieces.map((piece) => piece.images?.length ?? (piece.image ? 1 : 0)),
+    0,
+  );
+
+  // Intercala os slides entre os formatos do nicho (primeiro capas, depois slides seguintes)
+  for (let slideIdx = 0; slideIdx < maxSlides && tiles.length < 9; slideIdx++) {
+    for (
+      let pieceIdx = 0;
+      pieceIdx < niche.pieces.length && tiles.length < 9;
+      pieceIdx++
+    ) {
+      const piece = niche.pieces[pieceIdx];
+      const list = piece.images ?? (piece.image ? [piece.image] : []);
+      const src = list[slideIdx];
+      if (!src || seen.has(src)) continue;
+      seen.add(src);
+      tiles.push({
+        src,
+        pieceIndex: pieceIdx,
+        slideIndex: slideIdx,
+        pieceType: piece.type,
+      });
+    }
+  }
+
+  return tiles;
+}
+
+function PortfolioLightboxModal({
+  modal,
+  onClose,
+  onSelectPiece,
+  onStepSlide,
+}: {
+  modal: ActiveModalState;
+  onClose: () => void;
+  onSelectPiece: (pieceIndex: number) => void;
+  onStepSlide: (delta: number) => void;
+}) {
+  const dragStartXRef = useRef<number | null>(null);
+
+  const currentPiece =
+    modal.niche.pieces[modal.pieceIndex] ?? modal.niche.pieces[0];
+  const slides = useMemo(
+    () =>
+      currentPiece.images && currentPiece.images.length > 0
+        ? currentPiece.images
+        : currentPiece.image
+          ? [currentPiece.image]
+          : [],
+    [currentPiece],
+  );
+  const totalSlides = slides.length;
+  const safeSlideIdx =
+    totalSlides > 0 ? Math.min(modal.slideIndex, totalSlides - 1) : 0;
+  const currentSrc = slides[safeSlideIdx];
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      } else if (event.key === "ArrowLeft" && totalSlides > 1) {
+        event.preventDefault();
+        onStepSlide(-1);
+      } else if (event.key === "ArrowRight" && totalSlides > 1) {
+        event.preventDefault();
+        onStepSlide(1);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose, onStepSlide, totalSlides]);
+
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    dragStartXRef.current = e.clientX;
+  };
+
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const diff = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = null;
+    if (Math.abs(diff) > SWIPE_THRESHOLD_PX && totalSlides > 1) {
+      onStepSlide(diff < 0 ? 1 : -1);
+    }
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Artes do nicho ${modal.niche.niche}`}
+      data-lenis-prevent
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4 backdrop-blur-xl sm:p-6"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative flex max-h-[92dvh] w-full max-w-[520px] flex-col items-center"
+      >
+        {/* Barra superior do modal: Nicho + botão Fechar */}
+        <div className="mb-3.5 flex w-full items-center justify-between gap-4 px-1">
+          <div className="min-w-0">
+            <h3 className="truncate font-display text-[1.125rem] font-semibold tracking-[-0.02em] text-[#F7F7F5] sm:text-[1.25rem]">
+              {modal.niche.niche}
+            </h3>
+            <p className="font-sans text-[12px] text-white/60">
+              {currentPiece.type}
+              {totalSlides > 1 ? ` · ${safeSlideIdx + 1} / ${totalSlides}` : ""}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar visualização"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/8 text-white/90 transition-colors duration-200 hover:border-white/35 hover:bg-white/15 hover:text-white"
+          >
+            <FiX aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Palco 4:5 da arte selecionada */}
+        <div
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            dragStartXRef.current = null;
+          }}
+          className="relative aspect-[4/5] max-h-[68dvh] w-full cursor-grab overflow-hidden rounded-[22px] bg-[#111116] shadow-[0_28px_72px_-16px_rgba(0,0,0,0.85)] select-none active:cursor-grabbing"
+        >
+          {currentSrc && (
+            <Image
+              src={currentSrc}
+              alt={`${currentPiece.type} ${safeSlideIdx + 1} — ${modal.niche.niche}`}
+              fill
+              priority
+              sizes="(max-width: 640px) 92vw, 520px"
+              draggable={false}
+              className="pointer-events-none object-cover object-center"
+            />
+          )}
+
+          {totalSlides > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onStepSlide(-1);
+                }}
+                aria-label="Slide anterior"
+                className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-white/40 hover:bg-black/80 active:scale-95"
+              >
+                <FiChevronLeft aria-hidden="true" className="h-4.5 w-4.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onStepSlide(1);
+                }}
+                aria-label="Próximo slide"
+                className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-white/40 hover:bg-black/80 active:scale-95"
+              >
+                <FiChevronRight aria-hidden="true" className="h-4.5 w-4.5" />
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Seletor de carrosséis/formatos do nicho */}
+        {modal.niche.pieces.length > 1 && (
+          <div className="mt-4 flex w-full flex-wrap items-center justify-center gap-1.5">
+            {modal.niche.pieces.map((piece, idx) => {
+              const isSelected = idx === modal.pieceIndex;
+              return (
+                <button
+                  key={piece.id}
+                  type="button"
+                  onClick={() => onSelectPiece(idx)}
+                  className={`cursor-pointer rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-all duration-200 ${
+                    isSelected
+                      ? "bg-white text-[#08080A]"
+                      : "border border-white/15 bg-white/6 text-white/75 hover:border-white/35 hover:text-white"
+                  }`}
+                >
+                  {piece.type}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function BrandIdentityLightboxModal({
+  modal,
+  onClose,
+  onSelectSlide,
+  onStepSlide,
+}: {
+  modal: ActiveBrandModalState;
+  onClose: () => void;
+  onSelectSlide: (slideIndex: number) => void;
+  onStepSlide: (delta: number) => void;
+}) {
+  const dragStartXRef = useRef<number | null>(null);
+  const applications = modal.project.applications.filter((app) => Boolean(app.image));
+  const totalSlides = applications.length;
+  const safeSlideIdx =
+    totalSlides > 0 ? Math.min(modal.slideIndex, totalSlides - 1) : 0;
+  const currentApp = applications[safeSlideIdx];
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      } else if (event.key === "ArrowLeft" && totalSlides > 1) {
+        event.preventDefault();
+        onStepSlide(-1);
+      } else if (event.key === "ArrowRight" && totalSlides > 1) {
+        event.preventDefault();
+        onStepSlide(1);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose, onStepSlide, totalSlides]);
+
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    dragStartXRef.current = e.clientX;
+  };
+
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const diff = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = null;
+    if (Math.abs(diff) > SWIPE_THRESHOLD_PX && totalSlides > 1) {
+      onStepSlide(diff < 0 ? 1 : -1);
+    }
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Identidade visual — ${modal.project.client}`}
+      data-lenis-prevent
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/84 p-4 backdrop-blur-xl sm:p-6"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative flex max-h-[92dvh] w-full max-w-[920px] flex-col items-center"
+      >
+        {/* Barra superior do modal */}
+        <div className="mb-3.5 flex w-full items-center justify-between gap-4 px-1">
+          <div className="min-w-0">
+            <h3 className="truncate font-display text-[1.125rem] font-semibold tracking-[-0.02em] text-[#F7F7F5] sm:text-[1.25rem]">
+              {modal.project.client}
+            </h3>
+            <p className="truncate font-sans text-[12px] text-white/65">
+              {currentApp?.label}
+              {totalSlides > 1 ? ` · ${safeSlideIdx + 1} / ${totalSlides}` : ""}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar visualização"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/8 text-white/90 transition-colors duration-200 hover:border-white/35 hover:bg-white/15 hover:text-white"
+          >
+            <FiX aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Palco flexível (suporta tanto 16:9 Matte Club quanto 4:5 BUBU sem cortes) */}
+        <div
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            dragStartXRef.current = null;
+          }}
+          className="relative flex h-[62dvh] w-full cursor-grab items-center justify-center overflow-hidden rounded-[22px] bg-[#0B0B0F] shadow-[0_28px_72px_-16px_rgba(0,0,0,0.85)] select-none sm:h-[68dvh] active:cursor-grabbing"
+        >
+          {currentApp?.image && (
+            <Image
+              src={currentApp.image}
+              alt={`${modal.project.client} — ${currentApp.label}`}
+              fill
+              priority
+              sizes="(max-width: 1024px) 92vw, 920px"
+              draggable={false}
+              className="pointer-events-none object-contain object-center"
+            />
+          )}
+
+          {totalSlides > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onStepSlide(-1);
+                }}
+                aria-label="Imagem anterior"
+                className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-white/40 hover:bg-black/80 active:scale-95"
+              >
+                <FiChevronLeft aria-hidden="true" className="h-4.5 w-4.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onStepSlide(1);
+                }}
+                aria-label="Próxima imagem"
+                className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-white/40 hover:bg-black/80 active:scale-95"
+              >
+                <FiChevronRight aria-hidden="true" className="h-4.5 w-4.5" />
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Miniaturas para navegar direto entre todas as lâminas do projeto */}
+        {totalSlides > 1 && (
+          <div className="mt-4 flex max-w-full items-center gap-2 overflow-x-auto px-1 py-1">
+            {applications.map((app, idx) => {
+              const isSelected = idx === safeSlideIdx;
+              return (
+                <button
+                  key={app.id}
+                  type="button"
+                  onClick={() => onSelectSlide(idx)}
+                  aria-label={`Ver ${app.label}`}
+                  className={`relative h-12 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg transition-all duration-200 sm:h-14 sm:w-20 ${
+                    isSelected
+                      ? "opacity-100 ring-2 ring-white"
+                      : "opacity-50 hover:opacity-85"
+                  }`}
+                >
+                  {app.image && (
+                    <Image
+                      src={app.image}
+                      alt={app.label}
+                      fill
+                      sizes="80px"
+                      className="object-cover object-center"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function PortfolioDesign() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<PortfolioCategory>("artes");
+  const [selectedCategory, setSelectedCategory] =
+    useState<PortfolioCategory>("artes");
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(DESKTOP_ITEMS_PER_PAGE);
+  const [activeModal, setActiveModal] = useState<ActiveModalState | null>(null);
+  const [activeBrandModal, setActiveBrandModal] =
+    useState<ActiveBrandModalState | null>(null);
   const radioGroupId = useId();
 
   useEffect(() => {
     const updateItemsPerPage = () => {
-      // Telas mobile (abaixo de 640px - sm breakpoint) mostram 4 cards por página
+      // Telas mobile (abaixo de 640px - sm breakpoint) mostram 4 projetos por página
       const isMobile = window.innerWidth < 640;
-      setItemsPerPage(isMobile ? MOBILE_ITEMS_PER_PAGE : DESKTOP_ITEMS_PER_PAGE);
+      setItemsPerPage(
+        isMobile ? MOBILE_ITEMS_PER_PAGE : DESKTOP_ITEMS_PER_PAGE,
+      );
     };
 
     updateItemsPerPage();
@@ -40,19 +460,11 @@ export function PortfolioDesign() {
     return () => window.removeEventListener("resize", updateItemsPerPage);
   }, []);
 
-  // Guarda qual formato está ativo em cada nicho (ex: { "nicho-saude-estetica": 0 })
-  const [activePiecePerNiche, setActivePiecePerNiche] = useState<Record<string, number>>({});
-
-  // Guarda qual slide/imagem está ativo em cada formato do nicho (ex: { "nicho-oticas:otic-c1": 2 })
-  const [activeSlidePerFormat, setActiveSlidePerFormat] = useState<Record<string, number>>({});
-
-  // Suporte a swipe/arraste touch e mouse em cada card
-  const dragCoordRef = useRef<{ formatKey: string; startX: number } | null>(null);
-
   const isBrandTab = selectedCategory === "identidade-visual";
 
   const totalPages = Math.ceil(PORTFOLIO_NICHES.length / itemsPerPage);
-  const safeCurrentPage = totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
+  const safeCurrentPage =
+    totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
 
   // Recalcula triggers do AOS ao trocar aba ou paginação
   useEffect(() => {
@@ -60,84 +472,70 @@ export function PortfolioDesign() {
     return () => window.clearTimeout(id);
   }, [selectedCategory, safeCurrentPage]);
 
-  // Reseta todos os cards para o conteúdo 1 (e slide 1) sempre que a seção sair da tela
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-
-    let wasVisible = false;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[entries.length - 1];
-        if (!entry) return;
-
-        if (entry.isIntersecting) {
-          wasVisible = true;
-        } else if (wasVisible) {
-          wasVisible = false;
-          setActivePiecePerNiche({});
-          setActiveSlidePerFormat({});
-        }
-      },
-      { threshold: 0 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   const startIndex = (safeCurrentPage - 1) * itemsPerPage;
-  const currentNiches = PORTFOLIO_NICHES.slice(startIndex, startIndex + itemsPerPage);
-
-  const handleSelectFormat = useCallback((nicheId: string, pieceIndex: number) => {
-    setActivePiecePerNiche((prev) => ({
-      ...prev,
-      [nicheId]: pieceIndex,
-    }));
-  }, []);
-
-  const handleStepSlide = useCallback(
-    (formatKey: string, totalSlides: number, delta: number) => {
-      setActiveSlidePerFormat((prev) => {
-        const current = prev[formatKey] ?? 0;
-        const next = (current + delta + totalSlides) % totalSlides;
-        return {
-          ...prev,
-          [formatKey]: next,
-        };
-      });
-    },
-    []
+  const currentNiches = PORTFOLIO_NICHES.slice(
+    startIndex,
+    startIndex + itemsPerPage,
   );
 
-  const handlePointerDown = (e: PointerEvent<HTMLDivElement>, formatKey: string) => {
-    dragCoordRef.current = { formatKey, startX: e.clientX };
-  };
+  const handleOpenModal = useCallback(
+    (niche: PortfolioNicheCluster, pieceIndex = 0, slideIndex = 0) => {
+      setActiveModal({ niche, pieceIndex, slideIndex });
+    },
+    [],
+  );
 
-  const handlePointerUp = (
-    e: PointerEvent<HTMLDivElement>,
-    formatKey: string,
-    totalSlides: number
-  ) => {
-    if (!dragCoordRef.current || dragCoordRef.current.formatKey !== formatKey) return;
-    const diff = e.clientX - dragCoordRef.current.startX;
-    dragCoordRef.current = null;
+  const handleCloseModal = useCallback(() => {
+    setActiveModal(null);
+  }, []);
 
-    if (Math.abs(diff) > SWIPE_THRESHOLD_PX && totalSlides > 1) {
-      if (diff < 0) {
-        // swipe para a esquerda -> próximo slide
-        handleStepSlide(formatKey, totalSlides, 1);
-      } else {
-        // swipe para a direita -> slide anterior
-        handleStepSlide(formatKey, totalSlides, -1);
-      }
-    }
-  };
+  const handleModalSelectPiece = useCallback((pieceIndex: number) => {
+    setActiveModal((prev) =>
+      prev ? { ...prev, pieceIndex, slideIndex: 0 } : null,
+    );
+  }, []);
 
-  const handlePointerCancel = () => {
-    dragCoordRef.current = null;
-  };
+  const handleModalStepSlide = useCallback((delta: number) => {
+    setActiveModal((prev) => {
+      if (!prev) return null;
+      const piece = prev.niche.pieces[prev.pieceIndex] ?? prev.niche.pieces[0];
+      const total = piece.images?.length ?? (piece.image ? 1 : 0);
+      if (total <= 1) return prev;
+      return {
+        ...prev,
+        slideIndex: (prev.slideIndex + delta + total) % total,
+      };
+    });
+  }, []);
+
+  const handleOpenBrandModal = useCallback(
+    (project: BrandIdentityProject, slideIndex = 0) => {
+      setActiveBrandModal({ project, slideIndex });
+    },
+    [],
+  );
+
+  const handleCloseBrandModal = useCallback(() => {
+    setActiveBrandModal(null);
+  }, []);
+
+  const handleBrandSelectSlide = useCallback((slideIndex: number) => {
+    setActiveBrandModal((prev) => (prev ? { ...prev, slideIndex } : null));
+  }, []);
+
+  const handleBrandStepSlide = useCallback((delta: number) => {
+    setActiveBrandModal((prev) => {
+      if (!prev) return null;
+      const total = prev.project.applications.filter((app) =>
+        Boolean(app.image),
+      ).length;
+      if (total <= 1) return prev;
+      return {
+        ...prev,
+        slideIndex: (prev.slideIndex + delta + total) % total,
+      };
+    });
+  }, []);
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);
@@ -154,7 +552,7 @@ export function PortfolioDesign() {
       aria-labelledby="portfolio-heading"
       className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas-alt py-[var(--section-y)]"
     >
-      {/* Continuação das linhas verticais vindas de FeedsClientes, encerrando exatamente nos cards (sem linha no fim da seção) */}
+      {/* Continuação das linhas verticais vindas de FeedsClientes, encerrando exatamente nos projetos (sem linha no fim da seção) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[280px] select-none overflow-hidden sm:h-[330px] lg:h-[390px]"
@@ -171,7 +569,9 @@ export function PortfolioDesign() {
           data-aos="fade-up"
           className="mx-auto flex max-w-3xl flex-col items-center text-center"
         >
-          <SectionTitle id="portfolio-heading">{PORTFOLIO_DESIGN_CONTENT.title}</SectionTitle>
+          <SectionTitle id="portfolio-heading">
+            {PORTFOLIO_DESIGN_CONTENT.title}
+          </SectionTitle>
           <p className="mt-3 max-w-[58ch] font-sans text-[0.875rem] leading-[1.6] text-secondary sm:mt-4 sm:text-[0.9375rem] lg:text-[1rem]">
             {PORTFOLIO_DESIGN_CONTENT.subtitle}
           </p>
@@ -182,7 +582,9 @@ export function PortfolioDesign() {
             data-aos-delay="120"
             className="mt-8 w-full max-w-[320px] sm:mt-10"
           >
-            <legend className="sr-only">Escolher categoria do portfólio de design</legend>
+            <legend className="sr-only">
+              Escolher categoria do portfólio de design
+            </legend>
 
             <div className="relative grid grid-cols-2 rounded-full border border-border-subtle p-1">
               {/* Indicador deslizante ativo */}
@@ -221,146 +623,92 @@ export function PortfolioDesign() {
           </fieldset>
         </header>
 
-        {/* ==================== GRADE: ARTES POR NICHO ==================== */}
+        {/* ==================== GRADE MINIMALISTA: COLAGEM 3×3 POR NICHO (SEM CARD) ==================== */}
         {selectedCategory === "artes" && (
-          <div
-            key="artes"
-            data-aos="fade-up"
-            data-aos-delay="120"
-            className="mt-9 sm:mt-11 lg:mt-12"
-          >
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
-              {currentNiches.map((nicheCluster) => {
-                const activePieceIdx = activePiecePerNiche[nicheCluster.id] ?? 0;
-                const currentPiece =
-                  nicheCluster.pieces[activePieceIdx] ?? nicheCluster.pieces[0];
-
-                const formatKey = `${nicheCluster.id}:${currentPiece.id}`;
-                const totalSlides = currentPiece.images?.length ?? (currentPiece.image ? 1 : 1);
-                const activeSlideIdx = activeSlidePerFormat[formatKey] ?? 0;
+          <div key="artes" className="mt-10 sm:mt-12 lg:mt-14">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-10 lg:gap-y-14">
+              {currentNiches.map((nicheCluster, nicheIdx) => {
+                const collageTiles = getCollageTiles(nicheCluster);
 
                 return (
-                  <article
+                  <div
                     key={nicheCluster.id}
-                    className="group relative flex flex-col overflow-hidden rounded-[20px] border border-border-subtle bg-surface shadow-[0_6px_22px_-12px_rgba(8,8,10,0.08)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-1 hover:border-brand/35 hover:shadow-[0_18px_38px_-14px_rgba(108,43,255,0.2)] dark:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)] dark:hover:border-brand-accent/45 dark:hover:shadow-[0_18px_40px_-14px_rgba(108,43,255,0.28)]"
+                    data-aos="fade-up"
+                    data-aos-delay={(nicheIdx % 2) * 90}
                   >
-                    {/* Visual da Peça ativa com proporção vertical 4:5 + Navegação de Slides */}
-                    <div
-                      onPointerDown={(e) => handlePointerDown(e, formatKey)}
-                      onPointerUp={(e) => handlePointerUp(e, formatKey, totalSlides)}
-                      onPointerCancel={handlePointerCancel}
-                      className="relative aspect-[4/5] w-full cursor-grab overflow-hidden bg-[#111116] select-none active:cursor-grabbing"
-                    >
-                      <ArtVisual
-                        piece={currentPiece}
-                        client={nicheCluster.niche}
-                        accent={nicheCluster.accent}
-                        surfaceTint={nicheCluster.surfaceTint}
-                        activeSlideIndex={activeSlideIdx}
-                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px"
-                      />
-
-                      {/* Botões Prev / Next para navegar pelos slides do formato selecionado */}
-                      {totalSlides > 1 && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleStepSlide(formatKey, totalSlides, -1);
-                            }}
-                            aria-label={`Slide anterior de ${currentPiece.type} — ${nicheCluster.niche}`}
-                            className="absolute left-2.5 top-1/2 z-20 -translate-y-1/2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black/85 hover:border-white/40 active:scale-95"
-                          >
-                            <FiChevronLeft aria-hidden="true" className="h-4 w-4" />
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleStepSlide(formatKey, totalSlides, 1);
-                            }}
-                            aria-label={`Próximo slide de ${currentPiece.type} — ${nicheCluster.niche}`}
-                            className="absolute right-2.5 top-1/2 z-20 -translate-y-1/2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-black/85 hover:border-white/40 active:scale-95"
-                          >
-                            <FiChevronRight aria-hidden="true" className="h-4 w-4" />
-                          </button>
-
-                          {/* Indicador de posição / contador dos slides do formato */}
-                          <div className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 font-sans text-[10.5px] font-medium text-white/90 backdrop-blur-md">
-                            {activeSlideIdx + 1} / {totalSlides}
-                          </div>
-                        </>
-                      )}
-                    </div>
-
-                    {/* Detalhes do Nicho e Seletor dos Formatos */}
-                    <div className="flex flex-1 flex-col justify-between p-4.5 sm:p-5">
-                      <div>
-                        {/* Mini texto de apoio indicando o nicho + micro-acento diagonal */}
-                        <div className="flex items-center justify-between">
-                          <span className="block font-editorial text-[10.5px] font-medium uppercase tracking-[0.16em] text-brand dark:text-brand-lilac">
-                            Nicho
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="font-sans text-xs text-brand/45 transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand dark:text-brand-lilac/45 dark:group-hover:text-brand-lilac"
-                          >
-                            ↗
-                          </span>
+                    <article className="group flex flex-col">
+                      {/* Mosaico 3×3 contínuo com cantos arredondados e sem cor de borda/fundo */}
+                      <div className="relative overflow-hidden rounded-[22px] sm:rounded-[26px]">
+                        <div className="grid grid-cols-3 gap-0">
+                          {collageTiles.map((tile, tileIdx) => (
+                            <button
+                              key={`${nicheCluster.id}-${tile.src}-${tileIdx}`}
+                              type="button"
+                              onClick={() =>
+                                handleOpenModal(
+                                  nicheCluster,
+                                  tile.pieceIndex,
+                                  tile.slideIndex,
+                                )
+                              }
+                              aria-label={`Ampliar ${tile.pieceType} de ${nicheCluster.niche}`}
+                              className="group/tile relative aspect-[4/5] w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 focus-visible:z-10"
+                            >
+                              <Image
+                                src={tile.src}
+                                alt={`${tile.pieceType} — ${nicheCluster.niche}`}
+                                fill
+                                sizes="(max-width: 768px) 32vw, 195px"
+                                draggable={false}
+                                className="pointer-events-none object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover/tile:scale-[1.06]"
+                              />
+                            </button>
+                          ))}
                         </div>
+                      </div>
 
-                        {/* Título do Nicho */}
-                        <h3 className="mt-1 font-display text-[1.125rem] font-bold leading-[1.25] tracking-[-0.02em] text-primary">
-                          {nicheCluster.niche}
+                      {/* Rodapé minimalista fora do bloco: Título à esquerda + botão fixo "Ver mais" à direita */}
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-0.5 sm:mt-5">
+                        <h3 className="font-display text-[1.1875rem] font-semibold leading-[1.2] tracking-[-0.025em] text-primary sm:text-[1.3125rem]">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenModal(nicheCluster, 0, 0)}
+                            className="cursor-pointer text-left transition-colors duration-200 hover:text-brand dark:hover:text-brand-lilac"
+                          >
+                            {nicheCluster.niche}
+                          </button>
                         </h3>
 
-                        {/* Texto de apoio instruindo a UX */}
-                        <p className="mt-1.5 font-sans text-[0.8125rem] leading-[1.5] text-secondary">
-                          Escolha uma opção de conteúdo:
-                        </p>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenModal(nicheCluster, 0, 0)}
+                          aria-label={`Ver mais artes de ${nicheCluster.niche}`}
+                          className="group/btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-white px-4 py-1.5 font-sans text-[0.8125rem] font-medium leading-none tracking-[-0.01em] text-primary shadow-[0_1px_3px_rgba(8,8,10,0.06)] transition-all duration-200 ease-[var(--ease-elevato)] hover:-translate-y-px hover:border-brand/45 hover:text-brand dark:border-white/15 dark:bg-white/[0.06] dark:text-[#F7F7F5] dark:shadow-none dark:hover:border-brand-accent/55 dark:hover:bg-white/[0.1] dark:hover:text-brand-lilac"
+                        >
+                          <span>Ver mais</span>
+                          <FiArrowUpRight
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                          />
+                        </button>
                       </div>
-
-                      {/* Botões para trocar o tipo de peça dentro deste nicho */}
-                      <div className="mt-4 border-t border-border-subtle pt-3">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {nicheCluster.pieces.map((piece, pieceIndex) => {
-                            const isPieceSelected = pieceIndex === activePieceIdx;
-                            return (
-                              <button
-                                key={piece.id}
-                                type="button"
-                                onClick={() =>
-                                  handleSelectFormat(nicheCluster.id, pieceIndex)
-                                }
-                                className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all duration-200 ${
-                                  isPieceSelected
-                                    ? "bg-brand text-white shadow-xs"
-                                    : "border border-border-subtle text-secondary hover:border-brand/40 hover:text-primary"
-                                }`}
-                              >
-                                {piece.type}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-                  </article>
+                    </article>
+                  </div>
                 );
               })}
             </div>
 
-            {/* Paginação Limpa e Editorial (sem clichês) */}
+            {/* Paginação Limpa e Editorial */}
             {totalPages > 1 && (
               <nav
                 aria-label="Paginação do portfólio de artes"
-                className="mt-10 flex items-center justify-center gap-2 sm:mt-12"
+                className="mt-12 flex items-center justify-center gap-2 sm:mt-14"
               >
                 <button
                   type="button"
-                  onClick={() => handlePageChange(Math.max(1, safeCurrentPage - 1))}
+                  onClick={() =>
+                    handlePageChange(Math.max(1, safeCurrentPage - 1))
+                  }
                   disabled={safeCurrentPage === 1}
                   aria-label="Página anterior"
                   className="inline-flex h-9 cursor-pointer items-center gap-1.5 bg-transparent px-2 font-sans text-[0.8125rem] font-medium text-secondary transition-colors duration-200 hover:text-brand disabled:pointer-events-none disabled:opacity-35 dark:hover:text-brand-lilac"
@@ -370,30 +718,34 @@ export function PortfolioDesign() {
                 </button>
 
                 <div className="flex items-center gap-1.5 px-2">
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                    const isCurrent = page === safeCurrentPage;
-                    return (
-                      <button
-                        key={page}
-                        type="button"
-                        onClick={() => handlePageChange(page)}
-                        aria-current={isCurrent ? "page" : undefined}
-                        aria-label={`Ir para página ${page}`}
-                        className={`h-9 w-9 cursor-pointer rounded-full font-sans text-[0.8125rem] font-semibold transition-colors duration-200 ${
-                          isCurrent
-                            ? "bg-brand text-on-brand shadow-xs"
-                            : "text-secondary hover:text-primary"
-                        }`}
-                      >
-                        {page}
-                      </button>
-                    );
-                  })}
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                    (page) => {
+                      const isCurrent = page === safeCurrentPage;
+                      return (
+                        <button
+                          key={page}
+                          type="button"
+                          onClick={() => handlePageChange(page)}
+                          aria-current={isCurrent ? "page" : undefined}
+                          aria-label={`Ir para página ${page}`}
+                          className={`h-9 w-9 cursor-pointer rounded-full font-sans text-[0.8125rem] font-semibold transition-colors duration-200 ${
+                            isCurrent
+                              ? "bg-brand text-on-brand shadow-xs"
+                              : "text-secondary hover:text-primary"
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      );
+                    },
+                  )}
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => handlePageChange(Math.min(totalPages, safeCurrentPage + 1))}
+                  onClick={() =>
+                    handlePageChange(Math.min(totalPages, safeCurrentPage + 1))
+                  }
                   disabled={safeCurrentPage === totalPages}
                   aria-label="Próxima página"
                   className="inline-flex h-9 cursor-pointer items-center gap-1.5 bg-transparent px-2 font-sans text-[0.8125rem] font-medium text-secondary transition-colors duration-200 hover:text-brand disabled:pointer-events-none disabled:opacity-35 dark:hover:text-brand-lilac"
@@ -406,127 +758,143 @@ export function PortfolioDesign() {
           </div>
         )}
 
-        {/* ==================== GRADE: IDENTIDADE VISUAL (AGRUPADA POR PROJETO) ==================== */}
+        {/* ==================== GRADE: IDENTIDADE VISUAL (MINIMALISTA SEM CARD) ==================== */}
         {selectedCategory === "identidade-visual" && (
           <div
             key="identidade-visual"
-            data-aos="zoom-in-up"
-            className="mt-9 grid grid-cols-1 gap-6 sm:mt-11 lg:mt-12 lg:grid-cols-2 lg:gap-7"
+            className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:mt-12 md:grid-cols-2 lg:mt-14 lg:gap-x-10 lg:gap-y-14"
           >
-            {BRAND_IDENTITY_PROJECTS.map((project) => {
-              const [markApp, appTwo, appThree, appFour] = project.applications;
+            {BRAND_IDENTITY_PROJECTS.map((project, projectIdx) => {
+              const [heroApp, ...restApps] = project.applications;
+              const previewApps = restApps.slice(0, 3);
 
               return (
-                <article
+                <div
                   key={project.id}
-                  className="group relative flex flex-col overflow-hidden rounded-[22px] border border-border-subtle bg-surface p-4 shadow-[0_8px_28px_-14px_rgba(8,8,10,0.08)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-1 hover:border-brand/35 hover:shadow-[0_20px_44px_-16px_rgba(108,43,255,0.2)] sm:p-5 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.5)] dark:hover:border-brand-accent/45 dark:hover:shadow-[0_22px_48px_-16px_rgba(108,43,255,0.28)]"
+                  data-aos="fade-up"
+                  data-aos-delay={(projectIdx % 2) * 90}
                 >
-                  {/* Conjunto visual: Marca principal + Aplicações agrupadas */}
-                  <div className="flex flex-col gap-2.5">
-                    {/* Linha 1: Marca principal (destaque) + Aplicação 1 */}
-                    <div className="grid grid-cols-12 gap-2.5">
-                      {markApp && (
-                        <div
-                          className="group/slot relative col-span-7 h-[164px] overflow-hidden rounded-[14px] border border-border-subtle text-left sm:h-[194px]"
+                  <article className="group flex flex-col">
+                    {/* Colagem limpa com cantos arredondados e sem cor de borda/fundo */}
+                    <div className="overflow-hidden rounded-[22px] sm:rounded-[26px]">
+                      {/* Imagem principal (Hero do projeto) */}
+                      {heroApp?.image && (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenBrandModal(project, 0)}
+                          aria-label={`Ampliar ${heroApp.label} — ${project.client}`}
+                          className="group/tile relative block aspect-[16/10] w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 focus-visible:z-10"
                         >
-                          <BrandApplicationVisual
-                            application={markApp}
-                            client={project.client}
-                            palette={project.palette}
-                            sizes="(max-width: 1024px) 55vw, 340px"
+                          <Image
+                            src={heroApp.image}
+                            alt={`${project.client} — ${heroApp.label}`}
+                            fill
+                            sizes="(max-width: 768px) 94vw, 560px"
+                            draggable={false}
+                            className="pointer-events-none object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover/tile:scale-[1.03]"
                           />
-                        </div>
+                        </button>
                       )}
 
-                      {appTwo && (
-                        <div
-                          className="group/slot relative col-span-5 h-[164px] overflow-hidden rounded-[14px] border border-border-subtle text-left sm:h-[194px]"
-                        >
-                          <BrandApplicationVisual
-                            application={appTwo}
-                            client={project.client}
-                            palette={project.palette}
-                            compact
-                            sizes="(max-width: 1024px) 38vw, 240px"
-                          />
-                        </div>
-                      )}
+                      {/* Faixa de 3 aplicações em colagem contínua */}
+                      <div className="grid grid-cols-3 gap-0">
+                        {previewApps.map((app, idx) =>
+                          app.image ? (
+                            <button
+                              key={app.id}
+                              type="button"
+                              onClick={() =>
+                                handleOpenBrandModal(project, idx + 1)
+                              }
+                              aria-label={`Ampliar ${app.label} — ${project.client}`}
+                              className="group/tile relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 focus-visible:z-10"
+                            >
+                              <Image
+                                src={app.image}
+                                alt={`${project.client} — ${app.label}`}
+                                fill
+                                sizes="(max-width: 768px) 32vw, 195px"
+                                draggable={false}
+                                className="pointer-events-none object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover/tile:scale-[1.06]"
+                              />
+                            </button>
+                          ) : null,
+                        )}
+                      </div>
                     </div>
 
-                    {/* Linha 2: Aplicações 2 e 3 lado a lado */}
-                    <div className="grid grid-cols-2 gap-2.5">
-                      {[appThree, appFour].map((app) => {
-                        if (!app) return null;
-
-                        return (
-                          <div
-                            key={app.id}
-                            className="group/slot relative h-[116px] overflow-hidden rounded-[14px] border border-border-subtle text-left sm:h-[132px]"
+                    {/* Rodapé minimalista fora da colagem */}
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-0.5 sm:mt-5">
+                      <div className="flex items-center gap-3">
+                        <h3 className="font-display text-[1.1875rem] font-semibold leading-[1.2] tracking-[-0.025em] text-primary sm:text-[1.3125rem]">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenBrandModal(project, 0)}
+                            className="cursor-pointer text-left transition-colors duration-200 hover:text-brand dark:hover:text-brand-lilac"
                           >
-                            <BrandApplicationVisual
-                              application={app}
-                              client={project.client}
-                              palette={project.palette}
-                              compact
-                              sizes="(max-width: 1024px) 45vw, 280px"
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Informações do Projeto */}
-                  <div className="mt-4 flex flex-1 flex-col justify-between px-1 pt-1 sm:mt-5">
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-editorial text-[10.5px] font-medium uppercase tracking-[0.16em] text-brand dark:text-brand-lilac">
-                          {project.segment}
-                        </span>
-
-                        {/* Paleta da marca */}
+                            {project.client}
+                          </button>
+                        </h3>
                         <div
                           aria-label={`Paleta de cores de ${project.client}`}
-                          className="flex items-center gap-1.5"
+                          className="flex items-center gap-1"
                         >
                           {project.palette.map((color) => (
                             <span
                               key={color}
                               title={color}
-                              className="h-3.5 w-3.5 rounded-full border border-border-strong shadow-xs"
+                              className="h-3 w-3 rounded-full border border-border-strong"
                               style={{ backgroundColor: color }}
                             />
                           ))}
                         </div>
                       </div>
 
-                      <h3 className="mt-1.5 font-display text-[1.25rem] font-bold leading-[1.2] tracking-[-0.02em] text-primary sm:text-[1.35rem]">
-                        {project.client}
-                      </h3>
-
-                      <p className="mt-2 font-sans text-[0.875rem] leading-[1.58] text-secondary">
-                        {project.summary}
-                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenBrandModal(project, 0)}
+                        aria-label={`Ver projeto completo de ${project.client}`}
+                        className="group/btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-white px-4 py-1.5 font-sans text-[0.8125rem] font-medium leading-none tracking-[-0.01em] text-primary shadow-[0_1px_3px_rgba(8,8,10,0.06)] transition-all duration-200 ease-[var(--ease-elevato)] hover:-translate-y-px hover:border-brand/45 hover:text-brand dark:border-white/15 dark:bg-white/[0.06] dark:text-[#F7F7F5] dark:shadow-none dark:hover:border-brand-accent/55 dark:hover:bg-white/[0.1] dark:hover:text-brand-lilac"
+                      >
+                        <span>Ver mais</span>
+                        <FiArrowUpRight
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                        />
+                      </button>
                     </div>
-
-                    {/* Entregáveis */}
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-3.5">
-                      <p className="font-sans text-[0.8125rem] text-muted">
-                        {project.deliverables.join(" · ")}
-                      </p>
-                    </div>
-                  </div>
-                </article>
+                  </article>
+                </div>
               );
             })}
           </div>
         )}
       </div>
 
-      {/* Degradê suave no fim da seção caindo para a cor de Posicionamento */}
+      {/* Modal lightbox para explorar todos os carrosséis e slides do nicho */}
+      {activeModal && (
+        <PortfolioLightboxModal
+          modal={activeModal}
+          onClose={handleCloseModal}
+          onSelectPiece={handleModalSelectPiece}
+          onStepSlide={handleModalStepSlide}
+        />
+      )}
+
+      {/* Modal lightbox para explorar todas as lâminas de Identidade Visual */}
+      {activeBrandModal && (
+        <BrandIdentityLightboxModal
+          modal={activeBrandModal}
+          onClose={handleCloseBrandModal}
+          onSelectSlide={handleBrandSelectSlide}
+          onStepSlide={handleBrandStepSlide}
+        />
+      )}
+
+      {/* Degradê suave no fim da seção caindo para o canvas de Posicionamento */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--violet-deep-a)]/18 sm:h-20 dark:to-[var(--violet-deep-a)]/55"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-canvas sm:h-24"
       />
     </section>
   );

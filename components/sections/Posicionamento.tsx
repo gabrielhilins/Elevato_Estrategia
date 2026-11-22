@@ -1,26 +1,24 @@
-import Image from "next/image";
+import { FrameArrow } from "@/components/ui/FrameStrip";
 
 export function Posicionamento() {
   return (
     <section
       id="posicionamento"
       aria-label="Posicionamento de marca"
-      className="on-night surface-night-violet grain relative isolate flex min-h-[22rem] w-full flex-col overflow-hidden sm:min-h-[25rem] lg:min-h-[28rem]"
+      className="relative isolate flex min-h-[20rem] w-full flex-col overflow-hidden bg-canvas sm:min-h-[23rem] lg:min-h-[26rem]"
     >
-      {/* Foto da sede em duotone violeta sutil */}
+      {/* Atmosfera editorial limpa em Light e Dark Mode: grid discreto + halo radial sutil + marca d'água da seta */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden"
       >
-        <Image
-          src="/img/sede/ambiente-posicionamento.webp"
-          alt=""
-          fill
-          priority={false}
-          sizes="100vw"
-          className="object-cover object-[center_38%] opacity-15 mix-blend-luminosity"
+        <div
+          className="dot-grid absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,#000_15%,transparent_85%)] dark:opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--violet-deep-a)]/75 via-[var(--violet-deep-a)]/25 to-[var(--violet-deep-a)]/85" />
+        <div
+          className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(108,43,255,0.08)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(108,43,255,0.16)_0%,transparent_72%)]"
+        />
+        <FrameArrow className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 text-primary opacity-[0.035] sm:h-[260px] sm:w-[260px] dark:text-white dark:opacity-[0.035]" />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
@@ -29,9 +27,10 @@ export function Posicionamento() {
           data-aos-duration="800"
           className="flex flex-1 flex-col items-center justify-center py-12 text-center sm:py-14"
         >
-          <p className="max-w-xs text-[1.125rem] font-light leading-[1.4] tracking-[-0.015em] text-[#F7F7F5]/95 sm:max-w-none sm:text-[1.375rem] lg:text-[1.625rem]">
-            Nosso foco é construir um <em className="t-em">posicionamento forte</em>{" "}
-            para a sua marca.
+          <p className="max-w-[20ch] font-display text-[1.1875rem] font-light italic leading-[1.4] tracking-[-0.02em] text-primary/90 sm:max-w-none sm:whitespace-nowrap sm:text-[1.4375rem] lg:text-[1.75rem]">
+            Nosso foco é construir um{" "}
+            <em className="t-em font-semibold">posicionamento forte</em> para a
+            sua marca.
           </p>
         </div>
       </div>

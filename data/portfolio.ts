@@ -78,6 +78,265 @@ export const PORTFOLIO_DESIGN_CONTENT = {
 
 export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
   {
+    "id": "nicho-transportadora",
+    "niche": "Transportadora",
+    "client": "Rota Express Logística",
+    "summary": "Campanhas de frota, pontualidade e segurança em transporte.",
+    "accent": "#F97316",
+    "surfaceTint": "#1C120C",
+    "pieces": [
+      {
+        "id": "trans-c1",
+        "type": "Carrossel 1",
+        "images": [
+          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 A.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 B.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 C.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 D.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 E.webp"
+        ]
+      },
+      {
+        "id": "trans-c2",
+        "type": "Carrossel 2",
+        "images": [
+          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 A.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 B.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 C.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 D.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 E.webp"
+        ]
+      },
+      {
+        "id": "trans-c3",
+        "type": "Carrossel 3",
+        "images": [
+          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 A.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 B.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 C.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 D.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 E.webp"
+        ]
+      },
+      {
+        "id": "trans-c4",
+        "type": "Carrossel 4",
+        "images": [
+          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 A.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 B.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 C.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 D.webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 E.webp"
+        ]
+      },
+      {
+        "id": "trans-c5",
+        "type": "Carrossel 5",
+        "images": [
+          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 A (1).webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 B (1).webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 C (1).webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 D (1).webp",
+          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 E (1).webp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nicho-inteligencia-grafica",
+    "niche": "Gráfica",
+    "client": "Integra Inteligência Gráfica",
+    "summary": "Branding e apresentação de soluções de impressão e grandes formatos.",
+    "accent": "#8B5CF6",
+    "surfaceTint": "#140F1D",
+    "pieces": [
+      {
+        "id": "int-c1",
+        "type": "Carrossel",
+        "images": [
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Não-é-apenas-impressão.webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (2) (1).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (3).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (5).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (2) (1).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (3).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (5).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (2) (1).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (3).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03.jpg.webp"
+        ]
+      },
+      {
+        "id": "int-est",
+        "type": "Estáticos",
+        "images": [
+          "/img/portfolio/arte/Inteligência Gráfica/Estático/Não-é-apenas-impressão.webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Estático/Change_logo_to_green_question_2K_20261015093107.webp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nicho-treinamento-canino",
+    "niche": "Adestramento de Cães",
+    "client": "Nikko's Way Dog Training (USA)",
+    "summary": "Design editorial em inglês para adestramento e comportamento.",
+    "accent": "#14B8A6",
+    "surfaceTint": "#0C1816",
+    "pieces": [
+      {
+        "id": "usa-c1",
+        "type": "Carrossel 1",
+        "images": [
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 1/[CARROSSEL]-The-myths-of-dog-training-Nikko_s-Way_01.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 1/[CARROSSEL]-The-myths-of-dog-training-Nikko_s-Way_02.webp"
+        ]
+      },
+      {
+        "id": "usa-c2",
+        "type": "Carrossel 2",
+        "images": [
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_01.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_02.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_03.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_04.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_05.webp"
+        ]
+      },
+      {
+        "id": "usa-c3",
+        "type": "Carrossel 3",
+        "images": [
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_01.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_02.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_03.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_04.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_05.webp"
+        ]
+      },
+      {
+        "id": "usa-c4",
+        "type": "Carrossel 4",
+        "images": [
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_01.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_02.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_03.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_04.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_05.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_06.webp"
+        ]
+      },
+      {
+        "id": "usa-c5",
+        "type": "Carrossel 5",
+        "images": [
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_01.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_02.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_03.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_04.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_05.webp",
+          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_06.webp"
+        ]
+      },
+      {
+        "id": "usa-e6",
+        "type": "Estático 1",
+        "images": [
+          "/img/portfolio/arte/USA - Treinamento Canino/Estático 6/[ARTE]-Do-you-know-why-your-dog-needs-a-walk-Nikko_s-Way.webp"
+        ]
+      },
+      {
+        "id": "usa-e7",
+        "type": "Estático 2",
+        "images": [
+          "/img/portfolio/arte/USA - Treinamento Canino/Estático 7/[ARTE]-Why-train-Nikko_s-Way.webp"
+        ]
+      },
+      {
+        "id": "usa-e8",
+        "type": "Estático 3",
+        "images": [
+          "/img/portfolio/arte/USA - Treinamento Canino/Estático 8/[ARTE]-Let-your-dog-sniff-Nikko_s-Way.webp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nicho-moveis",
+    "niche": "Móveis e Decoração",
+    "client": "Ampla Planejados",
+    "summary": "Linha editorial para marcenaria fina e arquitetura de interiores.",
+    "accent": "#D97706",
+    "surfaceTint": "#1A140C",
+    "pieces": [
+      {
+        "id": "mov-c1",
+        "type": "Carrossel 1",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_02.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_03.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_04.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_05.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_06.webp"
+        ]
+      },
+      {
+        "id": "mov-c2",
+        "type": "Carrossel 2",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda4.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda5.webp"
+        ]
+      },
+      {
+        "id": "mov-c3",
+        "type": "Carrossel 3",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha4.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha5.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha6.webp"
+        ]
+      },
+      {
+        "id": "mov-c4",
+        "type": "Carrossel 4",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução4.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução5.webp"
+        ]
+      },
+      {
+        "id": "mov-c5",
+        "type": "Carrossel 5",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona4.webp"
+        ]
+      },
+      {
+        "id": "mov-c6",
+        "type": "Carrossel 6",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla4.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla5.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla6.webp"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nicho-oticas",
     "niche": "Ótica",
     "client": "Ótica Tendências",
@@ -228,81 +487,6 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
           "/img/portfolio/arte/Nutrologia/Carrossel 6/MENOPAUSA-É-O-FIM_03.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 6/MENOPAUSA-É-O-FIM_04.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 6/MENOPAUSA-É-O-FIM_05.webp"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nicho-moveis",
-    "niche": "Móveis e Decoração",
-    "client": "Ampla Planejados",
-    "summary": "Linha editorial para marcenaria fina e arquitetura de interiores.",
-    "accent": "#D97706",
-    "surfaceTint": "#1A140C",
-    "pieces": [
-      {
-        "id": "mov-c1",
-        "type": "Carrossel 1",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_02.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_03.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_04.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_05.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_06.webp"
-        ]
-      },
-      {
-        "id": "mov-c2",
-        "type": "Carrossel 2",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda4.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda5.webp"
-        ]
-      },
-      {
-        "id": "mov-c3",
-        "type": "Carrossel 3",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha4.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha5.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha6.webp"
-        ]
-      },
-      {
-        "id": "mov-c4",
-        "type": "Carrossel 4",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução4.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução5.webp"
-        ]
-      },
-      {
-        "id": "mov-c5",
-        "type": "Carrossel 5",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona4.webp"
-        ]
-      },
-      {
-        "id": "mov-c6",
-        "type": "Carrossel 6",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla4.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla5.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla6.webp"
         ]
       }
     ]
@@ -761,156 +945,6 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     ]
   },
   {
-    "id": "nicho-transportadora",
-    "niche": "Transportadora",
-    "client": "Rota Express Logística",
-    "summary": "Campanhas de frota, pontualidade e segurança em transporte.",
-    "accent": "#F97316",
-    "surfaceTint": "#1C120C",
-    "pieces": [
-      {
-        "id": "trans-c1",
-        "type": "Carrossel 1",
-        "images": [
-          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 A.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 B.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 C.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 D.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 E.webp"
-        ]
-      },
-      {
-        "id": "trans-c2",
-        "type": "Carrossel 2",
-        "images": [
-          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 A.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 B.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 C.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 D.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 E.webp"
-        ]
-      },
-      {
-        "id": "trans-c3",
-        "type": "Carrossel 3",
-        "images": [
-          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 A.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 B.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 C.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 D.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 E.webp"
-        ]
-      },
-      {
-        "id": "trans-c4",
-        "type": "Carrossel 4",
-        "images": [
-          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 A.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 B.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 C.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 D.webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 E.webp"
-        ]
-      },
-      {
-        "id": "trans-c5",
-        "type": "Carrossel 5",
-        "images": [
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 A (1).webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 B (1).webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 C (1).webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 D (1).webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 E (1).webp"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nicho-treinamento-canino",
-    "niche": "Adestramento de Cães",
-    "client": "Nikko's Way Dog Training (USA)",
-    "summary": "Design editorial em inglês para adestramento e comportamento.",
-    "accent": "#14B8A6",
-    "surfaceTint": "#0C1816",
-    "pieces": [
-      {
-        "id": "usa-c1",
-        "type": "Carrossel 1",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 1/[CARROSSEL]-The-myths-of-dog-training-Nikko_s-Way_01.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 1/[CARROSSEL]-The-myths-of-dog-training-Nikko_s-Way_02.webp"
-        ]
-      },
-      {
-        "id": "usa-c2",
-        "type": "Carrossel 2",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_01.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_02.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_03.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_04.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_05.webp"
-        ]
-      },
-      {
-        "id": "usa-c3",
-        "type": "Carrossel 3",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_01.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_02.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_03.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_04.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_05.webp"
-        ]
-      },
-      {
-        "id": "usa-c4",
-        "type": "Carrossel 4",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_01.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_02.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_03.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_04.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_05.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_06.webp"
-        ]
-      },
-      {
-        "id": "usa-c5",
-        "type": "Carrossel 5",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_01.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_02.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_03.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_04.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_05.webp",
-          "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_06.webp"
-        ]
-      },
-      {
-        "id": "usa-e6",
-        "type": "Estático 1",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Estático 6/[ARTE]-Do-you-know-why-your-dog-needs-a-walk-Nikko_s-Way.webp"
-        ]
-      },
-      {
-        "id": "usa-e7",
-        "type": "Estático 2",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Estático 7/[ARTE]-Why-train-Nikko_s-Way.webp"
-        ]
-      },
-      {
-        "id": "usa-e8",
-        "type": "Estático 3",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Estático 8/[ARTE]-Let-your-dog-sniff-Nikko_s-Way.webp"
-        ]
-      }
-    ]
-  },
-  {
     "id": "nicho-odontologia",
     "niche": "Odontologia",
     "client": "Studio Oral Odontologia",
@@ -1016,40 +1050,6 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       }
     ]
-  },
-  {
-    "id": "nicho-inteligencia-grafica",
-    "niche": "Gráfica",
-    "client": "Integra Inteligência Gráfica",
-    "summary": "Branding e apresentação de soluções de impressão e grandes formatos.",
-    "accent": "#8B5CF6",
-    "surfaceTint": "#140F1D",
-    "pieces": [
-      {
-        "id": "int-c1",
-        "type": "Carrossel",
-        "images": [
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Não-é-apenas-impressão.webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (2) (1).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (3).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (5).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (2) (1).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (3).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (5).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (2) (1).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (3).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03.jpg.webp"
-        ]
-      },
-      {
-        "id": "int-est",
-        "type": "Estáticos",
-        "images": [
-          "/img/portfolio/arte/Inteligência Gráfica/Estático/Não-é-apenas-impressão.webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Estático/Change_logo_to_green_question_2K_20261015093107.webp"
-        ]
-      }
-    ]
   }
 ] as const;
 
@@ -1057,44 +1057,44 @@ export const BRAND_IDENTITY_PROJECTS: readonly BrandIdentityProject[] = [
   {
     id: "id-bubu",
     client: "BUBU",
-    segment: "Infantil & Moda",
+    segment: "Infantil & Eventos",
     summary:
-      "Identidade visual lúdica, alegre e acolhedora, combinando formas orgânicas, paleta vibrante e aplicações completas para linha de produtos e marca.",
-    palette: ["#F29100", "#477DC7", "#EB6C76", "#396E46"],
-    deliverables: ["Branding", "Identidade Visual", "Apresentação", "Aplicações"],
+      "Identidade visual lúdica, alegre e acolhedora, combinando formas orgânicas, paleta vibrante e aplicações completas para papelaria, embalagens e marca.",
+    palette: ["#F19300", "#457DC5", "#E66C77", "#3C6D4D"],
+    deliverables: ["Branding", "Identidade Visual", "Embalagens", "Papelaria"],
     applications: [
       {
         id: "bubu-mark",
         label: "Apresentação da Marca",
-        caption: "Conceito central e símbolo da marca BUBU.",
+        caption: "Conceito central, variações e símbolo da marca BuBuFest.",
         image: "/img/portfolio/identidade-visual/bubu/page-1.webp",
         variant: "mark",
       },
       {
-        id: "bubu-elements",
-        label: "Sistema Visual",
-        caption: "Linguagem gráfica, paleta de cores e tipografia de suporte.",
+        id: "bubu-palette",
+        label: "Paleta de Cores",
+        caption: "Sistema cromático oficial em HEX, CMYK e RGB.",
         image: "/img/portfolio/identidade-visual/bubu/page-2.webp",
-        variant: "stationery",
+        variant: "social",
       },
       {
-        id: "bubu-pattern",
-        label: "Padronagem & Grafismos",
-        caption: "Estamparia, texturas e elementos dinâmicos da marca.",
+        id: "bubu-packaging",
+        label: "Embalagens & Sacolas",
+        caption: "Sacolas personalizadas com padronagem proprietária da marca.",
         image: "/img/portfolio/identidade-visual/bubu/page-3.webp",
         variant: "packaging",
       },
       {
-        id: "bubu-mockups",
-        label: "Aplicações de Produto",
-        caption: "Linha de embalagens, tags e materiais promocionais.",
+        id: "bubu-stationery",
+        label: "Papelaria & Cartões",
+        caption: "Cartões de visita e composições gráficas de suporte.",
         image: "/img/portfolio/identidade-visual/bubu/page-4.webp",
-        variant: "social",
+        variant: "stationery",
       },
       {
-        id: "bubu-closing",
-        label: "Assinatura Final",
-        caption: "Visão consolidada do universo visual da marca.",
+        id: "bubu-tags",
+        label: "Tags & Brindes",
+        caption: "Tags de agradecimento e materiais de acabamento.",
         image: "/img/portfolio/identidade-visual/bubu/page-5.webp",
         variant: "signage",
       },
@@ -1105,138 +1105,65 @@ export const BRAND_IDENTITY_PROJECTS: readonly BrandIdentityProject[] = [
     client: "Matte Club",
     segment: "Bebidas & Lifestyle",
     summary:
-      "Apresentação completa de marca e posicionamento de produto artesanal, conectando identidade visual, embalagens e universo de consumo autêntico.",
-    palette: ["#49593E", "#31A3C8", "#E69C24", "#1F1F1F"],
+      "Apresentação completa de marca e posicionamento de erva-mate premium, conectando identidade visual botânica, embalagens, ponto de venda e lifestyle.",
+    palette: ["#485A3D", "#929F6B", "#EAE2CC", "#873E15"],
     deliverables: ["Naming", "Identidade Visual", "Embalagens", "Direção Criativa"],
     applications: [
       {
         id: "matte-mark",
         label: "Marca Principal",
-        caption: "Assinatura tipográfica e símbolo institucional do Matte Club.",
+        caption: "Assinatura tipográfica oficial Matte Club sobre textura botânica.",
+        image: "/img/portfolio/identidade-visual/mate club/page-0009.webp",
         variant: "mark",
       },
       {
-        id: "matte-packaging",
-        label: "Embalagens & Rótulos",
-        caption: "Linha de garrafas, latas e comunicação do produto no ponto de venda.",
+        id: "matte-palette",
+        label: "Paleta de Cores Oficial",
+        caption: "Sistema cromático natural: verde-musgo, oliva, areia e terracota.",
+        image: "/img/portfolio/identidade-visual/mate club/page-0006.webp",
+        variant: "social",
+      },
+      {
+        id: "matte-cans",
+        label: "Embalagens — Latas 500ml",
+        caption: "Linha de latas Erva Mate Premium com ilustração botânica.",
+        image: "/img/portfolio/identidade-visual/mate club/page-0019.webp",
         variant: "packaging",
       },
       {
-        id: "matte-stationery",
-        label: "Papelaria & Merchandising",
-        caption: "Materiais institucionais, copos personalizados e adesivos.",
-        variant: "stationery",
-      },
-      {
-        id: "matte-social",
-        label: "Universo Digital",
-        caption: "Direção de arte fotográfica e presença nas redes sociais.",
+        id: "matte-lifestyle",
+        label: "Lifestyle & Garrafas",
+        caption: "Direção de arte editorial e aplicação em garrafas de vidro.",
+        image: "/img/portfolio/identidade-visual/mate club/page-0011.webp",
         variant: "social",
       },
-    ],
-  },
-  {
-    id: "id-kora-roastery",
-    client: "Kora Coffee Roastery",
-    segment: "Alimentos & Bebidas",
-    summary:
-      "Rebranding completo com linguagem editorial marcante para embalagens especiais, ponto de venda e materiais de marca.",
-    palette: ["#1B1615", "#F3EDE4", "#C86D43", "#8A3FFC"],
-    deliverables: ["Rebranding", "Embalagens", "PDV", "Guidelines"],
-    applications: [
       {
-        id: "kora-mark",
-        label: "Marca principal",
-        caption: "Logotipo personalizado e símbolo de torrefação artesanal.",
-        variant: "mark",
-      },
-      {
-        id: "kora-packaging",
-        label: "Embalagens",
-        caption: "Linha de pacotes 250g, rótulos de origem e copos personalizados.",
-        variant: "packaging",
-      },
-      {
-        id: "kora-stationery",
-        label: "Cardápio & Tags",
-        caption: "Sistema impresso de notas sensoriais e cartão fidelidade.",
-        variant: "stationery",
-      },
-      {
-        id: "kora-social",
-        label: "Redes sociais",
-        caption: "Direção visual de campanhas sazonais e lançamentos de microlotes.",
-        variant: "social",
-      },
-    ],
-  },
-  {
-    id: "id-vitale-instituto",
-    client: "Instituto Vitale",
-    segment: "Saúde & Bem-estar",
-    summary:
-      "Identidade visual contemporânea construída para transmitir precisão clínica, acolhimento humano e autoridade médica.",
-    palette: ["#101820", "#F6F7F9", "#6C2BFF", "#4A90A4"],
-    deliverables: ["Branding", "Identidade Visual", "Sinalização", "Social"],
-    applications: [
-      {
-        id: "vitale-mark",
-        label: "Marca principal",
-        caption: "Símbolo modular e família de submarcas para especialidades.",
-        variant: "mark",
-      },
-      {
-        id: "vitale-signage",
-        label: "Ambientação",
-        caption: "Sinalização interna de consultórios, recepção e uniformes.",
+        id: "matte-pdv",
+        label: "Ponto de Venda",
+        caption: "Ambientação de carrinho personalizado e cardápio de praia.",
+        image: "/img/portfolio/identidade-visual/mate club/page-0010.webp",
         variant: "signage",
       },
       {
-        id: "vitale-stationery",
-        label: "Kit Paciente",
-        caption: "Receituários, pastas de exames e brindes de boas-vindas.",
-        variant: "stationery",
-      },
-      {
-        id: "vitale-social",
-        label: "Presença digital",
-        caption: "Templates informativos e sistema de ícones proprietários.",
-        variant: "social",
-      },
-    ],
-  },
-  {
-    id: "id-altum-construtora",
-    client: "Altum Empreendimentos",
-    segment: "Incorporação & Construção",
-    summary:
-      "Posicionamento visual sólido e arquitetônico pensado para lançamentos de alto padrão, estandes e materiais comerciais.",
-    palette: ["#0E0E12", "#E9E9EC", "#7C3AED", "#B5A898"],
-    deliverables: ["Naming", "Marca", "Book Comercial", "OOH"],
-    applications: [
-      {
-        id: "altum-mark",
-        label: "Marca principal",
-        caption: "Símbolo ascendente e tipografia geométrica de alto impacto.",
-        variant: "mark",
-      },
-      {
-        id: "altum-signage",
-        label: "Estande & OOH",
-        caption: "Tapumes de obra, outdoors e fachadas de estande de vendas.",
-        variant: "signage",
-      },
-      {
-        id: "altum-stationery",
-        label: "Book impresso",
-        caption: "Catálogo de empreendimentos e folder comercial de luxo.",
-        variant: "stationery",
-      },
-      {
-        id: "altum-packaging",
-        label: "Kit Entrega",
-        caption: "Caixa rígida de entrega de chaves e manual do proprietário.",
+        id: "matte-label",
+        label: "Variações de Rótulo",
+        caption: "Aplicações em creme e verde-musgo da identidade de embalagem.",
+        image: "/img/portfolio/identidade-visual/mate club/page-0017.webp",
         variant: "packaging",
+      },
+      {
+        id: "matte-merch",
+        label: "Garrafa Térmica & Universo Natural",
+        caption: "Merchandising da marca e atmosfera sensorial da erva-mate.",
+        image: "/img/portfolio/identidade-visual/mate club/page-0024.webp",
+        variant: "stationery",
+      },
+      {
+        id: "matte-technical",
+        label: "Desenho Técnico da Lata",
+        caption: "Estrutura gráfica frente e verso do rótulo Matte Club.",
+        image: "/img/portfolio/identidade-visual/mate club/page-0014.webp",
+        variant: "stationery",
       },
     ],
   },
@@ -1244,20 +1171,20 @@ export const BRAND_IDENTITY_PROJECTS: readonly BrandIdentityProject[] = [
 
 export const FEEDS_CONTENT = {
   title: "Feeds de clientes",
-  subtitle: "Feeds que construímos juntos.",
+  subtitle: "Alguns feeds que construímos juntos",
   swipeHint: "Deslize ou use as setas para navegar",
 } as const;
 
 export const CLIENT_FEEDS: readonly ClientFeedItem[] = [
   {
-    "id": "feed-1",
+    "id": "feed-28",
     "client": "",
     "segment": "",
-    "handle": "@feed.1",
+    "handle": "@feed.28",
     "bio": "",
     "postsCount": "100+",
     "followersCount": "10k+",
-    "screenshot": "/img/feeds/1.webp",
+    "screenshot": "/img/feeds/28.webp",
     "accent": "#6C2BFF",
     "secondaryAccent": "#C526FF",
     "highlights": []
@@ -1271,6 +1198,45 @@ export const CLIENT_FEEDS: readonly ClientFeedItem[] = [
     "postsCount": "100+",
     "followersCount": "10k+",
     "screenshot": "/img/feeds/2.webp",
+    "accent": "#6C2BFF",
+    "secondaryAccent": "#C526FF",
+    "highlights": []
+  },
+  {
+    "id": "feed-14",
+    "client": "",
+    "segment": "",
+    "handle": "@feed.14",
+    "bio": "",
+    "postsCount": "100+",
+    "followersCount": "10k+",
+    "screenshot": "/img/feeds/14.webp",
+    "accent": "#6C2BFF",
+    "secondaryAccent": "#C526FF",
+    "highlights": []
+  },
+  {
+    "id": "feed-6",
+    "client": "",
+    "segment": "",
+    "handle": "@feed.6",
+    "bio": "",
+    "postsCount": "100+",
+    "followersCount": "10k+",
+    "screenshot": "/img/feeds/6.webp",
+    "accent": "#6C2BFF",
+    "secondaryAccent": "#C526FF",
+    "highlights": []
+  },
+  {
+    "id": "feed-1",
+    "client": "",
+    "segment": "",
+    "handle": "@feed.1",
+    "bio": "",
+    "postsCount": "100+",
+    "followersCount": "10k+",
+    "screenshot": "/img/feeds/1.webp",
     "accent": "#6C2BFF",
     "secondaryAccent": "#C526FF",
     "highlights": []
@@ -1310,19 +1276,6 @@ export const CLIENT_FEEDS: readonly ClientFeedItem[] = [
     "postsCount": "100+",
     "followersCount": "10k+",
     "screenshot": "/img/feeds/5.webp",
-    "accent": "#6C2BFF",
-    "secondaryAccent": "#C526FF",
-    "highlights": []
-  },
-  {
-    "id": "feed-6",
-    "client": "",
-    "segment": "",
-    "handle": "@feed.6",
-    "bio": "",
-    "postsCount": "100+",
-    "followersCount": "10k+",
-    "screenshot": "/img/feeds/6.webp",
     "accent": "#6C2BFF",
     "secondaryAccent": "#C526FF",
     "highlights": []
@@ -1414,19 +1367,6 @@ export const CLIENT_FEEDS: readonly ClientFeedItem[] = [
     "postsCount": "100+",
     "followersCount": "10k+",
     "screenshot": "/img/feeds/13.webp",
-    "accent": "#6C2BFF",
-    "secondaryAccent": "#C526FF",
-    "highlights": []
-  },
-  {
-    "id": "feed-14",
-    "client": "",
-    "segment": "",
-    "handle": "@feed.14",
-    "bio": "",
-    "postsCount": "100+",
-    "followersCount": "10k+",
-    "screenshot": "/img/feeds/14.webp",
     "accent": "#6C2BFF",
     "secondaryAccent": "#C526FF",
     "highlights": []
@@ -1596,19 +1536,6 @@ export const CLIENT_FEEDS: readonly ClientFeedItem[] = [
     "postsCount": "100+",
     "followersCount": "10k+",
     "screenshot": "/img/feeds/27.webp",
-    "accent": "#6C2BFF",
-    "secondaryAccent": "#C526FF",
-    "highlights": []
-  },
-  {
-    "id": "feed-28",
-    "client": "",
-    "segment": "",
-    "handle": "@feed.28",
-    "bio": "",
-    "postsCount": "100+",
-    "followersCount": "10k+",
-    "screenshot": "/img/feeds/28.webp",
     "accent": "#6C2BFF",
     "secondaryAccent": "#C526FF",
     "highlights": []

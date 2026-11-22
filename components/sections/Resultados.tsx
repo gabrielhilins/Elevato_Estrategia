@@ -136,8 +136,8 @@ export function Resultados() {
           flow={0.85}
           silk={0.35}
           speed={0.85}
-          grainAmount={0.07}
-          grainSize={1.2}
+          grainAmount={0}
+          grainAnimated={false}
           interactive
           clickSwirl
           lightMode={false}
@@ -216,12 +216,12 @@ export function Resultados() {
 
           {/* Texto de apoio */}
           <p
-            className={`mx-auto mt-10 max-w-[58ch] border-t border-white/20 pt-7 text-justify font-sans text-[0.875rem] leading-[1.6] text-white/90 transition-[opacity,transform] delay-200 duration-700 ease-[var(--ease-elevato)] motion-reduce:transform-none motion-reduce:transition-none sm:mx-0 sm:pt-8 sm:text-left sm:text-[1.25rem] lg:mt-14 lg:text-[1.4375rem] xl:text-[1.5rem] ${
+            className={`mx-auto mt-8 max-w-[54ch] border-t border-white/20 pt-6 text-center font-sans text-[0.875rem] leading-[1.45] text-white/90 transition-[opacity,transform] delay-200 duration-700 ease-[var(--ease-elevato)] motion-reduce:transform-none motion-reduce:transition-none sm:mx-0 sm:pt-7 sm:text-left sm:text-[1.1875rem] lg:mt-10 lg:text-[1.375rem] xl:text-[1.4375rem] ${
               isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
             }`}
           >
             <span className="block">{RESULTADOS_CONTENT.supportText}</span>
-            <strong className="mt-2 block text-center font-semibold text-[#F7F7F5] sm:text-left">
+            <strong className="mt-1.5 block text-center font-semibold text-[#F7F7F5] sm:text-left">
               {RESULTADOS_CONTENT.supportHighlight}
             </strong>
           </p>
