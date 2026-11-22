@@ -15,27 +15,19 @@ function getInitials(name: string): string {
     .join("");
 }
 
-function TestimonialCard({
-  item,
-  gridClassName,
-}: {
-  item: TestimonialItem;
-  gridClassName: string;
-}) {
+function TestimonialCard({ item }: { item: TestimonialItem }) {
   const initials = getInitials(item.author);
 
   return (
-    <article
-      className={`group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-border-subtle bg-surface p-6 shadow-[0_4px_18px_-10px_rgba(8,8,10,0.06)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-[0_14px_32px_-14px_rgba(108,43,255,0.14)] sm:p-7 dark:shadow-[0_6px_22px_-12px_rgba(0,0,0,0.45)] dark:hover:border-brand-accent/45 dark:hover:shadow-[0_16px_36px_-14px_rgba(108,43,255,0.22)] ${gridClassName}`}
-    >
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-border-subtle bg-surface p-6 shadow-[0_4px_18px_-10px_rgba(8,8,10,0.06)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-[0_14px_32px_-14px_rgba(108,43,255,0.14)] sm:p-7 dark:shadow-[0_6px_22px_-12px_rgba(0,0,0,0.45)] dark:hover:border-brand-accent/45 dark:hover:shadow-[0_16px_36px_-14px_rgba(108,43,255,0.22)]">
       {/* Filete especular superior de 1px que acende no hover */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-brand/55 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:via-brand-accent/70"
       />
 
-      {/* Cabeçalho do card: avatar circular, nome e empresa */}
-      <div className="flex items-start justify-between gap-4">
+      {/* Cabeçalho do card: avatar circular, nome e empresa com altura padronizada */}
+      <div className="flex items-start justify-between gap-4 md:min-h-[68px]">
         <div className="flex items-center gap-3.5">
           <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft sm:h-13 sm:w-13">
             {item.avatar ? (
@@ -76,9 +68,9 @@ function TestimonialCard({
         </span>
       </div>
 
-      {/* Texto do depoimento */}
-      <blockquote className="mt-5 border-t border-border-subtle pt-5">
-        <p className="text-left font-sans text-[0.9375rem] leading-[1.68] text-primary/85 sm:text-[0.96875rem]">
+      {/* Texto do depoimento justificado */}
+      <blockquote className="mt-5 flex-1 border-t border-border-subtle pt-5">
+        <p className="text-justify font-sans text-[0.9375rem] leading-[1.68] text-primary/85 sm:text-[0.96875rem]">
           &ldquo;{item.quote}&rdquo;
         </p>
       </blockquote>
@@ -87,6 +79,11 @@ function TestimonialCard({
 }
 
 export function Depoimentos() {
+  // Ordena por tamanho do texto para agrupar os 3 mais curtos na linha superior (1/3) e os 2 mais longos na inferior (1/2)
+  const orderedTestimonials = [...TESTIMONIALS].sort(
+    (a, b) => a.quote.length - b.quote.length,
+  );
+
   return (
     <section
       id="depoimentos"
@@ -122,11 +119,11 @@ export function Depoimentos() {
           </p>
         </header>
 
-        {/* Grid responsivo equilibrado (3 + 2 em telas grandes, 2 + 2 + 1 em tablets, 1 coluna no mobile) */}
+        {/* Grid responsivo equilibrado (3 mais curtos + 2 mais longos em telas grandes, 2 + 2 + 1 em tablets, 1 coluna no mobile) */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 md:grid-cols-2 lg:mt-14 lg:grid-cols-6 lg:gap-6">
-          {TESTIMONIALS.map((item, index) => {
+          {orderedTestimonials.map((item, index) => {
             const isBottomRow = index >= 3;
-            const isLast = index === TESTIMONIALS.length - 1;
+            const isLast = index === orderedTestimonials.length - 1;
             const gridClassName = isBottomRow
               ? isLast
                 ? "md:col-span-2 lg:col-span-3"
@@ -140,7 +137,7 @@ export function Depoimentos() {
                 data-aos-delay={index * 90}
                 className={gridClassName}
               >
-                <TestimonialCard item={item} gridClassName="" />
+                <TestimonialCard item={item} />
               </div>
             );
           })}

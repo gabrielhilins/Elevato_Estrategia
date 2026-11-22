@@ -17,6 +17,7 @@ import {
   FiArrowUpRight,
   FiChevronLeft,
   FiChevronRight,
+  FiPlay,
   FiX,
 } from "react-icons/fi";
 import {
@@ -27,6 +28,8 @@ import {
   type PortfolioCategory,
   type PortfolioNicheCluster,
 } from "@/data/portfolio";
+import { INSTITUCIONAL_VIDEO_WORKS, type VideoWork } from "@/data/videos";
+import { VideoModal } from "@/components/sections/VideoModal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 const DESKTOP_ITEMS_PER_PAGE = 6;
@@ -53,13 +56,22 @@ interface ActiveBrandModalState {
 
 function getCollageTiles(niche: PortfolioNicheCluster): CollageTile[] {
   const tiles: CollageTile[] = [];
-  const seen = new Set<string>();
+  const seenSrc = new Set<string>();
+  const seenNorm = new Set<string>();
+
+  // Normalizador para evitar imagens equivalentes ou variações de caminho/cópia
+  const normalizeSrc = (src: string) => {
+    const filename = src.split("/").pop() ?? src;
+    return filename.replace(/\s*\(\d+\)/g, "").toLowerCase();
+  };
+
   const maxSlides = Math.max(
     ...niche.pieces.map((piece) => piece.images?.length ?? (piece.image ? 1 : 0)),
     0,
   );
 
-  // Intercala os slides entre os formatos do nicho (primeiro capas, depois slides seguintes)
+  // 1ª Passagem: Prioriza capas de peças/carrosséis distintos do nicho
+  // 2ª Passagem em diante: Slides subsequentes para completar os 9 slots sem repetição
   for (let slideIdx = 0; slideIdx < maxSlides && tiles.length < 9; slideIdx++) {
     for (
       let pieceIdx = 0;
@@ -69,14 +81,46 @@ function getCollageTiles(niche: PortfolioNicheCluster): CollageTile[] {
       const piece = niche.pieces[pieceIdx];
       const list = piece.images ?? (piece.image ? [piece.image] : []);
       const src = list[slideIdx];
-      if (!src || seen.has(src)) continue;
-      seen.add(src);
+      if (!src) continue;
+
+      const norm = normalizeSrc(src);
+      if (seenSrc.has(src) || seenNorm.has(norm)) continue;
+
+      seenSrc.add(src);
+      seenNorm.add(norm);
       tiles.push({
         src,
         pieceIndex: pieceIdx,
         slideIndex: slideIdx,
         pieceType: piece.type,
       });
+    }
+  }
+
+  // Fallback de segurança para garantir fechamento perfeito de 9 tiles
+  if (tiles.length < 9) {
+    for (
+      let pieceIdx = 0;
+      pieceIdx < niche.pieces.length && tiles.length < 9;
+      pieceIdx++
+    ) {
+      const piece = niche.pieces[pieceIdx];
+      const list = piece.images ?? (piece.image ? [piece.image] : []);
+      for (
+        let slideIdx = 0;
+        slideIdx < list.length && tiles.length < 9;
+        slideIdx++
+      ) {
+        const src = list[slideIdx];
+        if (!src || seenSrc.has(src)) continue;
+        seenSrc.add(src);
+        tiles.push({
+          src,
+          pieceIndex: pieceIdx,
+          slideIndex: slideIdx,
+          pieceType: piece.type,
+        });
+      }
     }
   }
 
@@ -444,6 +488,8 @@ export function PortfolioDesign() {
   const [activeModal, setActiveModal] = useState<ActiveModalState | null>(null);
   const [activeBrandModal, setActiveBrandModal] =
     useState<ActiveBrandModalState | null>(null);
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
+  const [hoveredVideoId, setHoveredVideoId] = useState<string | null>(null);
   const radioGroupId = useId();
 
   useEffect(() => {
@@ -576,34 +622,26 @@ export function PortfolioDesign() {
             {PORTFOLIO_DESIGN_CONTENT.subtitle}
           </p>
 
-          {/* Seletor Radio Button limpo e editorial (Artes | Identidade visual) */}
+          {/* Seletor Radio Button limpo e editorial (Artes | Identidade visual | Audiovisual) */}
           <fieldset
             data-aos="zoom-in"
             data-aos-delay="120"
-            className="mt-8 w-full max-w-[320px] sm:mt-10"
+            className="mt-8 w-full max-w-[460px] sm:mt-10"
           >
             <legend className="sr-only">
               Escolher categoria do portfólio de design
             </legend>
 
-            <div className="relative grid grid-cols-2 rounded-full border border-border-subtle p-1">
-              {/* Indicador deslizante ativo */}
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute bottom-1 top-1 left-1 w-[calc(50%-4px)] rounded-full bg-brand shadow-sm transition-transform duration-300 ease-[var(--ease-elevato)] ${
-                  isBrandTab ? "translate-x-full" : "translate-x-0"
-                }`}
-              />
-
+            <div className="relative flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-border-subtle bg-surface-alt/70 p-1 sm:rounded-full">
               {PORTFOLIO_DESIGN_CONTENT.tabs.map((tab) => {
                 const isChecked = selectedCategory === tab.id;
 
                 return (
                   <label
                     key={tab.id}
-                    className={`relative z-10 flex min-h-[40px] cursor-pointer items-center justify-center rounded-full px-4 py-2 text-[0.8125rem] font-semibold tracking-[-0.01em] transition-colors duration-200 select-none sm:text-[0.875rem] ${
+                    className={`relative z-10 flex min-h-[38px] flex-1 cursor-pointer items-center justify-center rounded-xl px-3.5 py-1.5 text-center text-[0.78rem] font-semibold tracking-[-0.01em] transition-all duration-200 select-none sm:rounded-full sm:text-[0.84rem] ${
                       isChecked
-                        ? "text-on-brand"
+                        ? "bg-brand text-on-brand shadow-sm dark:bg-brand"
                         : "text-secondary hover:text-primary"
                     }`}
                   >
@@ -615,7 +653,7 @@ export function PortfolioDesign() {
                       onChange={() => setSelectedCategory(tab.id)}
                       className="peer sr-only"
                     />
-                    <span className="whitespace-nowrap">{tab.label}</span>
+                    <span className="whitespace-normal sm:whitespace-nowrap">{tab.label}</span>
                   </label>
                 );
               })}
@@ -869,7 +907,91 @@ export function PortfolioDesign() {
             })}
           </div>
         )}
+
+        {/* ==================== VÍDEOS INSTITUCIONAIS / CAMPANHAS (16:9) ==================== */}
+        {selectedCategory === "videos-institucionais" && (
+          <div key="videos-institucionais" className="mt-10 sm:mt-12 lg:mt-14">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
+              {INSTITUCIONAL_VIDEO_WORKS.map((video, index) => (
+                <article
+                  key={video.id}
+                  data-aos="fade-up"
+                  data-aos-delay={index * 120}
+                  className="flex flex-col"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideoIndex(index)}
+                    onMouseEnter={() => setHoveredVideoId(video.id)}
+                    onMouseLeave={() => setHoveredVideoId(null)}
+                    aria-label={`Reproduzir ${video.title} em tela cheia`}
+                    className="group relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-[22px] border-0 bg-[#111116] text-left shadow-[0_14px_34px_-14px_rgba(8,8,10,0.28)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-1 hover:shadow-[0_22px_44px_-14px_rgba(108,43,255,0.32)] focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
+                    <Image
+                      src={video.poster}
+                      alt={video.title || ""}
+                      fill
+                      sizes="(max-width: 640px) 96vw, (max-width: 1024px) 48vw, 600px"
+                      className="object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03]"
+                    />
+
+                    {/* Carrega o stream do vídeo APENAS se o usuário estiver com o cursor sobre ele */}
+                    {hoveredVideoId === video.id && (
+                      <video
+                        src={video.videoUrl}
+                        poster={video.poster}
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="none"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                      />
+                    )}
+
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-75 transition-opacity duration-300 group-hover:opacity-90"
+                    />
+
+                    {/* Botão de ação na parte inferior: clique para ver em tela cheia (sem fundo) */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-3.5 z-10 flex items-center justify-center px-2 sm:bottom-4">
+                      <span className="inline-flex items-center gap-1.5 bg-transparent px-2 py-1 text-[11px] font-medium tracking-tight text-white/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] [transform:translateZ(0)] [-webkit-font-smoothing:subpixel-antialiased] transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:scale-105 group-hover:text-white sm:text-[12px]">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className="h-3 w-3 shrink-0"
+                          aria-hidden="true"
+                        >
+                          <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+                        </svg>
+                        <span className="whitespace-nowrap">clique para ver em tela cheia</span>
+                      </span>
+                    </div>
+                  </button>
+
+                  <div className="mt-3.5 px-1">
+                    <h3 className="font-display text-[1.0625rem] font-semibold leading-tight text-primary sm:text-[1.125rem]">
+                      {video.title}
+                    </h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Modal lightbox para explorar vídeos institucionais */}
+      {activeVideoIndex !== null && (
+        <VideoModal
+          videos={INSTITUCIONAL_VIDEO_WORKS}
+          activeIndex={activeVideoIndex}
+          onClose={() => setActiveVideoIndex(null)}
+          onSelectIndex={(nextIdx) => setActiveVideoIndex(nextIdx)}
+        />
+      )}
 
       {/* Modal lightbox para explorar todos os carrosséis e slides do nicho */}
       {activeModal && (

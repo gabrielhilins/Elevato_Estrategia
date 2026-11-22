@@ -215,12 +215,12 @@ export function CTA() {
             </div>
 
             {/* ==================== ILUSTRAÇÃO UNIFICADA: SETA OFICIAL + INSTAGRAMS + FUNDADORES ==================== */}
-            <div className="relative flex flex-col items-center justify-center pt-4 lg:col-span-7 lg:pt-0">
+            <div className="relative flex flex-col items-center justify-center pt-2 lg:col-span-7 lg:pt-0">
               <div className="relative flex w-full max-w-[660px] flex-col items-center justify-end">
                 {/* CAMADA 1: Seta Oficial da Elevato (vetorial pura, fiel ao formato da marca) com opacidade atrás dos fundadores */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 -top-2 z-0 -translate-x-1/2 sm:-top-6"
+                  className="pointer-events-none absolute left-1/2 -top-3 z-0 -translate-x-1/2 sm:-top-6"
                 >
                   <svg
                     viewBox="0 0 351 323"
@@ -248,7 +248,7 @@ export function CTA() {
                 </div>
 
                 {/* CAMADA 2: Telas do Instagram inclinadas nas laterais atrás dos ombros dos fundadores */}
-                <div className="pointer-events-none absolute inset-x-0 top-[14%] z-10 flex items-center justify-between px-0 sm:top-[10%] sm:px-2 lg:px-0">
+                <div className="pointer-events-none absolute inset-x-0 top-[8%] z-10 flex items-center justify-between px-0 sm:top-[10%] sm:px-2 lg:px-0">
                   <div
                     data-aos="fade-right"
                     data-aos-delay="180"
@@ -262,7 +262,7 @@ export function CTA() {
                         href="https://www.instagram.com/agenciaelevato/"
                         src="/img/instas/elevato.webp"
                         alt="Perfil do Instagram da Agência Elevato Estratégia"
-                        className="-ml-2 -rotate-[11deg] sm:ml-0 sm:-rotate-[12deg]"
+                        className="-ml-3 -rotate-[11deg] sm:ml-0 sm:-rotate-[12deg]"
                       />
                     </div>
                   </div>
@@ -280,26 +280,27 @@ export function CTA() {
                         href="https://www.instagram.com/pallomaspala/"
                         src="/img/instas/palloma.webp"
                         alt="Perfil do Instagram de Palloma Spala com 104 mil seguidores"
-                        className="-mr-2 rotate-[11deg] sm:mr-0 sm:rotate-[12deg]"
+                        className="-mr-3 rotate-[11deg] sm:mr-0 sm:rotate-[12deg]"
                       />
                     </div>
                   </div>
                 </div>
 
-                {/* CAMADA 3: Retrato recortado dos Fundadores em primeiro plano (mostrando até a logo nas camisas) */}
+                {/* CAMADA 3: Retrato recortado dos Fundadores em primeiro plano (2x Retina sem recompressão, melhor dimensionado no mobile) */}
                 <div
                   data-aos="zoom-in-up"
                   data-aos-delay="140"
                   data-aos-duration="850"
-                  className="pointer-events-none relative z-20 mt-6 w-[92%] max-w-[460px] sm:mt-8 sm:w-[84%] sm:max-w-[520px] lg:w-[86%] lg:max-w-[540px]"
+                  className="pointer-events-none relative z-20 mt-8 w-[98%] max-w-[480px] sm:mt-8 sm:w-[86%] sm:max-w-[530px] lg:w-[88%] lg:max-w-[550px]"
                 >
                   <div className="relative aspect-[848/570] w-full">
                     <Image
                       src="/img/fundadores/fundadores-cutout.webp"
                       alt="Fundadores da Elevato Estratégia"
                       fill
+                      unoptimized
                       priority={false}
-                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 520px, 540px"
+                      sizes="(max-width: 640px) 96vw, (max-width: 1024px) 530px, 550px"
                       className="select-none object-contain object-bottom drop-shadow-[0_22px_48px_rgba(7,5,14,0.88)]"
                     />
                   </div>
@@ -308,14 +309,14 @@ export function CTA() {
                 {/* CAMADA 4: Badges flutuantes de engajamento social (inspirados na referência) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-[12%] left-[4%] z-30 flex h-12 w-12 -rotate-[12deg] items-center justify-center rounded-2xl border border-white/15 bg-[#0B0914]/90 text-brand-lilac shadow-[0_14px_30px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-[14%] sm:left-[7%] sm:h-14 sm:w-14"
+                  className="pointer-events-none absolute bottom-[10%] left-[2%] z-30 flex h-11 w-11 -rotate-[12deg] items-center justify-center rounded-2xl border border-white/15 bg-[#0B0914]/90 text-brand-lilac shadow-[0_14px_30px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-[14%] sm:left-[7%] sm:h-14 sm:w-14"
                 >
                   <FaHeart className="h-5 w-5 text-[#B975FF] drop-shadow-[0_0_10px_rgba(185,117,255,0.6)] sm:h-6 sm:w-6" />
                 </div>
 
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-[14%] right-[4%] z-30 flex h-12 w-12 rotate-[12deg] items-center justify-center rounded-2xl border border-white/15 bg-[#0B0914]/90 text-brand-lilac shadow-[0_14px_30px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-[16%] sm:right-[7%] sm:h-14 sm:w-14"
+                  className="pointer-events-none absolute bottom-[12%] right-[2%] z-30 flex h-11 w-11 rotate-[12deg] items-center justify-center rounded-2xl border border-white/15 bg-[#0B0914]/90 text-brand-lilac shadow-[0_14px_30px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-[16%] sm:right-[7%] sm:h-14 sm:w-14"
                 >
                   <FaUserGroup className="h-5 w-5 text-[#B975FF] drop-shadow-[0_0_10px_rgba(185,117,255,0.6)] sm:h-6 sm:w-6" />
                 </div>

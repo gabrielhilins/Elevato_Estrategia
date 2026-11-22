@@ -22,7 +22,7 @@ function VideoGridCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       aria-label="Reproduzir vídeo em tela cheia"
-      className="group relative aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-[20px] border border-border-subtle bg-[#111116] text-left shadow-[0_14px_34px_-14px_rgba(8,8,10,0.28)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-1 hover:border-brand/50 hover:shadow-[0_22px_44px_-14px_rgba(108,43,255,0.32)] focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-white/10 dark:hover:border-brand-accent/60"
+      className="group relative aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-[20px] border-0 bg-[#111116] text-left shadow-[0_14px_34px_-14px_rgba(8,8,10,0.28)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-1 hover:shadow-[0_22px_44px_-14px_rgba(108,43,255,0.32)] focus-visible:outline-2 focus-visible:outline-offset-4"
     >
       <Image
         src={video.poster}

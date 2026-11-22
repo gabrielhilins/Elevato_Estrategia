@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FiHome } from "react-icons/fi";
 import { NavbarSecundario } from "@/components/layout/NavbarSecundario";
-import { DevelopedBy } from "@/components/ui/DevelopedBy";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -25,7 +24,7 @@ export default function NotFound() {
 
       {/* Navegação secundária no topo */}
       <div className="relative z-10">
-        <NavbarSecundario />
+        <NavbarSecundario showBackButton={false} />
       </div>
 
       {/* Conteúdo central com marca d'água 404 */}
@@ -66,7 +65,7 @@ export default function NotFound() {
         </div>
       </main>
 
-      {/* Rodapé minimalista: Copyright à esquerda e DevelopedBy à direita */}
+      {/* Rodapé minimalista */}
       <footer
         aria-label="Rodapé"
         className="relative z-10 w-full"
@@ -76,8 +75,6 @@ export default function NotFound() {
             © {CURRENT_YEAR} Agência de Marketing Elevato Estratégia LTDA. Todos
             os direitos reservados.
           </p>
-
-          <DevelopedBy />
         </div>
       </footer>
     </div>

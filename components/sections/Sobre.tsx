@@ -109,7 +109,7 @@ export function Sobre() {
           className="mx-auto flex max-w-3xl flex-col items-center text-center"
         >
           <SectionTitle id="sobre-heading">{SOBRE_CONTENT.title}</SectionTitle>
-          <p className="mt-4 max-w-[62ch] font-sans text-[0.875rem] leading-[1.64] text-secondary sm:mt-5 sm:text-[0.9375rem] lg:text-[1rem]">
+          <p className="mt-4 max-w-[62ch] text-justify [text-align-last:center] font-sans text-[0.875rem] leading-[1.64] text-secondary sm:mt-5 sm:text-center sm:[text-align-last:auto] sm:text-[0.9375rem] lg:text-[1rem]">
             {SOBRE_CONTENT.subtitle}
           </p>
         </header>
@@ -198,12 +198,12 @@ export function Sobre() {
 
       {/* ==================== MOBILE & TABLET RETRATO (< lg): MOSAICO VERTICAL CONTÍNUO ==================== */}
       <div className="w-full lg:hidden">
-        {/* Foto Hero inicial logo abaixo do texto */}
+        {/* Foto Hero inicial logo abaixo do texto (proporção paisagem no mobile para evitar cortes laterais excessivos) */}
         <MosaicPhoto
           item={SOBRE_HERO_IMAGE}
           priority
           sizes="100vw"
-          className="h-[68svh] w-full sm:h-[82svh]"
+          className="aspect-[4/3] w-full sm:aspect-[16/10]"
         />
 
         {/* Grid contínuo de 2 colunas com proporção uniforme para os 5 pares simétricos (zero espaços vazios) */}

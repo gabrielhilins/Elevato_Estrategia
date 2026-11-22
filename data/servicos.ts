@@ -76,6 +76,7 @@ export const SERVICES: ServiceItem[] = [
       "Presença constante e estratégica nas redes sociais unindo conteúdo criativo, audiovisual e ritmo diário.",
     deliverables: [
       { label: "Gestão de redes sociais", icon: "share" },
+      { label: "Gestão de Tráfego-Pago", icon: "zap" },
       { label: "Produção de conteúdo/inbound marketing", icon: "edit" },
       { label: "Calendário de conteúdos", icon: "calendar" },
       { label: "Pesquisa de mercado", icon: "chart" },

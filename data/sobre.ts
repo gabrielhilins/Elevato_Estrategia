@@ -89,7 +89,7 @@ export const SOBRE_MOSAIC_BOTTOM = {
 // 10 imagens organizadas em 5 pares simétricos para o grid mobile (< lg)
 // Garantindo fechamento 100% equilibrado (2 colunas × 5 linhas) sem sobrar nenhuma lacuna ou espaço vazio
 export const SOBRE_MOBILE_GALLERY: SobreGalleryItem[] = [
-  SOBRE_MOSAIC_TOP.tallLeft,
+  { ...SOBRE_MOSAIC_TOP.tallLeft, objectPosition: "center top" },
   SOBRE_MOSAIC_TOP.centerTop,
   SOBRE_MOSAIC_TOP.centerBottom,
   SOBRE_MOSAIC_TOP.rightTop,

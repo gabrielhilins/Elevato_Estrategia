@@ -2,6 +2,9 @@ export interface VideoWork {
   id: string;
   videoUrl: string;
   poster: string;
+  orientation?: "portrait" | "landscape";
+  title?: string;
+  category?: "vertical" | "institucional";
 }
 
 export const VIDEO_WORKS: VideoWork[] = [
@@ -29,11 +32,6 @@ export const VIDEO_WORKS: VideoWork[] = [
     id: "roteiro-4-2-1",
     videoUrl: "/video/hero/destaque/roteiro-4-2-1.webm",
     poster: "/img/videos/hero/roteiro-4-2-1.webp",
-  },
-  {
-    id: "27-08-2-1",
-    videoUrl: "/video/hero/destaque/27-08-2-1.webm",
-    poster: "/img/videos/hero/27-08-2-1.webp",
   },
   {
     id: "oculos-colcci",
@@ -117,6 +115,25 @@ export const OTHER_VIDEO_WORKS: VideoWork[] = [
     id: "video-1-1-2",
     videoUrl: "/video/hero/outros/video-1-1-2.webm",
     poster: "/img/videos/hero/video-1-1-2.webp",
+  },
+];
+
+export const INSTITUCIONAL_VIDEO_WORKS: VideoWork[] = [
+  {
+    id: "institucional-emedia",
+    videoUrl: "/video/horizontal/institucional-horizontal.webm",
+    poster: "/img/videos/horizontal/institucional-horizontal.webp",
+    orientation: "landscape",
+    title: "Institucional - Rede Emedia",
+    category: "institucional",
+  },
+  {
+    id: "oticas-fiorese-dia-das-maes",
+    videoUrl: "/video/horizontal/oticas-fiorese-dia-das-maes.webm",
+    poster: "/img/videos/horizontal/oticas-fiorese-dia-das-maes.webp",
+    orientation: "landscape",
+    title: "Campanha Dia das Mães - Óticas Fiorese",
+    category: "institucional",
   },
 ];
 

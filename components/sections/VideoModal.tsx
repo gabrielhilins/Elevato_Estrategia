@@ -264,8 +264,14 @@ export function VideoModal({
           </button>
         </div>
 
-        {/* Moldura 9:16 do Player */}
-        <div className="relative aspect-[9/16] h-[min(78dvh,700px)] max-w-[90vw] overflow-hidden rounded-[24px] border border-white/18 bg-black shadow-[0_32px_90px_-14px_rgba(0,0,0,0.92),0_0_54px_-16px_rgba(108,43,255,0.45)]">
+        {/* Moldura adaptativa (9:16 ou 16:9) do Player */}
+        <div
+          className={`relative overflow-hidden rounded-[24px] border border-white/18 bg-black shadow-[0_32px_90px_-14px_rgba(0,0,0,0.92),0_0_54px_-16px_rgba(108,43,255,0.45)] ${
+            video.orientation === "landscape"
+              ? "aspect-[16/9] w-[min(92vw,980px)] max-h-[82dvh]"
+              : "aspect-[9/16] h-[min(78dvh,700px)] max-w-[90vw]"
+          }`}
+        >
           <ModalVideoPlayer
             key={video.id}
             video={video}

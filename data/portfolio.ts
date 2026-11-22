@@ -1,4 +1,4 @@
-export type PortfolioCategory = "artes" | "identidade-visual";
+export type PortfolioCategory = "artes" | "identidade-visual" | "videos-institucionais";
 
 export interface PortfolioArtPiece {
   id: string;
@@ -61,7 +61,7 @@ export interface ClientFeedItem {
 export const PORTFOLIO_DESIGN_CONTENT = {
   title: "Portfólio",
   subtitle:
-    "Peças criadas com direção criativa estratégica e projetos completos de identidade visual pensados para posicionar marcas.",
+    "Peças criadas com direção criativa estratégica, projetos completos de identidade visual e produções audiovisuais institucionais.",
   tabs: [
     {
       id: "artes" as const,
@@ -73,6 +73,11 @@ export const PORTFOLIO_DESIGN_CONTENT = {
       label: "Identidade visual",
       description: "Marca e suas aplicações agrupadas por projeto para ver o conjunto.",
     },
+    {
+      id: "videos-institucionais" as const,
+      label: "Audiovisual",
+      description: "Produções audiovisuais cinematográficas para fortalecer marcas.",
+    },
   ],
 } as const;
 
@@ -81,13 +86,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-transportadora",
     "niche": "Transportadora",
     "client": "Rota Express Logística",
-    "summary": "Campanhas de frota, pontualidade e segurança em transporte.",
+    "summary": "Campanhas de frota, pontualidade e segurança em transporte rodoviário e logística integrada.",
     "accent": "#F97316",
     "surfaceTint": "#1C120C",
     "pieces": [
       {
         "id": "trans-c1",
-        "type": "Carrossel 1",
+        "type": "Carrossel Frota & Agilidade",
         "images": [
           "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 A.webp",
           "/img/portfolio/arte/Transportadora/Carrossel 1/25-11 B.webp",
@@ -98,7 +103,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "trans-c2",
-        "type": "Carrossel 2",
+        "type": "Carrossel Logística Integrada",
         "images": [
           "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 A.webp",
           "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 B.webp",
@@ -109,7 +114,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "trans-c3",
-        "type": "Carrossel 3",
+        "type": "Carrossel Pontualidade",
         "images": [
           "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 A.webp",
           "/img/portfolio/arte/Transportadora/Carrossel 3/11-11 B.webp",
@@ -120,24 +125,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "trans-c4",
-        "type": "Carrossel 4",
+        "type": "Carrossel Segurança de Cargas",
         "images": [
           "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 A.webp",
           "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 B.webp",
           "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 C.webp",
           "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 D.webp",
           "/img/portfolio/arte/Transportadora/Carrossel 4/05-11 E.webp"
-        ]
-      },
-      {
-        "id": "trans-c5",
-        "type": "Carrossel 5",
-        "images": [
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 A (1).webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 B (1).webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 C (1).webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 D (1).webp",
-          "/img/portfolio/arte/Transportadora/Carrossel 5/18-11 E (1).webp"
         ]
       }
     ]
@@ -146,33 +140,46 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-inteligencia-grafica",
     "niche": "Gráfica",
     "client": "Integra Inteligência Gráfica",
-    "summary": "Branding e apresentação de soluções de impressão e grandes formatos.",
+    "summary": "Branding e apresentação de soluções de impressão, acabamentos nobres e grandes formatos.",
     "accent": "#8B5CF6",
-    "surfaceTint": "#140F1D",
+    "surfaceTint": "#140F24",
     "pieces": [
       {
-        "id": "int-c1",
-        "type": "Carrossel",
+        "id": "graf-c1",
+        "type": "Carrossel Soluções Gráficas",
         "images": [
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Não-é-apenas-impressão.webp",
           "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (2) (1).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (3).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (5).webp",
           "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (2) (1).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (2) (1).webp"
+        ]
+      },
+      {
+        "id": "graf-c2",
+        "type": "Carrossel Grandes Formatos",
+        "images": [
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (3).webp",
           "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (3).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (3).webp"
+        ]
+      },
+      {
+        "id": "graf-c3",
+        "type": "Carrossel Impressão Premium",
+        "images": [
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (5).webp",
           "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (5).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (2) (1).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (3).webp",
           "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03.jpg.webp"
         ]
       },
       {
-        "id": "int-est",
-        "type": "Estáticos",
-        "images": [
-          "/img/portfolio/arte/Inteligência Gráfica/Estático/Não-é-apenas-impressão.webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Estático/Change_logo_to_green_question_2K_20261015093107.webp"
-        ]
+        "id": "graf-e1",
+        "type": "Arte Institucional",
+        "image": "/img/portfolio/arte/Inteligência Gráfica/Estático/Não-é-apenas-impressão.webp"
+      },
+      {
+        "id": "graf-e2",
+        "type": "Arte Identidade & Cores",
+        "image": "/img/portfolio/arte/Inteligência Gráfica/Estático/Change_logo_to_green_question_2K_20261015093107.webp"
       }
     ]
   },
@@ -180,21 +187,21 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-treinamento-canino",
     "niche": "Adestramento de Cães",
     "client": "Nikko's Way Dog Training (USA)",
-    "summary": "Design editorial em inglês para adestramento e comportamento.",
-    "accent": "#14B8A6",
-    "surfaceTint": "#0C1816",
+    "summary": "Direção criativa internacional para adestramento profissional e comportamento canino na Flórida.",
+    "accent": "#0EA5E9",
+    "surfaceTint": "#0C1720",
     "pieces": [
       {
-        "id": "usa-c1",
-        "type": "Carrossel 1",
+        "id": "canino-c1",
+        "type": "Carrossel Mitos do Adestramento",
         "images": [
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 1/[CARROSSEL]-The-myths-of-dog-training-Nikko_s-Way_01.webp",
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 1/[CARROSSEL]-The-myths-of-dog-training-Nikko_s-Way_02.webp"
         ]
       },
       {
-        "id": "usa-c2",
-        "type": "Carrossel 2",
+        "id": "canino-c2",
+        "type": "Carrossel Melhores Cães de Proteção",
         "images": [
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_01.webp",
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 2/[CARROSSEL]-The-3-best-dogs-for-protection-Nikko_s-Way_02.webp",
@@ -204,8 +211,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "usa-c3",
-        "type": "Carrossel 3",
+        "id": "canino-c3",
+        "type": "Carrossel Sinais de Medo",
         "images": [
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_01.webp",
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 3/[CARROSSEL]-Signs-that-your-dog-is-scared-Nikko_s-Way_02.webp",
@@ -215,8 +222,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "usa-c4",
-        "type": "Carrossel 4",
+        "id": "canino-c4",
+        "type": "Carrossel Férias com seu Pet",
         "images": [
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_01.webp",
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_02.webp",
@@ -227,8 +234,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "usa-c5",
-        "type": "Carrossel 5",
+        "id": "canino-c5",
+        "type": "Carrossel Mordidas de Filhote",
         "images": [
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_01.webp",
           "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 5/[CARROSSEL]-What-to-do-when-your-puppy-won_t-stop-biting-Nikko_s-Way_02.webp",
@@ -239,25 +246,19 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "usa-e6",
-        "type": "Estático 1",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Estático 6/[ARTE]-Do-you-know-why-your-dog-needs-a-walk-Nikko_s-Way.webp"
-        ]
+        "id": "canino-e1",
+        "type": "Arte Passeio e Necessidades",
+        "image": "/img/portfolio/arte/USA - Treinamento Canino/Estático 6/[ARTE]-Do-you-know-why-your-dog-needs-a-walk-Nikko_s-Way.webp"
       },
       {
-        "id": "usa-e7",
-        "type": "Estático 2",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Estático 7/[ARTE]-Why-train-Nikko_s-Way.webp"
-        ]
+        "id": "canino-e2",
+        "type": "Arte Por Que Treinar",
+        "image": "/img/portfolio/arte/USA - Treinamento Canino/Estático 7/[ARTE]-Why-train-Nikko_s-Way.webp"
       },
       {
-        "id": "usa-e8",
-        "type": "Estático 3",
-        "images": [
-          "/img/portfolio/arte/USA - Treinamento Canino/Estático 8/[ARTE]-Let-your-dog-sniff-Nikko_s-Way.webp"
-        ]
+        "id": "canino-e3",
+        "type": "Arte Estímulo e Olfato",
+        "image": "/img/portfolio/arte/USA - Treinamento Canino/Estático 8/[ARTE]-Let-your-dog-sniff-Nikko_s-Way.webp"
       }
     ]
   },
@@ -265,13 +266,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-moveis",
     "niche": "Móveis e Decoração",
     "client": "Ampla Planejados",
-    "summary": "Linha editorial para marcenaria fina e arquitetura de interiores.",
-    "accent": "#D97706",
-    "surfaceTint": "#1A140C",
+    "summary": "Móveis planejados sob medida, marcenaria de alto padrão e design de interiores refinado.",
+    "accent": "#EAB308",
+    "surfaceTint": "#1B170B",
     "pieces": [
       {
         "id": "mov-c1",
-        "type": "Carrossel 1",
+        "type": "Carrossel O Estilo que Você Admira",
         "images": [
           "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_02.webp",
           "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_03.webp",
@@ -282,7 +283,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "mov-c2",
-        "type": "Carrossel 2",
+        "type": "Carrossel Detalhes Cômoda",
         "images": [
           "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda2.webp",
           "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda3.webp",
@@ -292,7 +293,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "mov-c3",
-        "type": "Carrossel 3",
+        "type": "Carrossel Armário Cozinha",
         "images": [
           "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha.webp",
           "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha2.webp",
@@ -304,7 +305,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "mov-c4",
-        "type": "Carrossel 4",
+        "type": "Carrossel Desejo e Solução",
         "images": [
           "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução.webp",
           "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução2.webp",
@@ -315,7 +316,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "mov-c5",
-        "type": "Carrossel 5",
+        "type": "Carrossel Elegância Poltrona",
         "images": [
           "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona.webp",
           "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona2.webp",
@@ -325,7 +326,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "mov-c6",
-        "type": "Carrossel 6",
+        "type": "Carrossel Achadinhos da Ampla",
         "images": [
           "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla2.webp",
           "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla3.webp",
@@ -340,13 +341,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-oticas",
     "niche": "Ótica",
     "client": "Ótica Tendências",
-    "summary": "Composições visuais sofisticadas para armações e lançamentos.",
-    "accent": "#F59E0B",
-    "surfaceTint": "#1C150D",
+    "summary": "Estilo, saúde visual e tendências em armações de óculos de grau e solares.",
+    "accent": "#EC4899",
+    "surfaceTint": "#1B0D16",
     "pieces": [
       {
-        "id": "otic-c1",
-        "type": "Carrossel 1",
+        "id": "otica-c1",
+        "type": "Carrossel Nossos Favoritos",
         "images": [
           "/img/portfolio/arte/Óticas/Carrossel/Nossos favs na ótica.webp",
           "/img/portfolio/arte/Óticas/Carrossel/Nossos favs na ótica2.webp",
@@ -358,8 +359,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "otic-c2",
-        "type": "Carrossel 2",
+        "id": "otica-c2",
+        "type": "Carrossel Red Novembro",
         "images": [
           "/img/portfolio/arte/Óticas/Carrossel/Os favoritos do Red Novembro.webp",
           "/img/portfolio/arte/Óticas/Carrossel/Os favoritos do Red Novembro2.webp",
@@ -368,8 +369,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "otic-c3",
-        "type": "Carrossel 3",
+        "id": "otica-c3",
+        "type": "Carrossel Um Look, Várias Personalidades",
         "images": [
           "/img/portfolio/arte/Óticas/Carrossel/UM LOOK, VÁRIAS PERSONALIDADES.webp",
           "/img/portfolio/arte/Óticas/Carrossel/UM LOOK, VÁRIAS PERSONALIDADES2.webp",
@@ -380,8 +381,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "otic-c4",
-        "type": "Carrossel 4",
+        "id": "otica-c4",
+        "type": "Carrossel Hora de Trocar seus Óculos",
         "images": [
           "/img/portfolio/arte/Óticas/Carrossel/Você sabe quando é hora de trocar seus óculos_.webp",
           "/img/portfolio/arte/Óticas/Carrossel/Você sabe quando é hora de trocar seus óculos_2.webp",
@@ -391,12 +392,14 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "otic-est",
-        "type": "Estáticos",
-        "images": [
-          "/img/portfolio/arte/Óticas/Estático/CHEGADA DA PRIMAVERA.webp",
-          "/img/portfolio/arte/Óticas/Estático/Um óculos para cada plano de verão.webp"
-        ]
+        "id": "otica-e1",
+        "type": "Arte Chegada da Primavera",
+        "image": "/img/portfolio/arte/Óticas/Estático/CHEGADA DA PRIMAVERA.webp"
+      },
+      {
+        "id": "otica-e2",
+        "type": "Arte Planos de Verão",
+        "image": "/img/portfolio/arte/Óticas/Estático/Um óculos para cada plano de verão.webp"
       }
     ]
   },
@@ -404,13 +407,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-nutrologia",
     "niche": "Nutrição",
     "client": "Clínica Dr. Nutrição Integrada",
-    "summary": "Comunicação clínica com autoridade médica e visual clean.",
-    "accent": "#059669",
-    "surfaceTint": "#0D1A14",
+    "summary": "Comunicação médica e nutricional baseada em evidências, estilo de vida e longevidade saudável.",
+    "accent": "#10B981",
+    "surfaceTint": "#0C1B14",
     "pieces": [
       {
-        "id": "nut-c1",
-        "type": "Carrossel 1",
+        "id": "nutri-c1",
+        "type": "Carrossel O Açúcar é o Vilão?",
         "images": [
           "/img/portfolio/arte/Nutrologia/Carrossel 1/O-AÇÚCAR-É-O-VILÃO_01.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 1/O-AÇÚCAR-É-O-VILÃO_02.webp",
@@ -422,8 +425,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "nut-c2",
-        "type": "Carrossel 2",
+        "id": "nutri-c2",
+        "type": "Carrossel O Que Aconteceu com Yasmin Brunet?",
         "images": [
           "/img/portfolio/arte/Nutrologia/Carrossel 2/O-QUE-ACONTECEU-COM-A-YASMIN-BRUNET_01.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 2/O-QUE-ACONTECEU-COM-A-YASMIN-BRUNET_02.webp",
@@ -435,20 +438,19 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "nut-c3",
-        "type": "Carrossel 3",
+        "id": "nutri-c3",
+        "type": "Carrossel Barriga que Apareceu do Nada",
         "images": [
           "/img/portfolio/arte/Nutrologia/Carrossel 3/PARA-A-BARRIGA-QUE-APARECEU-DO-NADA_01.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 3/PARA-A-BARRIGA-QUE-APARECEU-DO-NADA_02.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 3/PARA-A-BARRIGA-QUE-APARECEU-DO-NADA_03.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 3/PARA-A-BARRIGA-QUE-APARECEU-DO-NADA_04.webp",
-          "/img/portfolio/arte/Nutrologia/Carrossel 3/PARA-A-BARRIGA-QUE-APARECEU-DO-NADA_05(1).webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 3/PARA-A-BARRIGA-QUE-APARECEU-DO-NADA_05.webp"
         ]
       },
       {
-        "id": "nut-c4",
-        "type": "Carrossel 4",
+        "id": "nutri-c4",
+        "type": "Carrossel Segredos da Tirzepatida",
         "images": [
           "/img/portfolio/arte/Nutrologia/Carrossel 4/SEGREDOS-NADA-ÓBVIOS-DA-TIRZEPATIDA_01.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 4/SEGREDOS-NADA-ÓBVIOS-DA-TIRZEPATIDA_02.webp",
@@ -461,8 +463,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "nut-c5",
-        "type": "Carrossel 5",
+        "id": "nutri-c5",
+        "type": "Carrossel Top 10 Medicamentos",
         "images": [
           "/img/portfolio/arte/Nutrologia/Carrossel 5/TOP-10-MEDICAMENTOS_01.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 5/TOP-10-MEDICAMENTOS_02.webp",
@@ -479,8 +481,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "nut-c6",
-        "type": "Carrossel 6",
+        "id": "nutri-c6",
+        "type": "Carrossel Menopausa é o Fim?",
         "images": [
           "/img/portfolio/arte/Nutrologia/Carrossel 6/MENOPAUSA-É-O-FIM_01.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 6/MENOPAUSA-É-O-FIM_02.webp",
@@ -495,13 +497,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-hamburguer",
     "niche": "Hamburgueria",
     "client": "Deveras Burger",
-    "summary": "Direção de arte de alto apetite visual e campanhas de delivery.",
-    "accent": "#EA580C",
-    "surfaceTint": "#1C110C",
+    "summary": "Direção gastronômica marcante, apelo visual e conexão autêntica de marca para delivery e salão.",
+    "accent": "#EF4444",
+    "surfaceTint": "#1C0D0D",
     "pieces": [
       {
         "id": "burg-c1",
-        "type": "Carrossel 1",
+        "type": "Carrossel Diferente da Foto?",
         "images": [
           "/img/portfolio/arte/Hamburguer/Carrossel/E SE O HAMBÚRGUER CHEGAR DIFERENTE DA FOTO_.webp",
           "/img/portfolio/arte/Hamburguer/Carrossel/E SE O HAMBÚRGUER CHEGAR DIFERENTE DA FOTO_2.webp",
@@ -512,7 +514,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "burg-c2",
-        "type": "Carrossel 2",
+        "type": "Carrossel O Que Faz Ser Deveras",
         "images": [
           "/img/portfolio/arte/Hamburguer/Carrossel/O QUE FAZ UM HAMBÚRGUER SER DEVERAS.webp",
           "/img/portfolio/arte/Hamburguer/Carrossel/O QUE FAZ UM HAMBÚRGUER SER DEVERAS2.webp",
@@ -524,7 +526,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "burg-c3",
-        "type": "Carrossel 3",
+        "type": "Carrossel Gostoso Demais",
         "images": [
           "/img/portfolio/arte/Hamburguer/Carrossel/Se ser gostoso demais fosse crime.webp",
           "/img/portfolio/arte/Hamburguer/Carrossel/Se ser gostoso demais fosse crime2.webp",
@@ -533,7 +535,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "burg-c4",
-        "type": "Carrossel 4",
+        "type": "Carrossel Tá Chovendo Lá Fora",
         "images": [
           "/img/portfolio/arte/Hamburguer/Carrossel/Tá chovendo lá fora.webp",
           "/img/portfolio/arte/Hamburguer/Carrossel/Tá chovendo lá fora2.webp",
@@ -548,13 +550,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-atacado-alimentacao",
     "niche": "Atacado de Alimentos",
     "client": "DuPuro Distribuidora",
-    "summary": "Direção de arte para atacado de carnes e cortes selecionados.",
-    "accent": "#E11D48",
-    "surfaceTint": "#1C1014",
+    "summary": "Comunicação visual e peças promocionais de carnes nobres e produtos artesanais.",
+    "accent": "#F59E0B",
+    "surfaceTint": "#1B140B",
     "pieces": [
       {
-        "id": "atac-c1",
-        "type": "Carrossel 1",
+        "id": "atacado-c1",
+        "type": "Carrossel Conhece a DuPuro",
         "images": [
           "/img/portfolio/arte/Atacado - Alimentação/09---Conhece-a-dupuroporco_01.webp",
           "/img/portfolio/arte/Atacado - Alimentação/09---Conhece-a-dupuroporco_02.webp",
@@ -565,8 +567,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "atac-c2",
-        "type": "Carrossel 2",
+        "id": "atacado-c2",
+        "type": "Carrossel Linha de Sabores",
         "images": [
           "/img/portfolio/arte/Atacado - Alimentação/10---Sabores-V2_01.webp",
           "/img/portfolio/arte/Atacado - Alimentação/10---Sabores-V2_02.webp",
@@ -578,14 +580,24 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "atac-est",
-        "type": "Estáticos",
-        "images": [
-          "/img/portfolio/arte/Atacado - Alimentação/15---Linguiça-Artesanal-V2.webp",
-          "/img/portfolio/arte/Atacado - Alimentação/11---Localização.webp",
-          "/img/portfolio/arte/Atacado - Alimentação/21---Artesanal (1).webp",
-          "/img/portfolio/arte/Atacado - Alimentação/23---GATILHO.webp"
-        ]
+        "id": "atacado-e1",
+        "type": "Arte Localização",
+        "image": "/img/portfolio/arte/Atacado - Alimentação/11---Localização.webp"
+      },
+      {
+        "id": "atacado-e2",
+        "type": "Arte Linguiça Artesanal",
+        "image": "/img/portfolio/arte/Atacado - Alimentação/15---Linguiça-Artesanal-V2.webp"
+      },
+      {
+        "id": "atacado-e3",
+        "type": "Arte Cortes Artesanais",
+        "image": "/img/portfolio/arte/Atacado - Alimentação/21---Artesanal (1).webp"
+      },
+      {
+        "id": "atacado-e4",
+        "type": "Arte Gatilho Promocional",
+        "image": "/img/portfolio/arte/Atacado - Alimentação/23---GATILHO.webp"
       }
     ]
   },
@@ -593,69 +605,89 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-consorcio",
     "niche": "Seguros e Consórcios",
     "client": "Planeje Consórcios",
-    "summary": "Artes institucionais e comerciais para planejamento financeiro.",
+    "summary": "Artes institucionais e comerciais para planejamento financeiro, aquisição de bens e investimentos.",
     "accent": "#2563EB",
     "surfaceTint": "#0D141F",
     "pieces": [
       {
         "id": "cons-c1",
-        "type": "Carrossel 1",
+        "type": "Carrossel Planejamento Criativo A",
         "images": [
           "/img/portfolio/arte/Consórcio/Carrossel/Criativo-10.04_01.webp",
-          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_01.webp",
           "/img/portfolio/arte/Consórcio/Carrossel/Criativo-10.04_02.webp",
-          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_02.webp",
           "/img/portfolio/arte/Consórcio/Carrossel/Criativo-10.04_03.webp",
-          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_03.webp",
           "/img/portfolio/arte/Consórcio/Carrossel/Criativo-10.04_04.webp",
-          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_04.webp",
           "/img/portfolio/arte/Consórcio/Carrossel/Criativo-10.04_05.webp",
-          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_05.webp",
           "/img/portfolio/arte/Consórcio/Carrossel/Criativo-10.04_06.webp",
-          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_06.webp",
           "/img/portfolio/arte/Consórcio/Carrossel/Criativo-10.04_07.webp",
-          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_07.webp",
           "/img/portfolio/arte/Consórcio/Carrossel/Criativo-10.04_08.webp",
-          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_08.webp",
           "/img/portfolio/arte/Consórcio/Carrossel/Criativo-10.04_09.webp"
         ]
       },
       {
         "id": "cons-c2",
-        "type": "Carrossel Feed",
+        "type": "Carrossel Planejamento Criativo B",
         "images": [
-          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 1(1).webp",
+          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_01.webp",
+          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_02.webp",
+          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_03.webp",
+          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_04.webp",
+          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_05.webp",
+          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_06.webp",
+          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_07.webp",
+          "/img/portfolio/arte/Consórcio/Carrossel/Critiavo-10.04_08.webp"
+        ]
+      },
+      {
+        "id": "cons-c3",
+        "type": "Carrossel Feed A",
+        "images": [
           "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 1.webp",
-          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 2(1).webp",
           "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 2.webp",
-          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 3(1).webp",
           "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 3.webp",
-          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 4(1).webp",
           "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 4.webp",
-          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 5(1).webp",
           "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 5.webp",
-          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 6(1).webp",
           "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 6.webp",
-          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 7(1).webp",
           "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 7.webp"
         ]
       },
       {
-        "id": "cons-reels",
-        "type": "Capas Reels",
+        "id": "cons-c4",
+        "type": "Carrossel Feed B",
         "images": [
-          "/img/portfolio/arte/Consórcio/Capas de Reels/Frame 1.webp",
-          "/img/portfolio/arte/Consórcio/Capas de Reels/Frame 2.webp",
-          "/img/portfolio/arte/Consórcio/Capas de Reels/Frame 3.webp",
-          "/img/portfolio/arte/Consórcio/Capas de Reels/Frame 4.webp"
+          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 1(1).webp",
+          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 2(1).webp",
+          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 3(1).webp",
+          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 4(1).webp",
+          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 5(1).webp",
+          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 6(1).webp",
+          "/img/portfolio/arte/Consórcio/Carrosséis Feed/Slide 7(1).webp"
         ]
       },
       {
-        "id": "cons-est",
-        "type": "Estático",
-        "images": [
-          "/img/portfolio/arte/Consórcio/Estático/FEED.webp"
-        ]
+        "id": "cons-r1",
+        "type": "Capa de Reels 1",
+        "image": "/img/portfolio/arte/Consórcio/Capas de Reels/Frame 1.webp"
+      },
+      {
+        "id": "cons-r2",
+        "type": "Capa de Reels 2",
+        "image": "/img/portfolio/arte/Consórcio/Capas de Reels/Frame 2.webp"
+      },
+      {
+        "id": "cons-r3",
+        "type": "Capa de Reels 3",
+        "image": "/img/portfolio/arte/Consórcio/Capas de Reels/Frame 3.webp"
+      },
+      {
+        "id": "cons-r4",
+        "type": "Capa de Reels 4",
+        "image": "/img/portfolio/arte/Consórcio/Capas de Reels/Frame 4.webp"
+      },
+      {
+        "id": "cons-e1",
+        "type": "Arte Feed Estratégico",
+        "image": "/img/portfolio/arte/Consórcio/Estático/FEED.webp"
       }
     ]
   },
@@ -663,13 +695,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-corretora-imobiliaria",
     "niche": "Corretora de Imóveis",
     "client": "Corretora Prime Imóveis",
-    "summary": "Apresentação de imóveis de alto padrão e empreendimentos.",
-    "accent": "#0284C7",
-    "surfaceTint": "#0C161D",
+    "summary": "Apresentações e carrosséis com arquitetura residencial de alto padrão em Vitória.",
+    "accent": "#059669",
+    "surfaceTint": "#0C1914",
     "pieces": [
       {
-        "id": "corr-praia",
-        "type": "Carrossel 1",
+        "id": "corretora-c1",
+        "type": "Carrossel Ap. Mata da Praia",
         "images": [
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i1.webp",
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i2.webp",
@@ -680,8 +712,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "corr-c1",
-        "type": "Carrossel 2",
+        "id": "corretora-c2",
+        "type": "Carrossel Lançamentos Prime",
         "images": [
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a1.webp",
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a2.webp",
@@ -693,8 +725,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "corr-c2",
-        "type": "Carrossel 3",
+        "id": "corretora-c3",
+        "type": "Carrossel Imóveis de Luxo",
         "images": [
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b1.webp",
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b2.webp",
@@ -706,8 +738,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "corr-c3",
-        "type": "Carrossel 4",
+        "id": "corretora-c4",
+        "type": "Carrossel Oportunidades Selecionadas",
         "images": [
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c1.webp",
           "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c2.webp",
@@ -724,14 +756,15 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-ecommerce",
     "niche": "E-commerce",
     "client": "Hábito Vida Suplementos",
-    "summary": "Criativos para tráfego pago, banners e campanhas de conversão.",
-    "accent": "#10B981",
-    "surfaceTint": "#0D1A16",
+    "summary": "Comunicação visual para conversão digital, criativos de performance e banners para e-commerce.",
+    "accent": "#6366F1",
+    "surfaceTint": "#111122",
     "pieces": [
       {
         "id": "ecom-c1",
-        "type": "Carrossel",
+        "type": "Carrossel Cuidar de Você",
         "images": [
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você.webp",
           "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_01.webp",
           "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_02.webp",
           "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_03.webp",
@@ -739,27 +772,34 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
           "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_05.webp",
           "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_06.webp",
           "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_07.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você.webp",
           "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_08.webp",
           "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_09.webp"
         ]
       },
       {
-        "id": "ecom-banners",
-        "type": "Banners Site",
-        "images": [
-          "/img/portfolio/arte/E-commerce/Banners Site/BANNER.webp",
-          "/img/portfolio/arte/E-commerce/Banners Site/DESKTOP.webp",
-          "/img/portfolio/arte/E-commerce/Banners Site/MOBILE.webp"
-        ]
+        "id": "ecom-a1",
+        "type": "Anúncio Feed Performance",
+        "image": "/img/portfolio/arte/E-commerce/Artes para anúncios/Anúncio 1/Campanha 08_08 - Anúncio FEED.webp"
       },
       {
-        "id": "ecom-ads",
-        "type": "Anúncios",
-        "images": [
-          "/img/portfolio/arte/E-commerce/Artes para anúncios/Anúncio 1/Campanha 08_08 - Anúncio FEED.webp",
-          "/img/portfolio/arte/E-commerce/Artes para anúncios/Anúncio 1/Campanha 08_08 - Anúncio STORY.webp"
-        ]
+        "id": "ecom-a2",
+        "type": "Anúncio Stories Performance",
+        "image": "/img/portfolio/arte/E-commerce/Artes para anúncios/Anúncio 1/Campanha 08_08 - Anúncio STORY.webp"
+      },
+      {
+        "id": "ecom-b1",
+        "type": "Banner Site Desktop",
+        "image": "/img/portfolio/arte/E-commerce/Banners Site/DESKTOP.webp"
+      },
+      {
+        "id": "ecom-b2",
+        "type": "Banner Site Mobile",
+        "image": "/img/portfolio/arte/E-commerce/Banners Site/MOBILE.webp"
+      },
+      {
+        "id": "ecom-b3",
+        "type": "Banner Site Promocional",
+        "image": "/img/portfolio/arte/E-commerce/Banners Site/BANNER.webp"
       }
     ]
   },
@@ -767,13 +807,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-infusao",
     "niche": "Clínica Médica",
     "client": "SUI Centro de Infusão",
-    "summary": "Design institucional para terapia biológica e tratamentos.",
+    "summary": "Comunicação visual humanizada e acolhedora para clínica médica e centro de infusão de medicamentos.",
     "accent": "#06B6D4",
-    "surfaceTint": "#0C171A",
+    "surfaceTint": "#0C181B",
     "pieces": [
       {
-        "id": "inf-c1",
-        "type": "Carrossel 1",
+        "id": "infusao-c1",
+        "type": "Carrossel O Que a SUI Oferece",
         "images": [
           "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_.webp",
           "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_2.webp",
@@ -786,8 +826,8 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "inf-c2",
-        "type": "Carrossel 2",
+        "id": "infusao-c2",
+        "type": "Carrossel Cuidado Personalizado",
         "images": [
           "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_.webp",
           "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_2.webp",
@@ -798,12 +838,14 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "inf-est",
-        "type": "Estáticos",
-        "images": [
-          "/img/portfolio/arte/Infusão/Estático/PORTA DE ENTRADA.webp",
-          "/img/portfolio/arte/Infusão/Estático/POSICIONAMENTO.webp"
-        ]
+        "id": "infusao-e1",
+        "type": "Arte Porta de Entrada",
+        "image": "/img/portfolio/arte/Infusão/Estático/PORTA DE ENTRADA.webp"
+      },
+      {
+        "id": "infusao-e2",
+        "type": "Arte Posicionamento Clínico",
+        "image": "/img/portfolio/arte/Infusão/Estático/POSICIONAMENTO.webp"
       }
     ]
   },
@@ -811,13 +853,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-seguranca",
     "niche": "Segurança Eletrônica",
     "client": "Fortress Soluções em Segurança",
-    "summary": "Comunicação de proteção patrimonial e monitoramento inteligente.",
-    "accent": "#EF4444",
-    "surfaceTint": "#1C0F0F",
+    "summary": "Proteção patrimonial, tecnologia de monitoramento 24h e inteligência em segurança corporativa.",
+    "accent": "#3B82F6",
+    "surfaceTint": "#0E1524",
     "pieces": [
       {
         "id": "seg-c1",
-        "type": "Carrossel 1",
+        "type": "Carrossel Monitoramento 24h",
         "images": [
           "/img/portfolio/arte/Segurança/Carrossel 1/09-11 - A.webp",
           "/img/portfolio/arte/Segurança/Carrossel 1/09-11 - B.webp",
@@ -827,7 +869,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "seg-c2",
-        "type": "Carrossel 2",
+        "type": "Carrossel Proteção Inteligente",
         "images": [
           "/img/portfolio/arte/Segurança/Carrossel 2/16-11 - A.webp",
           "/img/portfolio/arte/Segurança/Carrossel 2/16-11 - B.webp",
@@ -838,7 +880,7 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "seg-c3",
-        "type": "Carrossel 3",
+        "type": "Carrossel Alarme e Resposta",
         "images": [
           "/img/portfolio/arte/Segurança/Carrossel 3/03-11 - A.webp",
           "/img/portfolio/arte/Segurança/Carrossel 3/03-11 - B.webp",
@@ -848,11 +890,11 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "seg-c4",
-        "type": "Carrossel 4",
+        "type": "Carrossel Segurança Integrada",
         "images": [
           "/img/portfolio/arte/Segurança/Carrossel 4/24-11 - A.webp",
-          "/img/portfolio/arte/Segurança/Carrossel 4/24-11 - C.webp",
           "/img/portfolio/arte/Segurança/Carrossel 4/24-11 -B.webp",
+          "/img/portfolio/arte/Segurança/Carrossel 4/24-11 - C.webp",
           "/img/portfolio/arte/Segurança/Carrossel 4/24-11 -D.webp",
           "/img/portfolio/arte/Segurança/Carrossel 4/24-11- E.webp",
           "/img/portfolio/arte/Segurança/Carrossel 4/24-11- F.webp"
@@ -860,11 +902,11 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "seg-c5",
-        "type": "Carrossel 5",
+        "type": "Carrossel Controle de Acesso",
         "images": [
           "/img/portfolio/arte/Segurança/Carrossel 5/26-11 - A.webp",
-          "/img/portfolio/arte/Segurança/Carrossel 5/26-11 - C.webp",
           "/img/portfolio/arte/Segurança/Carrossel 5/26-11 -B.webp",
+          "/img/portfolio/arte/Segurança/Carrossel 5/26-11 - C.webp",
           "/img/portfolio/arte/Segurança/Carrossel 5/26-11 -D.webp"
         ]
       }
@@ -874,13 +916,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-tecnologia",
     "niche": "Tecnologia",
     "client": "Nexus Tecnologia",
-    "summary": "Comunicação corporativa para soluções digitais e cloud.",
+    "summary": "Infraestrutura em nuvem, cibersegurança e inovação digital corporativa.",
     "accent": "#6366F1",
-    "surfaceTint": "#10111D",
+    "surfaceTint": "#111122",
     "pieces": [
       {
         "id": "tec-c1",
-        "type": "Carrossel 1",
+        "type": "Carrossel Inovação Digital",
         "images": [
           "/img/portfolio/arte/Tecnologia/Carrossel 1/01-11 A-100.webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 1/01-11 B-100.webp",
@@ -891,48 +933,47 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
       },
       {
         "id": "tec-c2",
-        "type": "Carrossel 2",
+        "type": "Carrossel Conectividade Corporativa",
         "images": [
+          "/img/portfolio/arte/Tecnologia/Carrossel 2/04-11---A-100.webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 2/04-11 - B-100.webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 2/04-11 - C-100.webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 2/04-11 - D-100.webp",
-          "/img/portfolio/arte/Tecnologia/Carrossel 2/04-11 - E-100.webp",
-          "/img/portfolio/arte/Tecnologia/Carrossel 2/04-11---A-100.webp"
+          "/img/portfolio/arte/Tecnologia/Carrossel 2/04-11 - E-100.webp"
         ]
       },
       {
         "id": "tec-c3",
-        "type": "Carrossel 3",
+        "type": "Carrossel Proteção e Dados",
         "images": [
-          "/img/portfolio/arte/Tecnologia/Carrossel 3/15 -11 - C-100.webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 3/15-11 - A-100.webp",
-          "/img/portfolio/arte/Tecnologia/Carrossel 3/15-11 - B-100.webp"
+          "/img/portfolio/arte/Tecnologia/Carrossel 3/15-11 - B-100.webp",
+          "/img/portfolio/arte/Tecnologia/Carrossel 3/15 -11 - C-100.webp"
         ]
       },
       {
         "id": "tec-c4",
-        "type": "Carrossel 4",
+        "type": "Carrossel Nuvem e Eficiência",
         "images": [
-          "/img/portfolio/arte/Tecnologia/Carrossel 4/23 -11 - C-100.webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 4/23-11 - A-100.webp",
-          "/img/portfolio/arte/Tecnologia/Carrossel 4/23-11 - B-100.webp"
+          "/img/portfolio/arte/Tecnologia/Carrossel 4/23-11 - B-100.webp",
+          "/img/portfolio/arte/Tecnologia/Carrossel 4/23 -11 - C-100.webp"
         ]
       },
       {
         "id": "tec-c5",
-        "type": "Carrossel 5",
+        "type": "Carrossel Soluções Ágeis",
         "images": [
           "/img/portfolio/arte/Tecnologia/Carrossel 5/Slide 1 (1) (1).webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 5/Slide 2 (1) (1).webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 5/Slide 3 (1) (1).webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 5/Slide 4 (1) (1).webp",
-          "/img/portfolio/arte/Tecnologia/Carrossel 5/Slide 5 (1) (1).webp",
-          "/img/portfolio/arte/Tecnologia/Carrossel 5/Slide 6 (1).webp"
+          "/img/portfolio/arte/Tecnologia/Carrossel 5/Slide 5 (1) (1).webp"
         ]
       },
       {
         "id": "tec-c6",
-        "type": "Carrossel 6",
+        "type": "Carrossel Transformação Contínua",
         "images": [
           "/img/portfolio/arte/Tecnologia/Carrossel 6/Slide 1 (3).webp",
           "/img/portfolio/arte/Tecnologia/Carrossel 6/Slide 2 (3).webp",
@@ -948,13 +989,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-odontologia",
     "niche": "Odontologia",
     "client": "Studio Oral Odontologia",
-    "summary": "Design premium focado em facetas e reabilitação oral.",
-    "accent": "#0EA5E9",
-    "surfaceTint": "#0C161C",
+    "summary": "Estética dental, reabilitação oral e clareamento com abordagem visual acolhedora e refinada.",
+    "accent": "#14B8A6",
+    "surfaceTint": "#0C1A17",
     "pieces": [
       {
-        "id": "odo-c1",
-        "type": "Carrossel",
+        "id": "odonto-c1",
+        "type": "Carrossel Sorrisos & Estética",
         "images": [
           "/img/portfolio/arte/Odontologia/Carrossel/m1.webp",
           "/img/portfolio/arte/Odontologia/Carrossel/m2.webp",
@@ -974,14 +1015,24 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "odo-est",
-        "type": "Estáticos",
-        "images": [
-          "/img/portfolio/arte/Odontologia/Estático/m16.webp",
-          "/img/portfolio/arte/Odontologia/Estático/m17.webp",
-          "/img/portfolio/arte/Odontologia/Estático/m18.webp",
-          "/img/portfolio/arte/Odontologia/Estático/m19.webp"
-        ]
+        "id": "odonto-e1",
+        "type": "Arte Clareamento Dental",
+        "image": "/img/portfolio/arte/Odontologia/Estático/m16.webp"
+      },
+      {
+        "id": "odonto-e2",
+        "type": "Arte Alinhadores Invisíveis",
+        "image": "/img/portfolio/arte/Odontologia/Estático/m17.webp"
+      },
+      {
+        "id": "odonto-e3",
+        "type": "Arte Cuidados e Prevenção",
+        "image": "/img/portfolio/arte/Odontologia/Estático/m18.webp"
+      },
+      {
+        "id": "odonto-e4",
+        "type": "Arte Harmonização & Sorriso",
+        "image": "/img/portfolio/arte/Odontologia/Estático/m19.webp"
       }
     ]
   },
@@ -989,13 +1040,13 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     "id": "nicho-imobiliaria",
     "niche": "Imobiliária",
     "client": "Vanguard Empreendimentos",
-    "summary": "Lançamentos imobiliários e guias urbanos de bairros nobres.",
+    "summary": "Lançamentos imobiliários, guias urbanos de bairros nobres e oportunidades de investimento.",
     "accent": "#84CC16",
     "surfaceTint": "#14180E",
     "pieces": [
       {
         "id": "imob-bairros",
-        "type": "Carrossel Bairros",
+        "type": "Carrossel Bairros de Vitória",
         "images": [
           "/img/portfolio/arte/Imobiliária/Carrossel/CARROSSEL-Bairros-de-Vitoria_01.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/CARROSSEL-Bairros-de-Vitoria_02.webp",
@@ -1008,37 +1059,36 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         ]
       },
       {
-        "id": "imob-destaque",
-        "type": "Carrossel Destaque",
+        "id": "imob-prime",
+        "type": "Carrossel Imóveis Prime",
         "images": [
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 1(1).webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 1.webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 1.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 2(1).webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 2.webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 2.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 3(1).webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 3.webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 3.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 4(1).webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 4.webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 4.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 5(1).webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 5.webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 5.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 6(1).webp",
+          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 7(1).webp"
+        ]
+      },
+      {
+        "id": "imob-oportunidades",
+        "type": "Carrossel Oportunidades Selecionadas",
+        "images": [
+          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 1.webp",
+          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 2.webp",
+          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 3.webp",
+          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 4.webp",
+          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 5.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 6.webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 6.webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 7(1).webp",
-          "/img/portfolio/arte/Imobiliária/Carrossel/Slide 7.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 7.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 8.webp",
           "/img/portfolio/arte/Imobiliária/Carrossel/Slide 9.webp"
         ]
       },
       {
-        "id": "imob-c1",
-        "type": "Carrossel 1",
+        "id": "imob-arquitetura",
+        "type": "Carrossel Arquitetura & Design",
         "images": [
           "/img/portfolio/arte/Imobiliária/Artes 01/Carrossel/a01.webp",
           "/img/portfolio/arte/Imobiliária/Artes 01/Carrossel/a02.webp",
@@ -1171,7 +1221,7 @@ export const BRAND_IDENTITY_PROJECTS: readonly BrandIdentityProject[] = [
 
 export const FEEDS_CONTENT = {
   title: "Feeds de clientes",
-  subtitle: "Alguns feeds que construímos juntos",
+  subtitle: "Clique e confira alguns perfis que estruturamos e reposicionamos.",
   swipeHint: "Deslize ou use as setas para navegar",
 } as const;
 

@@ -189,6 +189,8 @@ const STRUCTURED_DATA = {
       sameAs: [
         "https://www.instagram.com/agenciaelevato/",
         "https://www.instagram.com/pallomaspala/",
+        "https://www.tiktok.com/@ageciaelevato",
+        "https://www.linkedin.com/company/ag%C3%AAncia-de-marketing-elevato-estrat%C3%A9gia/",
       ],
       knowsAbout: [
         "Marketing Digital",

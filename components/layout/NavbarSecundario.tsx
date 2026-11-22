@@ -9,11 +9,13 @@ import { useTheme } from "@/components/theme/ThemeProvider";
 interface NavbarSecundarioProps {
   backHref?: string;
   backLabel?: string;
+  showBackButton?: boolean;
 }
 
 export function NavbarSecundario({
   backHref = "/",
   backLabel = "Voltar",
+  showBackButton = true,
 }: NavbarSecundarioProps = {}) {
   const { theme, mounted, toggleTheme } = useTheme();
   const isDark = mounted && theme === "dark";
@@ -25,24 +27,28 @@ export function NavbarSecundario({
     >
       <nav
         aria-label="Topo da página"
-        className="mx-auto grid w-full max-w-[1240px] grid-cols-3 items-center px-4 sm:px-8 lg:px-10"
+        className={`mx-auto w-full max-w-[1240px] items-center px-4 sm:px-8 lg:px-10 ${
+          showBackButton ? "grid grid-cols-3" : "flex justify-between"
+        }`}
       >
-        {/* Esquerda: Botão de Voltar */}
-        <div className="justify-self-start">
-          <Link
-            href={backHref}
-            className="group inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3.5 py-2 font-sans text-[13px] font-medium text-secondary transition-all duration-200 hover:border-brand/40 hover:text-primary sm:px-4 sm:text-[13.5px] dark:hover:border-brand-accent/50"
-          >
-            <FiArrowLeft
-              aria-hidden="true"
-              className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-x-0.5"
-            />
-            <span>{backLabel}</span>
-          </Link>
-        </div>
+        {/* Esquerda: Botão de Voltar (apenas quando showBackButton = true) */}
+        {showBackButton && (
+          <div className="justify-self-start">
+            <Link
+              href={backHref}
+              className="group inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3.5 py-2 font-sans text-[13px] font-medium text-secondary transition-all duration-200 hover:border-brand/40 hover:text-primary sm:px-4 sm:text-[13.5px] dark:hover:border-brand-accent/50"
+            >
+              <FiArrowLeft
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-x-0.5"
+              />
+              <span>{backLabel}</span>
+            </Link>
+          </div>
+        )}
 
-        {/* Centro: Logo Setinha */}
-        <div className="justify-self-center">
+        {/* Logo Setinha (centralizada quando há botão Voltar; à esquerda quando não há) */}
+        <div className={showBackButton ? "justify-self-center" : ""}>
           <Link
             href="/"
             aria-label="Elevato Estratégia — voltar para página inicial"

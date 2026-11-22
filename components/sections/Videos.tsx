@@ -61,10 +61,10 @@ function VideoCardMedia({
     }
   }, [shouldPlay, isVisible, shouldMountVideo]);
 
-  // Filtro editorial preto e branco com destaque de contraste no card central
-  const bwFilterClass = isActive
-    ? "grayscale contrast-[1.14] brightness-[0.94] group-hover:contrast-[1.18] group-hover:brightness-[1.04]"
-    : "grayscale contrast-[1.06] brightness-[0.76] group-hover:contrast-[1.12] group-hover:brightness-[0.92]";
+  // Realce sutil de contraste/brilho mantendo as cores originais dos vídeos
+  const mediaToneClass = isActive
+    ? "brightness-100 group-hover:brightness-[1.04]"
+    : "brightness-[0.82] group-hover:brightness-[0.95]";
 
   return (
     <>
@@ -89,7 +89,7 @@ function VideoCardMedia({
           sizes="(max-width: 640px) 292px, (max-width: 1024px) 420px, 576px"
           draggable={false}
           priority={isVisible}
-          className={`pointer-events-none object-cover transition-[transform,filter] duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03] ${bwFilterClass}`}
+          className={`pointer-events-none object-cover transition-[transform,filter] duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03] ${mediaToneClass}`}
         />
 
         {isVisible && shouldMountVideo && (
@@ -104,7 +104,7 @@ function VideoCardMedia({
             preload={isActive ? "auto" : "metadata"}
             onLoadedData={() => setIsVideoReady(true)}
             onPlaying={() => setIsVideoReady(true)}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03] ${bwFilterClass} ${
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03] ${mediaToneClass} ${
               isVideoReady ? "opacity-100" : "opacity-0"
             }`}
           />
