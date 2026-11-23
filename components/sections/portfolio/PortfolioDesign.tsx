@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -10,6 +9,7 @@ import {
   useState,
   type PointerEvent,
 } from "react";
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import AOS from "aos";
 import {
   FiArrowLeft,
@@ -268,7 +268,8 @@ function PortfolioLightboxModal({
           className="relative aspect-[4/5] max-h-[68dvh] w-full cursor-grab overflow-hidden rounded-[22px] bg-[#111116] shadow-[0_28px_72px_-16px_rgba(0,0,0,0.85)] select-none active:cursor-grabbing"
         >
           {currentSrc && (
-            <Image
+            <SkeletonImage
+              key={currentSrc}
               src={currentSrc}
               alt={`${currentPiece.type} ${safeSlideIdx + 1} — ${modal.niche.niche}`}
               fill
@@ -434,7 +435,8 @@ function BrandIdentityLightboxModal({
           className="relative flex h-[62dvh] w-full cursor-grab items-center justify-center overflow-hidden rounded-[22px] bg-[#0B0B0F] shadow-[0_28px_72px_-16px_rgba(0,0,0,0.85)] select-none sm:h-[68dvh] active:cursor-grabbing"
         >
           {currentApp?.image && (
-            <Image
+            <SkeletonImage
+              key={currentApp.image}
               src={currentApp.image}
               alt={`${modal.project.client} — ${currentApp.label}`}
               fill
@@ -492,7 +494,7 @@ function BrandIdentityLightboxModal({
                   }`}
                 >
                   {app.image && (
-                    <Image
+                    <SkeletonImage
                       src={app.image}
                       alt={app.label}
                       fill
@@ -722,13 +724,14 @@ export function PortfolioDesign() {
                               aria-label={`Ampliar ${tile.pieceType} de ${nicheCluster.niche}`}
                               className="group/tile relative aspect-[4/5] w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 focus-visible:z-10"
                             >
-                              <Image
+                              <SkeletonImage
                                 src={tile.src}
                                 alt={`${tile.pieceType} — ${nicheCluster.niche}`}
                                 fill
                                 sizes="(max-width: 768px) 32vw, 195px"
                                 draggable={false}
-                                className="pointer-events-none object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover/tile:scale-[1.06]"
+                                skeletonTone="theme"
+                                className="pointer-events-none object-cover object-center transition-[opacity,transform] duration-500 ease-[var(--ease-elevato)] group-hover/tile:scale-[1.06]"
                               />
                             </button>
                           ))}
@@ -853,13 +856,14 @@ export function PortfolioDesign() {
                           aria-label={`Ampliar ${heroApp.label} — ${project.client}`}
                           className="group/tile relative block aspect-[16/10] w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 focus-visible:z-10"
                         >
-                          <Image
+                          <SkeletonImage
                             src={heroApp.image}
                             alt={`${project.client} — ${heroApp.label}`}
                             fill
                             sizes="(max-width: 768px) 94vw, 560px"
                             draggable={false}
-                            className="pointer-events-none object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover/tile:scale-[1.03]"
+                            skeletonTone="theme"
+                            className="pointer-events-none object-cover object-center transition-[opacity,transform] duration-500 ease-[var(--ease-elevato)] group-hover/tile:scale-[1.03]"
                           />
                         </button>
                       )}
@@ -877,13 +881,14 @@ export function PortfolioDesign() {
                               aria-label={`Ampliar ${app.label} — ${project.client}`}
                               className="group/tile relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 focus-visible:z-10"
                             >
-                              <Image
+                              <SkeletonImage
                                 src={app.image}
                                 alt={`${project.client} — ${app.label}`}
                                 fill
                                 sizes="(max-width: 768px) 32vw, 195px"
                                 draggable={false}
-                                className="pointer-events-none object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover/tile:scale-[1.06]"
+                                skeletonTone="theme"
+                                className="pointer-events-none object-cover object-center transition-[opacity,transform] duration-500 ease-[var(--ease-elevato)] group-hover/tile:scale-[1.06]"
                               />
                             </button>
                           ) : null,
@@ -961,12 +966,12 @@ export function PortfolioDesign() {
                     aria-label={`Reproduzir ${video.title} em tela cheia`}
                     className="group relative aspect-[16/9] w-full cursor-pointer touch-manipulation overflow-hidden rounded-[22px] border-0 bg-[#111116] text-left shadow-[0_14px_34px_-14px_rgba(8,8,10,0.28)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-1 hover:shadow-[0_22px_44px_-14px_rgba(108,43,255,0.32)] focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
-                    <Image
+                    <SkeletonImage
                       src={video.poster}
                       alt={video.title || ""}
                       fill
                       sizes="(max-width: 640px) 96vw, (max-width: 1024px) 48vw, 600px"
-                      className="object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03]"
+                      className="object-cover object-center transition-[opacity,transform] duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03]"
                     />
 
                     {/* Carrega o stream do vídeo APENAS se o usuário estiver com o cursor sobre ele */}

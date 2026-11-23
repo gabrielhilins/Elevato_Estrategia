@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FiSun, FiMoon, FiArrowUpRight } from "react-icons/fi";
 import { FaInstagram } from "react-icons/fa6";
@@ -209,13 +210,13 @@ export function Navbar() {
               <ThemeToggleButton />
 
               {/* Botão Entre em Contato */}
-              <a
-                href="#contato"
+              <Link
+                href="/contato"
                 className="group ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-4.5 py-2.5 text-[13.5px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_8px_20px_-8px_rgba(108,43,255,0.45)] transition-all duration-200 hover:-translate-y-px hover:bg-brand-hover hover:shadow-[0_12px_24px_-8px_rgba(108,43,255,0.55)] xl:px-5 xl:text-[14px]"
               >
                 <span>Entre em contato</span>
                 <FiArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -252,13 +253,13 @@ export function Navbar() {
               <ThemeToggleButton compact />
 
               {/* Botão Entre em Contato Mobile */}
-              <a
-                href="#contato"
+              <Link
+                href="/contato"
                 className="group ml-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-3.5 py-2 text-[12px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_8px_18px_-8px_rgba(108,43,255,0.45)] transition-all duration-200 active:scale-95 sm:px-4 sm:py-2.5 sm:text-[13.5px]"
               >
                 <span>Entre em contato</span>
                 <FiArrowUpRight className="h-3 w-3 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+              </Link>
             </div>
           </div>
         </nav>

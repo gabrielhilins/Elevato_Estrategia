@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { FiPlay } from "react-icons/fi";
 import { ALL_VIDEO_WORKS, type VideoWork } from "@/data/videos";
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import { VideoModal } from "./VideoModal";
 
 function VideoGridCard({
@@ -28,13 +28,13 @@ function VideoGridCard({
       aria-label="Reproduzir vídeo em tela cheia"
       className="group relative aspect-[9/16] w-full cursor-pointer touch-manipulation overflow-hidden rounded-[20px] border-0 bg-[#111116] text-left shadow-[0_14px_34px_-14px_rgba(8,8,10,0.28)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-1 hover:shadow-[0_22px_44px_-14px_rgba(108,43,255,0.32)] focus-visible:outline-2 focus-visible:outline-offset-4"
     >
-      <Image
+      <SkeletonImage
         src={video.poster}
         alt=""
         fill
         loading="lazy"
         sizes="(max-width: 479px) 92vw, (max-width: 1023px) 46vw, 32vw"
-        className="object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03]"
+        className="object-cover object-center transition-[opacity,transform] duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03]"
       />
 
       {isHovered && (

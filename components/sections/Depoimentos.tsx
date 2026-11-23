@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import {
   DEPOIMENTOS_CONTENT,
   TESTIMONIALS,
@@ -31,11 +31,12 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
         <div className="flex items-center gap-3.5">
           <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft sm:h-13 sm:w-13">
             {item.avatar ? (
-              <Image
+              <SkeletonImage
                 src={item.avatar}
                 alt={`Foto de ${item.author}`}
                 fill
                 sizes="52px"
+                skeletonTone="theme"
                 className="object-cover object-center"
               />
             ) : (

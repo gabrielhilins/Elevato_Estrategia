@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   useCallback,
   useRef,
@@ -8,6 +7,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import {
   FiBookmark,
   FiChevronLeft,
@@ -47,7 +47,7 @@ function FeedScreenSlide({
     return (
       <div className="relative h-full w-full shrink-0 select-none bg-[#0D0D12]">
         {shouldRenderMedia && (
-          <Image
+          <SkeletonImage
             src={feed.screenshot}
             alt={`Feed do cliente ${index + 1}`}
             fill

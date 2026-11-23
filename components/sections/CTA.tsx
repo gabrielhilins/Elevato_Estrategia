@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { FaInstagram } from "react-icons/fa6";
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
 
 interface InstagramBackdropCardProps {
   href: string;
@@ -44,7 +45,7 @@ function InstagramBackdropCard({
           </div>
 
           <div className="relative w-full flex-1 overflow-hidden">
-            <Image
+            <SkeletonImage
               src={src}
               alt={alt}
               fill
@@ -270,12 +271,13 @@ export function CTA() {
                   className="pointer-events-none relative z-20 w-[92%] max-w-[360px] sm:w-[78%] sm:max-w-[410px] lg:w-[80%] lg:max-w-[435px] xl:max-w-[455px]"
                 >
                   <div className="relative aspect-[1024/1305] w-full overflow-hidden rounded-t-[26px] border-x border-t border-white/18 bg-transparent shadow-[0_0_28px_-6px_rgba(168,85,255,0.32)] sm:rounded-t-[32px]">
-                    <Image
+                    <SkeletonImage
                       src="/img/fundadores/fundadores-cutout.webp"
                       alt="Fundadores da Elevato Estratégia"
                       fill
                       unoptimized
                       priority={false}
+                      hideSkeleton
                       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 410px, 455px"
                       className="select-none object-contain object-bottom lg:drop-shadow-[0_24px_48px_rgba(7,5,14,0.85)]"
                     />

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import {
   SOBRE_CONTENT,
   SOBRE_HERO_IMAGE,
@@ -19,26 +19,30 @@ function MosaicPhoto({
   item,
   sizes,
   priority = false,
+  loading,
   className = "",
 }: {
   item: SobreGalleryItem;
   sizes: string;
   priority?: boolean;
+  loading?: "eager" | "lazy";
   className?: string;
 }) {
   return (
     <figure
-      className={`group relative overflow-hidden bg-[#16161C] ${className}`}
+      className={`group relative overflow-hidden bg-surface-alt ${className}`}
     >
-      <Image
+      <SkeletonImage
         src={item.src}
         alt={item.alt}
         fill
         priority={priority}
+        loading={priority ? undefined : loading}
         sizes={sizes}
         draggable={false}
+        skeletonTone="theme"
         style={{ objectPosition: item.objectPosition ?? "center center" }}
-        className="pointer-events-none select-none object-cover transition-transform duration-700 ease-[var(--ease-elevato)] group-hover:scale-[1.025]"
+        className="pointer-events-none select-none object-cover transition-[opacity,transform] duration-700 ease-[var(--ease-elevato)] group-hover:scale-[1.025]"
       />
     </figure>
   );
@@ -142,6 +146,7 @@ export function Sobre() {
             <div className="grid h-full w-screen shrink-0 grid-cols-12 gap-0 motion-reduce:h-[100svh] motion-reduce:w-full">
               <MosaicPhoto
                 item={SOBRE_MOSAIC_TOP.tallLeft}
+                loading="eager"
                 sizes="34vw"
                 className="col-span-4 h-full w-full"
               />
@@ -149,11 +154,13 @@ export function Sobre() {
               <div className="col-span-5 grid h-full grid-rows-2 gap-0">
                 <MosaicPhoto
                   item={SOBRE_MOSAIC_TOP.centerTop}
+                  loading="eager"
                   sizes="42vw"
                   className="h-full w-full"
                 />
                 <MosaicPhoto
                   item={SOBRE_MOSAIC_TOP.centerBottom}
+                  loading="eager"
                   sizes="42vw"
                   className="h-full w-full"
                 />
@@ -162,11 +169,13 @@ export function Sobre() {
               <div className="col-span-3 grid h-full grid-rows-2 gap-0">
                 <MosaicPhoto
                   item={SOBRE_MOSAIC_TOP.rightTop}
+                  loading="eager"
                   sizes="25vw"
                   className="h-full w-full"
                 />
                 <MosaicPhoto
                   item={SOBRE_MOSAIC_TOP.rightBottom}
+                  loading="eager"
                   sizes="25vw"
                   className="h-full w-full"
                 />
@@ -177,6 +186,7 @@ export function Sobre() {
             <div className="grid h-full w-screen shrink-0 grid-cols-12 gap-0 motion-reduce:h-[100svh] motion-reduce:w-full">
               <MosaicPhoto
                 item={SOBRE_MOSAIC_BOTTOM.featureLeft}
+                loading="eager"
                 sizes="50vw"
                 className="col-span-6 h-full w-full"
               />
@@ -186,6 +196,7 @@ export function Sobre() {
                   <MosaicPhoto
                     key={detailItem.id}
                     item={detailItem}
+                    loading="eager"
                     sizes="25vw"
                     className="h-full w-full"
                   />

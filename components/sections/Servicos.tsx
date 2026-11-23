@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import type { IconType } from "react-icons";
 import {
   FiArrowUpRight,
@@ -110,13 +110,13 @@ function ServiceCard({ service }: { service: ServiceItem }) {
             : "border-border-subtle"
         }`}
       >
-        <Image
+        <SkeletonImage
           src={service.image}
           alt={`Capa do serviço ${service.name}`}
           fill
           draggable={false}
           sizes="(max-width: 640px) 86vw, (max-width: 1024px) 45vw, 380px"
-          className="pointer-events-none object-cover object-center transition-transform duration-500 ease-[var(--ease-elevato)] group-hover:scale-105"
+          className="pointer-events-none object-cover object-center transition-[opacity,transform] duration-500 ease-[var(--ease-elevato)] group-hover:scale-105"
         />
         {/* Vinheta suave de contraste */}
         <div

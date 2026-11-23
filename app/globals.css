@@ -359,10 +359,12 @@ html.theme-switching *::after {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Foco acessível padrão Elevato */
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+/* Foco acessível padrão Elevato (em @layer base para permitir sobrescrita por utilitários focus-visible:outline-none) */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 }
 
 /* Utilitários Liquid Glass */
@@ -488,6 +490,43 @@ html.theme-switching *::after {
   }
 }
 
+@keyframes elevato-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-color: var(--bg-surface-alt);
+  background-image: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(138, 63, 252, 0.1) 42%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(138, 63, 252, 0.1) 58%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: elevato-shimmer 1.65s ease-in-out infinite;
+}
+
+.skeleton-shimmer-dark {
+  background-color: #14121d;
+  background-image: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(138, 63, 252, 0.16) 42%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(138, 63, 252, 0.16) 58%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: elevato-shimmer 1.65s ease-in-out infinite;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .liquid-glass,
   .liquid-glass-strong {
@@ -511,7 +550,9 @@ html.theme-switching *::after {
   .animate-elevato-float-delayed,
   .hero-type-char,
   .hero-type-word,
-  .contato-fade-up {
+  .contato-fade-up,
+  .skeleton-shimmer,
+  .skeleton-shimmer-dark {
     animation: none;
   }
 
