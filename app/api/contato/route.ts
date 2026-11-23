@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import nodemailer, { type Transporter } from "nodemailer";
 import type SMTPPool from "nodemailer/lib/smtp-pool";
 
-export const runtime = "nodejs";
-
 export interface ContatoPayload {
   nome: string;
   whatsapp: string;
