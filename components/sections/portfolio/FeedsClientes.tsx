@@ -387,17 +387,10 @@ export function FeedsClientes() {
         {/* Eixo horizontal de 1px com metadados editoriais nas laterais (lg+) */}
         <div className="absolute inset-0 mx-auto hidden max-w-[1240px] items-center justify-between px-16 lg:flex">
           <div className="flex w-[240px] flex-col items-start gap-2">
-            <span className="t-meta text-muted">
-              FEED // {String(activeIndex + 1).padStart(2, "0")} DE{" "}
-              {String(total).padStart(2, "0")}
-            </span>
             <span className="h-px w-full bg-gradient-to-r from-border-strong to-transparent" />
           </div>
 
           <div className="flex w-[240px] flex-col items-end gap-2">
-            <span className="t-meta text-brand dark:text-brand-lilac">
-              DIREÇÃO VISUAL &amp; CONTEÚDO
-            </span>
             <span className="h-px w-full bg-gradient-to-l from-border-strong to-transparent" />
           </div>
         </div>

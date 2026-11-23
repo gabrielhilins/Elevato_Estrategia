@@ -137,53 +137,6 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     ]
   },
   {
-    "id": "nicho-inteligencia-grafica",
-    "niche": "Gráfica",
-    "client": "Integra Inteligência Gráfica",
-    "summary": "Branding e apresentação de soluções de impressão, acabamentos nobres e grandes formatos.",
-    "accent": "#8B5CF6",
-    "surfaceTint": "#140F24",
-    "pieces": [
-      {
-        "id": "graf-c1",
-        "type": "Carrossel Soluções Gráficas",
-        "images": [
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (2) (1).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (2) (1).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (2) (1).webp"
-        ]
-      },
-      {
-        "id": "graf-c2",
-        "type": "Carrossel Grandes Formatos",
-        "images": [
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (3).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (3).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (3).webp"
-        ]
-      },
-      {
-        "id": "graf-c3",
-        "type": "Carrossel Impressão Premium",
-        "images": [
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (5).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (5).webp",
-          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03.jpg.webp"
-        ]
-      },
-      {
-        "id": "graf-e1",
-        "type": "Arte Institucional",
-        "image": "/img/portfolio/arte/Inteligência Gráfica/Estático/Não-é-apenas-impressão.webp"
-      },
-      {
-        "id": "graf-e2",
-        "type": "Arte Identidade & Cores",
-        "image": "/img/portfolio/arte/Inteligência Gráfica/Estático/Change_logo_to_green_question_2K_20261015093107.webp"
-      }
-    ]
-  },
-  {
     "id": "nicho-treinamento-canino",
     "niche": "Adestramento de Cães",
     "client": "Nikko's Way Dog Training (USA)",
@@ -263,81 +216,6 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
     ]
   },
   {
-    "id": "nicho-moveis",
-    "niche": "Móveis e Decoração",
-    "client": "Ampla Planejados",
-    "summary": "Móveis planejados sob medida, marcenaria de alto padrão e design de interiores refinado.",
-    "accent": "#EAB308",
-    "surfaceTint": "#1B170B",
-    "pieces": [
-      {
-        "id": "mov-c1",
-        "type": "Carrossel O Estilo que Você Admira",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_02.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_03.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_04.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_05.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_06.webp"
-        ]
-      },
-      {
-        "id": "mov-c2",
-        "type": "Carrossel Detalhes Cômoda",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda4.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda5.webp"
-        ]
-      },
-      {
-        "id": "mov-c3",
-        "type": "Carrossel Armário Cozinha",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha4.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha5.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha6.webp"
-        ]
-      },
-      {
-        "id": "mov-c4",
-        "type": "Carrossel Desejo e Solução",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução4.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução5.webp"
-        ]
-      },
-      {
-        "id": "mov-c5",
-        "type": "Carrossel Elegância Poltrona",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona4.webp"
-        ]
-      },
-      {
-        "id": "mov-c6",
-        "type": "Carrossel Achadinhos da Ampla",
-        "images": [
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla2.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla3.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla4.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla5.webp",
-          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla6.webp"
-        ]
-      }
-    ]
-  },
-  {
     "id": "nicho-oticas",
     "niche": "Ótica",
     "client": "Ótica Tendências",
@@ -400,6 +278,210 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         "id": "otica-e2",
         "type": "Arte Planos de Verão",
         "image": "/img/portfolio/arte/Óticas/Estático/Um óculos para cada plano de verão.webp"
+      }
+    ]
+  },
+  {
+    "id": "nicho-inteligencia-grafica",
+    "niche": "Gráfica",
+    "client": "Integra Inteligência Gráfica",
+    "summary": "Branding e apresentação de soluções de impressão, acabamentos nobres e grandes formatos.",
+    "accent": "#8B5CF6",
+    "surfaceTint": "#140F24",
+    "pieces": [
+      {
+        "id": "graf-c1",
+        "type": "Carrossel Soluções Gráficas",
+        "images": [
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (2) (1).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (2) (1).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (2) (1).webp"
+        ]
+      },
+      {
+        "id": "graf-c2",
+        "type": "Carrossel Grandes Formatos",
+        "images": [
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (3).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (3).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03 (3).webp"
+        ]
+      },
+      {
+        "id": "graf-c3",
+        "type": "Carrossel Impressão Premium",
+        "images": [
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_01 (5).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_02 (5).webp",
+          "/img/portfolio/arte/Inteligência Gráfica/Carrossel/Sem-Título-1_03.jpg.webp"
+        ]
+      },
+      {
+        "id": "graf-e1",
+        "type": "Arte Institucional",
+        "image": "/img/portfolio/arte/Inteligência Gráfica/Estático/Não-é-apenas-impressão.webp"
+      },
+      {
+        "id": "graf-e2",
+        "type": "Arte Identidade & Cores",
+        "image": "/img/portfolio/arte/Inteligência Gráfica/Estático/Change_logo_to_green_question_2K_20261015093107.webp"
+      }
+    ]
+  },
+  {
+    "id": "nicho-infusao",
+    "niche": "Clínica Médica",
+    "client": "SUI Centro de Infusão",
+    "summary": "Comunicação visual humanizada e acolhedora para clínica médica e centro de infusão de medicamentos.",
+    "accent": "#06B6D4",
+    "surfaceTint": "#0C181B",
+    "pieces": [
+      {
+        "id": "infusao-c1",
+        "type": "Carrossel O Que a SUI Oferece",
+        "images": [
+          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_2.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_3.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_4.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_5.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_6.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_7.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_8.webp"
+        ]
+      },
+      {
+        "id": "infusao-c2",
+        "type": "Carrossel Cuidado Personalizado",
+        "images": [
+          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_2.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_3.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_4.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_5.webp",
+          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_6.webp"
+        ]
+      },
+      {
+        "id": "infusao-e1",
+        "type": "Arte Porta de Entrada",
+        "image": "/img/portfolio/arte/Infusão/Estático/PORTA DE ENTRADA.webp"
+      },
+      {
+        "id": "infusao-e2",
+        "type": "Arte Posicionamento Clínico",
+        "image": "/img/portfolio/arte/Infusão/Estático/POSICIONAMENTO.webp"
+      }
+    ]
+  },
+  {
+    "id": "nicho-ecommerce",
+    "niche": "E-commerce",
+    "client": "Hábito Vida Suplementos",
+    "summary": "Comunicação visual para conversão digital, criativos de performance e banners para e-commerce.",
+    "accent": "#6366F1",
+    "surfaceTint": "#111122",
+    "pieces": [
+      {
+        "id": "ecom-c1",
+        "type": "Carrossel Cuidar de Você",
+        "images": [
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_01.webp",
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_02.webp",
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_03.webp",
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_04.webp",
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_05.webp",
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_06.webp",
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_07.webp",
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_08.webp",
+          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_09.webp"
+        ]
+      },
+      {
+        "id": "ecom-a1",
+        "type": "Anúncio Feed Performance",
+        "image": "/img/portfolio/arte/E-commerce/Artes para anúncios/Anúncio 1/Campanha 08_08 - Anúncio FEED.webp"
+      },
+      {
+        "id": "ecom-a2",
+        "type": "Anúncio Stories Performance",
+        "image": "/img/portfolio/arte/E-commerce/Artes para anúncios/Anúncio 1/Campanha 08_08 - Anúncio STORY.webp"
+      },
+      {
+        "id": "ecom-b1",
+        "type": "Banner Site Desktop",
+        "image": "/img/portfolio/arte/E-commerce/Banners Site/DESKTOP.webp"
+      },
+      {
+        "id": "ecom-b2",
+        "type": "Banner Site Mobile",
+        "image": "/img/portfolio/arte/E-commerce/Banners Site/MOBILE.webp"
+      },
+      {
+        "id": "ecom-b3",
+        "type": "Banner Site Promocional",
+        "image": "/img/portfolio/arte/E-commerce/Banners Site/BANNER.webp"
+      }
+    ]
+  },
+  {
+    "id": "nicho-corretora-imobiliaria",
+    "niche": "Corretora de Imóveis",
+    "client": "Corretora Prime Imóveis",
+    "summary": "Apresentações e carrosséis com arquitetura residencial de alto padrão em Vitória.",
+    "accent": "#059669",
+    "surfaceTint": "#0C1914",
+    "pieces": [
+      {
+        "id": "corretora-c1",
+        "type": "Carrossel Ap. Mata da Praia",
+        "images": [
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i1.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i2.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i3.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i4.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i5.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i6.webp"
+        ]
+      },
+      {
+        "id": "corretora-c2",
+        "type": "Carrossel Lançamentos Prime",
+        "images": [
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a1.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a2.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a3.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a4.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a5.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a6.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a7.webp"
+        ]
+      },
+      {
+        "id": "corretora-c3",
+        "type": "Carrossel Imóveis de Luxo",
+        "images": [
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b1.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b2.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b3.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b4.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b5.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b6.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b7.webp"
+        ]
+      },
+      {
+        "id": "corretora-c4",
+        "type": "Carrossel Oportunidades Selecionadas",
+        "images": [
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c1.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c2.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c3.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c4.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c5.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c6.webp",
+          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c7.webp"
+        ]
       }
     ]
   },
@@ -489,6 +571,81 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
           "/img/portfolio/arte/Nutrologia/Carrossel 6/MENOPAUSA-É-O-FIM_03.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 6/MENOPAUSA-É-O-FIM_04.webp",
           "/img/portfolio/arte/Nutrologia/Carrossel 6/MENOPAUSA-É-O-FIM_05.webp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nicho-moveis",
+    "niche": "Móveis e Decoração",
+    "client": "Ampla Planejados",
+    "summary": "Móveis planejados sob medida, marcenaria de alto padrão e design de interiores refinado.",
+    "accent": "#EAB308",
+    "surfaceTint": "#1B170B",
+    "pieces": [
+      {
+        "id": "mov-c1",
+        "type": "Carrossel O Estilo que Você Admira",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_02.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_03.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_04.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_05.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 1/o-estilo-que-voce-admira_06.webp"
+        ]
+      },
+      {
+        "id": "mov-c2",
+        "type": "Carrossel Detalhes Cômoda",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda4.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 2/Conheça os detalhes que fazem a diferença_ Comôda5.webp"
+        ]
+      },
+      {
+        "id": "mov-c3",
+        "type": "Carrossel Armário Cozinha",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha4.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha5.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 3/_Conheça os detalhes que fazem a diferença Armário Cozinha6.webp"
+        ]
+      },
+      {
+        "id": "mov-c4",
+        "type": "Carrossel Desejo e Solução",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução4.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 4/Desejo e solução5.webp"
+        ]
+      },
+      {
+        "id": "mov-c5",
+        "type": "Carrossel Elegância Poltrona",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 5/Elegância em cada detalhe_ Poltrona4.webp"
+        ]
+      },
+      {
+        "id": "mov-c6",
+        "type": "Carrossel Achadinhos da Ampla",
+        "images": [
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla2.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla3.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla4.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla5.webp",
+          "/img/portfolio/arte/Móveis/Carrossel 6/Achadinhos da Ampla6.webp"
         ]
       }
     ]
@@ -688,164 +845,6 @@ export const PORTFOLIO_NICHES: readonly PortfolioNicheCluster[] = [
         "id": "cons-e1",
         "type": "Arte Feed Estratégico",
         "image": "/img/portfolio/arte/Consórcio/Estático/FEED.webp"
-      }
-    ]
-  },
-  {
-    "id": "nicho-corretora-imobiliaria",
-    "niche": "Corretora de Imóveis",
-    "client": "Corretora Prime Imóveis",
-    "summary": "Apresentações e carrosséis com arquitetura residencial de alto padrão em Vitória.",
-    "accent": "#059669",
-    "surfaceTint": "#0C1914",
-    "pieces": [
-      {
-        "id": "corretora-c1",
-        "type": "Carrossel Ap. Mata da Praia",
-        "images": [
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i1.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i2.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i3.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i4.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i5.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel - Ap. Mata da Praia/i6.webp"
-        ]
-      },
-      {
-        "id": "corretora-c2",
-        "type": "Carrossel Lançamentos Prime",
-        "images": [
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a1.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a2.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a3.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a4.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a5.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a6.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/a7.webp"
-        ]
-      },
-      {
-        "id": "corretora-c3",
-        "type": "Carrossel Imóveis de Luxo",
-        "images": [
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b1.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b2.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b3.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b4.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b5.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b6.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b7.webp"
-        ]
-      },
-      {
-        "id": "corretora-c4",
-        "type": "Carrossel Oportunidades Selecionadas",
-        "images": [
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c1.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c2.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c3.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c4.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c5.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c6.webp",
-          "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c7.webp"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nicho-ecommerce",
-    "niche": "E-commerce",
-    "client": "Hábito Vida Suplementos",
-    "summary": "Comunicação visual para conversão digital, criativos de performance e banners para e-commerce.",
-    "accent": "#6366F1",
-    "surfaceTint": "#111122",
-    "pieces": [
-      {
-        "id": "ecom-c1",
-        "type": "Carrossel Cuidar de Você",
-        "images": [
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_01.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_02.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_03.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_04.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_05.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_06.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_07.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_08.webp",
-          "/img/portfolio/arte/E-commerce/Carrossel/08-vezes-que-você-escolheu-cuidar-de-você_09.webp"
-        ]
-      },
-      {
-        "id": "ecom-a1",
-        "type": "Anúncio Feed Performance",
-        "image": "/img/portfolio/arte/E-commerce/Artes para anúncios/Anúncio 1/Campanha 08_08 - Anúncio FEED.webp"
-      },
-      {
-        "id": "ecom-a2",
-        "type": "Anúncio Stories Performance",
-        "image": "/img/portfolio/arte/E-commerce/Artes para anúncios/Anúncio 1/Campanha 08_08 - Anúncio STORY.webp"
-      },
-      {
-        "id": "ecom-b1",
-        "type": "Banner Site Desktop",
-        "image": "/img/portfolio/arte/E-commerce/Banners Site/DESKTOP.webp"
-      },
-      {
-        "id": "ecom-b2",
-        "type": "Banner Site Mobile",
-        "image": "/img/portfolio/arte/E-commerce/Banners Site/MOBILE.webp"
-      },
-      {
-        "id": "ecom-b3",
-        "type": "Banner Site Promocional",
-        "image": "/img/portfolio/arte/E-commerce/Banners Site/BANNER.webp"
-      }
-    ]
-  },
-  {
-    "id": "nicho-infusao",
-    "niche": "Clínica Médica",
-    "client": "SUI Centro de Infusão",
-    "summary": "Comunicação visual humanizada e acolhedora para clínica médica e centro de infusão de medicamentos.",
-    "accent": "#06B6D4",
-    "surfaceTint": "#0C181B",
-    "pieces": [
-      {
-        "id": "infusao-c1",
-        "type": "Carrossel O Que a SUI Oferece",
-        "images": [
-          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_2.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_3.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_4.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_5.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_6.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_7.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O QUE A SUI OFERECE_8.webp"
-        ]
-      },
-      {
-        "id": "infusao-c2",
-        "type": "Carrossel Cuidado Personalizado",
-        "images": [
-          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_2.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_3.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_4.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_5.webp",
-          "/img/portfolio/arte/Infusão/Carrossel/O cuidado personalizado começa com uma pergunta_ o que você precisa_6.webp"
-        ]
-      },
-      {
-        "id": "infusao-e1",
-        "type": "Arte Porta de Entrada",
-        "image": "/img/portfolio/arte/Infusão/Estático/PORTA DE ENTRADA.webp"
-      },
-      {
-        "id": "infusao-e2",
-        "type": "Arte Posicionamento Clínico",
-        "image": "/img/portfolio/arte/Infusão/Estático/POSICIONAMENTO.webp"
       }
     ]
   },

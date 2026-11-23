@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
-import { FaHeart, FaInstagram, FaUserGroup } from "react-icons/fa6";
+import { FaInstagram } from "react-icons/fa6";
 
 interface InstagramBackdropCardProps {
   href: string;
@@ -124,36 +124,27 @@ export function CTA() {
           data-aos-duration="800"
           className="on-night surface-night-violet grain relative overflow-hidden rounded-[28px] border border-white/12 px-6 pt-14 pb-12 text-[#F7F7F5] shadow-[0_28px_76px_-24px_rgba(18,14,34,0.62)] sm:rounded-[36px] sm:px-12 sm:pt-20 sm:pb-16 lg:px-16 lg:pt-22 lg:pb-18 xl:px-20 xl:pt-24 xl:pb-20 dark:border-white/10 dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.82)]"
         >
-          {/* Filete especular superior em degradê da marca */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-gradient-to-r from-transparent via-brand-accent/70 to-transparent"
-          />
-
-          {/* Linhas ortogonais de 1px emoldurando o quadrante esquerdo do card */}
+          {/* Camada interna recortada: mantém bordas, grid e glows presos no tamanho original do card */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px] sm:rounded-[36px]"
           >
-            <span className="absolute inset-y-0 left-8 hidden w-px bg-white/10 lg:block xl:left-11" />
-            <span className="absolute inset-x-0 top-10 hidden h-px bg-gradient-to-r from-white/12 via-white/6 to-transparent lg:block" />
+            {/* Filete especular superior em degradê da marca */}
+            <span className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-gradient-to-r from-transparent via-brand-accent/70 to-transparent" />
+
+            {/* Linhas ortogonais de 1px emoldurando o quadrante esquerdo do card */}
+            <div className="pointer-events-none absolute inset-0 select-none overflow-hidden">
+              <span className="absolute inset-y-0 left-8 hidden w-px bg-white/10 lg:block xl:left-11" />
+              <span className="absolute inset-x-0 top-10 hidden h-px bg-gradient-to-r from-white/12 via-white/6 to-transparent lg:block" />
+            </div>
+
+            {/* Grid sutil de pontos com fade radial no fundo do card */}
+            <div className="dot-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_85%_80%_at_70%_50%,#000_25%,transparent_100%)]" />
+
+            {/* Halos atmosféricos concentrados atrás da ilustração dos fundadores */}
+            <div className="pointer-events-none absolute -right-12 top-1/2 h-[440px] w-[440px] -translate-y-1/2 rounded-full bg-brand/30 blur-[115px] sm:h-[560px] sm:w-[560px]" />
+            <div className="pointer-events-none absolute right-[16%] -bottom-24 h-[280px] w-[380px] rounded-full bg-brand-magenta/22 blur-[95px]" />
           </div>
-
-          {/* Grid sutil de pontos com fade radial no fundo do card */}
-          <div
-            aria-hidden="true"
-            className="dot-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_85%_80%_at_70%_50%,#000_25%,transparent_100%)]"
-          />
-
-          {/* Halos atmosféricos concentrados atrás da ilustração dos fundadores */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-12 top-1/2 h-[440px] w-[440px] -translate-y-1/2 rounded-full bg-brand/30 blur-[115px] sm:h-[560px] sm:w-[560px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-[16%] -bottom-24 h-[280px] w-[380px] rounded-full bg-brand-magenta/22 blur-[95px]"
-          />
 
           <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* ==================== COLUNA DE TEXTO E BOTÕES ==================== */}
@@ -214,13 +205,13 @@ export function CTA() {
               </div>
             </div>
 
-            {/* ==================== ILUSTRAÇÃO UNIFICADA: SETA OFICIAL + INSTAGRAMS + FUNDADORES ==================== */}
-            <div className="relative flex flex-col items-center justify-center pt-2 lg:col-span-7 lg:pt-0">
+            {/* ==================== ILUSTRAÇÃO UNIFICADA: SETA OFICIAL + INSTAGRAMS + FUNDADORES (COLADO NA BASE DO CARD) ==================== */}
+            <div className="relative -mb-12 flex flex-col items-center justify-end self-end pt-4 sm:-mb-16 lg:col-span-7 lg:-mb-18 lg:pt-0 xl:-mb-20">
               <div className="relative flex w-full max-w-[660px] flex-col items-center justify-end">
                 {/* CAMADA 1: Seta Oficial da Elevato (vetorial pura, fiel ao formato da marca) com opacidade atrás dos fundadores */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 -top-3 z-0 -translate-x-1/2 sm:-top-6"
+                  className="pointer-events-none absolute left-1/2 -top-2 z-0 -translate-x-1/2 sm:-top-4 lg:-top-6"
                 >
                   <svg
                     viewBox="0 0 351 323"
@@ -247,8 +238,8 @@ export function CTA() {
                   </svg>
                 </div>
 
-                {/* CAMADA 2: Telas do Instagram inclinadas nas laterais atrás dos ombros dos fundadores */}
-                <div className="pointer-events-none absolute inset-x-0 top-[8%] z-10 flex items-center justify-between px-0 sm:top-[10%] sm:px-2 lg:px-0">
+                {/* CAMADA 2: Telas do Instagram inclinadas e abertas simetricamente nas laterais para ficarem bem visíveis */}
+                <div className="pointer-events-none absolute inset-x-0 top-[6%] z-10 flex items-center justify-between px-0 sm:top-[8%] lg:top-[9%]">
                   <div
                     data-aos="fade-right"
                     data-aos-delay="180"
@@ -262,7 +253,7 @@ export function CTA() {
                         href="https://www.instagram.com/agenciaelevato/"
                         src="/img/instas/elevato.webp"
                         alt="Perfil do Instagram da Agência Elevato Estratégia"
-                        className="-ml-3 -rotate-[11deg] sm:ml-0 sm:-rotate-[12deg]"
+                        className="-ml-5 -rotate-[12deg] sm:-ml-6 sm:-rotate-[13deg] lg:-ml-8 xl:-ml-10"
                       />
                     </div>
                   </div>
@@ -280,45 +271,30 @@ export function CTA() {
                         href="https://www.instagram.com/pallomaspala/"
                         src="/img/instas/palloma.webp"
                         alt="Perfil do Instagram de Palloma Spala com 104 mil seguidores"
-                        className="-mr-3 rotate-[11deg] sm:mr-0 sm:rotate-[12deg]"
+                        className="-mr-5 rotate-[12deg] sm:-mr-6 sm:rotate-[13deg] lg:-mr-8 xl:-mr-10"
                       />
                     </div>
                   </div>
                 </div>
 
-                {/* CAMADA 3: Retrato recortado dos Fundadores em primeiro plano (2x Retina sem recompressão, melhor dimensionado no mobile) */}
+                {/* CAMADA 3: Retrato recortado dos Fundadores sobressaindo à frente e acima do card, sem aumentar a altura do card */}
                 <div
                   data-aos="zoom-in-up"
                   data-aos-delay="140"
                   data-aos-duration="850"
-                  className="pointer-events-none relative z-20 mt-8 w-[98%] max-w-[480px] sm:mt-8 sm:w-[86%] sm:max-w-[530px] lg:w-[88%] lg:max-w-[550px]"
+                  className="pointer-events-none relative z-20 w-[90%] max-w-[390px] sm:w-[80%] sm:max-w-[440px] lg:w-[84%] lg:max-w-[465px]"
                 >
-                  <div className="relative aspect-[848/570] w-full">
+                  <div className="relative aspect-[1100/1204] w-full">
                     <Image
                       src="/img/fundadores/fundadores-cutout.webp"
                       alt="Fundadores da Elevato Estratégia"
                       fill
                       unoptimized
                       priority={false}
-                      sizes="(max-width: 640px) 96vw, (max-width: 1024px) 530px, 550px"
-                      className="select-none object-contain object-bottom drop-shadow-[0_22px_48px_rgba(7,5,14,0.88)]"
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 440px, 465px"
+                      className="select-none object-contain object-bottom drop-shadow-[0_24px_48px_rgba(7,5,14,0.9)]"
                     />
                   </div>
-                </div>
-
-                {/* CAMADA 4: Badges flutuantes de engajamento social (inspirados na referência) */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-[10%] left-[2%] z-30 flex h-11 w-11 -rotate-[12deg] items-center justify-center rounded-2xl border border-white/15 bg-[#0B0914]/90 text-brand-lilac shadow-[0_14px_30px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-[14%] sm:left-[7%] sm:h-14 sm:w-14"
-                >
-                  <FaHeart className="h-5 w-5 text-[#B975FF] drop-shadow-[0_0_10px_rgba(185,117,255,0.6)] sm:h-6 sm:w-6" />
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-[12%] right-[2%] z-30 flex h-11 w-11 rotate-[12deg] items-center justify-center rounded-2xl border border-white/15 bg-[#0B0914]/90 text-brand-lilac shadow-[0_14px_30px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-[16%] sm:right-[7%] sm:h-14 sm:w-14"
-                >
-                  <FaUserGroup className="h-5 w-5 text-[#B975FF] drop-shadow-[0_0_10px_rgba(185,117,255,0.6)] sm:h-6 sm:w-6" />
                 </div>
               </div>
             </div>

@@ -29,6 +29,7 @@ interface VideoCardMediaProps {
   video: VideoWork;
   isActive: boolean;
   isVisible: boolean;
+  isMobileViewport: boolean;
   allLoaded: boolean;
   shouldMountVideo: boolean;
   shouldPlay: boolean;
@@ -38,6 +39,7 @@ function VideoCardMedia({
   video,
   isActive,
   isVisible,
+  isMobileViewport,
   allLoaded,
   shouldMountVideo,
   shouldPlay,
@@ -45,9 +47,12 @@ function VideoCardMedia({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVideoReady, setIsVideoReady] = useState(false);
 
+  const canMountCardVideo =
+    shouldMountVideo && (isMobileViewport ? isActive : isVisible);
+
   useEffect(() => {
     const el = videoRef.current;
-    if (!el || !isVisible || !shouldMountVideo) return;
+    if (!el || !canMountCardVideo) return;
 
     if (shouldPlay) {
       const playPromise = el.play();
@@ -59,7 +64,7 @@ function VideoCardMedia({
     } else {
       el.pause();
     }
-  }, [shouldPlay, isVisible, shouldMountVideo]);
+  }, [shouldPlay, canMountCardVideo]);
 
   // Realce sutil de contraste/brilho mantendo as cores originais dos vídeos
   const mediaToneClass = isActive
@@ -76,7 +81,7 @@ function VideoCardMedia({
         }`}
       />
 
-      {/* Camada de Mídia (Primeiro Frame + Vídeo em Loop Mudo após a entrada dos cards) */}
+      {/* Camada de Mídia (Capas WebP nas laterais + stream de vídeo exclusivo no card ativo central) */}
       <div
         className={`relative h-full w-full transition-opacity duration-500 ${
           allLoaded ? "opacity-100" : "opacity-0"
@@ -92,7 +97,7 @@ function VideoCardMedia({
           className={`pointer-events-none object-cover transition-[transform,filter] duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03] ${mediaToneClass}`}
         />
 
-        {isVisible && shouldMountVideo && (
+        {canMountCardVideo && (
           <video
             ref={videoRef}
             src={video.videoUrl}
@@ -103,6 +108,7 @@ function VideoCardMedia({
             playsInline
             preload={isActive ? "auto" : "metadata"}
             onLoadedData={() => setIsVideoReady(true)}
+            onCanPlay={() => setIsVideoReady(true)}
             onPlaying={() => setIsVideoReady(true)}
             className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-500 ease-[var(--ease-elevato)] group-hover:scale-[1.03] ${mediaToneClass} ${
               isVideoReady ? "opacity-100" : "opacity-0"
@@ -128,6 +134,8 @@ export function Videos() {
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
   const [isPageVisible, setIsPageVisible] = useState(true);
+  const [isSectionInView, setIsSectionInView] = useState(true);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
@@ -139,6 +147,7 @@ export function Videos() {
   const dragDeltaXRef = useRef(0);
   const hasPointerCaptureRef = useRef(false);
   const suppressNextClickRef = useRef(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
   const goNext = useCallback(() => {
@@ -155,6 +164,11 @@ export function Videos() {
     syncMotion();
     mediaQuery.addEventListener("change", syncMotion);
 
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const syncMobile = () => setIsMobileViewport(mobileQuery.matches);
+    syncMobile();
+    mobileQuery.addEventListener("change", syncMobile);
+
     const onVisibilityChange = () => {
       setIsPageVisible(document.visibilityState === "visible");
     };
@@ -162,6 +176,7 @@ export function Videos() {
 
     return () => {
       mediaQuery.removeEventListener("change", syncMotion);
+      mobileQuery.removeEventListener("change", syncMobile);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
@@ -194,12 +209,27 @@ export function Videos() {
   }, []);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsSectionInView(entry.isIntersecting);
+      },
+      { threshold: 0.05 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!isRevealed) return;
     if (prefersReducedMotion) {
       const id = window.requestAnimationFrame(() => setHasEntered(true));
       return () => window.cancelAnimationFrame(id);
     }
-    const timer = window.setTimeout(() => setHasEntered(true), 1050);
+    const timer = window.setTimeout(() => setHasEntered(true), 450);
     return () => window.clearTimeout(timer);
   }, [isRevealed, prefersReducedMotion]);
 
@@ -236,9 +266,10 @@ export function Videos() {
     };
   }, [total]);
 
-  // Troca automática do vídeo central a cada 5s (reinicia o timer após interação manual)
+  // Troca automática do vídeo central a cada 5s (pausa quando fora da viewport para economizar dados e CPU)
   const isAutoplayRunning =
     isRevealed &&
+    isSectionInView &&
     !isDragging &&
     modalIndex === null &&
     isPageVisible &&
@@ -263,8 +294,9 @@ export function Videos() {
     const delta = event.clientX - dragStartXRef.current;
     dragDeltaXRef.current = delta;
 
-    // Só ativa o modo arraste depois de mover mais de 10px, garantindo que cliques abram o modal sem interferência
-    if (Math.abs(delta) > 10) {
+    // Só ativa o modo arraste depois de mover além do limiar (maior para toque no mobile, evitando bloquear cliques)
+    const dragActivationThreshold = event.pointerType === "mouse" ? 10 : 24;
+    if (Math.abs(delta) > dragActivationThreshold) {
       if (!hasPointerCaptureRef.current) {
         hasPointerCaptureRef.current = true;
         suppressNextClickRef.current = true;
@@ -322,10 +354,16 @@ export function Videos() {
     "h-[354px] w-[199px] sm:h-[404px] sm:w-[227px] lg:h-[434px] lg:w-[244px] xl:h-[452px] xl:w-[254px]";
 
   const shouldPlayCarouselVideos =
-    isRevealed && allLoaded && modalIndex === null && isPageVisible && !prefersReducedMotion;
+    isRevealed &&
+    isSectionInView &&
+    allLoaded &&
+    modalIndex === null &&
+    isPageVisible &&
+    !prefersReducedMotion;
 
   return (
     <section
+      ref={sectionRef}
       id="videos"
       aria-label="Vídeos em destaque"
       aria-roledescription="carousel"
@@ -448,7 +486,7 @@ export function Videos() {
                   type="button"
                   onClick={() => handleCardClick(index)}
                   aria-label="Reproduzir vídeo"
-                  className={`group relative cursor-pointer overflow-hidden rounded-[22px] border bg-[#111116] text-left focus-visible:outline-2 focus-visible:outline-offset-4 ${aspectDimensions} ${
+                  className={`group relative cursor-pointer touch-manipulation overflow-hidden rounded-[22px] border bg-[#111116] text-left focus-visible:outline-2 focus-visible:outline-offset-4 ${aspectDimensions} ${
                     isActive
                       ? "border-white/45 shadow-[0_24px_54px_-16px_rgba(8,8,10,0.55),0_0_40px_-10px_rgba(108,43,255,0.45)] ring-1 ring-white/35 dark:ring-[#D9C7FF]/25"
                       : "border-white/20 shadow-[0_18px_38px_-14px_rgba(8,8,10,0.38)] hover:border-brand-accent/60 dark:border-white/10"
@@ -458,6 +496,7 @@ export function Videos() {
                     video={video}
                     isActive={isActive}
                     isVisible={isVisible}
+                    isMobileViewport={isMobileViewport}
                     allLoaded={allLoaded}
                     shouldMountVideo={hasEntered}
                     shouldPlay={shouldPlayCarouselVideos}

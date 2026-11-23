@@ -318,7 +318,7 @@ export function Hero() {
               href="#contato"
               className="group relative inline-flex min-h-[46px] items-center justify-center gap-3 overflow-hidden rounded-full border border-[#8A3FFC]/35 bg-[linear-gradient(125deg,#1B0B33_0%,#2E1055_38%,#4C2F85_74%,#6C2BFF_100%)] py-2 pl-6 pr-2.5 text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-white shadow-[0_14px_34px_-8px_rgba(46,16,85,0.62),0_0_24px_-6px_rgba(108,43,255,0.45)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:border-[#C526FF]/50 hover:shadow-[0_18px_42px_-8px_rgba(76,47,133,0.75),0_0_30px_-4px_rgba(138,63,252,0.55)] active:scale-[0.98] sm:min-h-[48px] sm:pl-7 sm:pr-3 sm:text-[15.5px]"
             >
-              <span>Entre em contato</span>
+              <span>Quero subir de nível</span>
               <span
                 aria-hidden="true"
                 className="relative grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-[#5B1EE6] shadow-sm sm:h-[30px] sm:w-[30px]"

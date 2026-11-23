@@ -36,6 +36,25 @@ const DESKTOP_ITEMS_PER_PAGE = 6;
 const MOBILE_ITEMS_PER_PAGE = 4;
 const SWIPE_THRESHOLD_PX = 35;
 
+/** Slides visualmente idênticos ou repetidos entre carrosséis do mesmo nicho — mantidos no lightbox, mas ignorados na capa 3×3 do card. */
+const EXCLUDED_DUPLICATE_GRID_TILES = new Set<string>([
+  "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 C.webp",
+  "/img/portfolio/arte/Transportadora/Carrossel 2/18-11 D.webp",
+  "/img/portfolio/arte/USA - Treinamento Canino/Carrossel 4/[CARROSSEL]-Vacation-coming-up-Nikko_s-Way_06.webp",
+  "/img/portfolio/arte/Corretora Imobiliária/Carrossel/b6.webp",
+  "/img/portfolio/arte/Corretora Imobiliária/Carrossel/c4.webp",
+  "/img/portfolio/arte/Segurança/Carrossel 4/24-11- F.webp",
+  "/img/portfolio/arte/Segurança/Carrossel 4/24-11 -D.webp",
+  "/img/portfolio/arte/Tecnologia/Carrossel 4/23-11 - B-100.webp",
+  "/img/portfolio/arte/Imobiliária/Carrossel/Slide 7(1).webp",
+  "/img/portfolio/arte/Imobiliária/Artes 01/Carrossel/a07.webp",
+  "/img/portfolio/arte/Imobiliária/Carrossel/Slide 9.webp",
+  "/img/portfolio/arte/E-commerce/Artes para anúncios/Anúncio 1/Campanha 08_08 - Anúncio STORY.webp",
+  "/img/portfolio/arte/E-commerce/Banners Site/DESKTOP.webp",
+  "/img/portfolio/arte/E-commerce/Banners Site/MOBILE.webp",
+  "/img/portfolio/arte/E-commerce/Banners Site/BANNER.webp",
+]);
+
 interface CollageTile {
   src: string;
   pieceIndex: number;
@@ -84,7 +103,13 @@ function getCollageTiles(niche: PortfolioNicheCluster): CollageTile[] {
       if (!src) continue;
 
       const norm = normalizeSrc(src);
-      if (seenSrc.has(src) || seenNorm.has(norm)) continue;
+      if (
+        EXCLUDED_DUPLICATE_GRID_TILES.has(src) ||
+        seenSrc.has(src) ||
+        seenNorm.has(norm)
+      ) {
+        continue;
+      }
 
       seenSrc.add(src);
       seenNorm.add(norm);
@@ -112,7 +137,13 @@ function getCollageTiles(niche: PortfolioNicheCluster): CollageTile[] {
         slideIdx++
       ) {
         const src = list[slideIdx];
-        if (!src || seenSrc.has(src)) continue;
+        if (
+          !src ||
+          EXCLUDED_DUPLICATE_GRID_TILES.has(src) ||
+          seenSrc.has(src)
+        ) {
+          continue;
+        }
         seenSrc.add(src);
         tiles.push({
           src,
@@ -622,43 +653,39 @@ export function PortfolioDesign() {
             {PORTFOLIO_DESIGN_CONTENT.subtitle}
           </p>
 
-          {/* Seletor Radio Button limpo e editorial (Artes | Identidade visual | Audiovisual) */}
-          <fieldset
-            data-aos="zoom-in"
-            data-aos-delay="120"
-            className="mt-8 w-full max-w-[460px] sm:mt-10"
+          {/* Seletor de categoria acessível (role="radiogroup" + buttons nativos para toque instantâneo no mobile) */}
+          <div
+            role="radiogroup"
+            aria-labelledby={`portfolio-category-legend-${radioGroupId}`}
+            className="mt-8 w-full max-w-[480px] sm:mt-10"
           >
-            <legend className="sr-only">
+            <span id={`portfolio-category-legend-${radioGroupId}`} className="sr-only">
               Escolher categoria do portfólio de design
-            </legend>
+            </span>
 
-            <div className="relative flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-border-subtle bg-surface-alt/70 p-1 sm:rounded-full">
+            <div className="relative grid grid-cols-3 items-stretch gap-1 rounded-2xl border border-border-subtle bg-surface-alt/70 p-1 sm:rounded-full">
               {PORTFOLIO_DESIGN_CONTENT.tabs.map((tab) => {
                 const isChecked = selectedCategory === tab.id;
 
                 return (
-                  <label
+                  <button
                     key={tab.id}
-                    className={`relative z-10 flex min-h-[38px] flex-1 cursor-pointer items-center justify-center rounded-xl px-3.5 py-1.5 text-center text-[0.78rem] font-semibold tracking-[-0.01em] transition-all duration-200 select-none sm:rounded-full sm:text-[0.84rem] ${
+                    type="button"
+                    role="radio"
+                    aria-checked={isChecked}
+                    onClick={() => setSelectedCategory(tab.id)}
+                    className={`relative z-10 flex min-h-[44px] cursor-pointer touch-manipulation items-center justify-center rounded-xl px-2 py-2 text-center text-[0.75rem] font-semibold leading-tight tracking-[-0.01em] transition-all duration-200 select-none sm:rounded-full sm:px-4 sm:text-[0.84rem] ${
                       isChecked
                         ? "bg-brand text-on-brand shadow-sm dark:bg-brand"
                         : "text-secondary hover:text-primary"
                     }`}
                   >
-                    <input
-                      type="radio"
-                      name={`portfolio-design-category-${radioGroupId}`}
-                      value={tab.id}
-                      checked={isChecked}
-                      onChange={() => setSelectedCategory(tab.id)}
-                      className="peer sr-only"
-                    />
-                    <span className="whitespace-normal sm:whitespace-nowrap">{tab.label}</span>
-                  </label>
+                    <span>{tab.label}</span>
+                  </button>
                 );
               })}
             </div>
-          </fieldset>
+          </div>
         </header>
 
         {/* ==================== GRADE MINIMALISTA: COLAGEM 3×3 POR NICHO (SEM CARD) ==================== */}
@@ -922,10 +949,14 @@ export function PortfolioDesign() {
                   <button
                     type="button"
                     onClick={() => setActiveVideoIndex(index)}
-                    onMouseEnter={() => setHoveredVideoId(video.id)}
-                    onMouseLeave={() => setHoveredVideoId(null)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setHoveredVideoId(video.id);
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === "mouse") setHoveredVideoId(null);
+                    }}
                     aria-label={`Reproduzir ${video.title} em tela cheia`}
-                    className="group relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-[22px] border-0 bg-[#111116] text-left shadow-[0_14px_34px_-14px_rgba(8,8,10,0.28)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-1 hover:shadow-[0_22px_44px_-14px_rgba(108,43,255,0.32)] focus-visible:outline-2 focus-visible:outline-offset-4"
+                    className="group relative aspect-[16/9] w-full cursor-pointer touch-manipulation overflow-hidden rounded-[22px] border-0 bg-[#111116] text-left shadow-[0_14px_34px_-14px_rgba(8,8,10,0.28)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-1 hover:shadow-[0_22px_44px_-14px_rgba(108,43,255,0.32)] focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
                     <Image
                       src={video.poster}

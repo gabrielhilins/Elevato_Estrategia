@@ -22,6 +22,7 @@ function ModalVideoPlayer({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isBuffering, setIsBuffering] = useState(true);
+  const [hasError, setHasError] = useState(false);
 
   // Pausa o áudio/vídeo imediatamente ao iniciar a animação de saída
   useEffect(() => {
@@ -32,7 +33,7 @@ function ModalVideoPlayer({
 
   return (
     <div className="relative h-full w-full bg-black">
-      {isBuffering && (
+      {isBuffering && !hasError && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/35 backdrop-blur-[2px]"
@@ -41,19 +42,32 @@ function ModalVideoPlayer({
         </div>
       )}
 
-      <video
-        ref={videoRef}
-        src={video.videoUrl}
-        poster={video.poster}
-        controls
-        autoPlay
-        playsInline
-        preload="auto"
-        onCanPlay={() => setIsBuffering(false)}
-        onPlaying={() => setIsBuffering(false)}
-        onWaiting={() => setIsBuffering(true)}
-        className="h-full w-full bg-black object-contain"
-      />
+      {hasError ? (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center text-white/80">
+          <p className="font-sans text-sm font-medium">
+            Não foi possível reproduzir este vídeo no navegador atual.
+          </p>
+        </div>
+      ) : (
+        <video
+          ref={videoRef}
+          src={video.videoUrl}
+          poster={video.poster}
+          controls
+          autoPlay
+          playsInline
+          preload="auto"
+          onLoadedData={() => setIsBuffering(false)}
+          onCanPlay={() => setIsBuffering(false)}
+          onPlaying={() => setIsBuffering(false)}
+          onWaiting={() => setIsBuffering(true)}
+          onError={() => {
+            setIsBuffering(false);
+            setHasError(true);
+          }}
+          className="h-full w-full bg-black object-contain"
+        />
+      )}
     </div>
   );
 }
