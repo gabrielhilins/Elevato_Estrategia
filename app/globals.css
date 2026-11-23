@@ -220,6 +220,45 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Scrollbar personalizada Elevato (Light #F7F7F5 / Dark #08080A + degradê oficial da marca) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c526ff 0%, #8a3ffc 48%, #6c2bff 100%);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-canvas);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #d147ff 0%, #9b59ff 48%, #7c3fff 100%);
+  border: 1.5px solid var(--bg-canvas);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #b81df0 0%, #7d32f5 48%, #581ee6 100%);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg-canvas);
+}
+
+/* Fallback exclusivo para navegadores sem suporte a ::-webkit-scrollbar (ex.: Firefox) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #8a3ffc var(--bg-canvas);
+  }
+}
+
 html.lenis-smooth {
   scroll-behavior: auto !important;
 }
@@ -408,6 +447,11 @@ html.theme-switching *::after {
   animation: elevato-float 6.5s ease-in-out 1.4s infinite;
 }
 
+/* Preloader Elevato: marcação reduzida para acessibilidade */
+.animate-elevato-loader-pulse {
+  will-change: opacity;
+}
+
 /* Entrada fluida do Hero (digitação contínua pós-hidratação, sem layout shift e sem conflito pai/filho) */
 @keyframes hero-type-char {
   from {
@@ -439,6 +483,23 @@ html.theme-switching *::after {
   animation: hero-type-word 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes hero-type-clip {
+  from {
+    clip-path: inset(-15% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-15% -2% -20% 0);
+  }
+}
+
+.hero-type-clip {
+  clip-path: inset(-15% 100% -20% 0);
+  animation-name: hero-type-clip;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  will-change: clip-path;
+}
+
 /* Entrada suave da página /contato */
 @keyframes contato-fade-up {
   from {
@@ -453,6 +514,34 @@ html.theme-switching *::after {
 
 .contato-fade-up {
   animation: contato-fade-up 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-backdrop-in {
+  animation: modal-backdrop-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modal-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-card-in {
+  animation: modal-card-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Distâncias responsivas do Coverflow 3D (híbrido 9:16 e 16:9) */
@@ -548,9 +637,13 @@ html.theme-switching *::after {
 
   .animate-elevato-float,
   .animate-elevato-float-delayed,
+  .animate-elevato-loader-pulse,
   .hero-type-char,
   .hero-type-word,
+  .hero-type-clip,
   .contato-fade-up,
+  .modal-backdrop-in,
+  .modal-card-in,
   .skeleton-shimmer,
   .skeleton-shimmer-dark {
     animation: none;
@@ -558,8 +651,12 @@ html.theme-switching *::after {
 
   .hero-type-char,
   .hero-type-word,
-  .contato-fade-up {
+  .hero-type-clip,
+  .contato-fade-up,
+  .modal-backdrop-in,
+  .modal-card-in {
     opacity: 1;
     transform: none;
+    clip-path: none;
   }
 }

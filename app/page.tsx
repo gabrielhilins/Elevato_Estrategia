@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
+import { Preloader } from "@/components/ui/Preloader";
 import { Hero } from "@/components/sections/Hero";
 import { Videos } from "@/components/sections/Videos";
 import { Servicos } from "@/components/sections/Servicos";
@@ -14,6 +15,7 @@ import { Footer } from "@/components/layout/Footer";
 export default function Home() {
   return (
     <>
+      <Preloader />
       <Navbar />
       <main className="flex-1">
         <Hero />

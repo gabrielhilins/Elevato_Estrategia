@@ -66,7 +66,7 @@ export function NavbarSecundario({
           >
             {isContatoRoute ? (
               <Image
-                src="/img/marca/setinha branca.png"
+                src="/img/marca/setinha branca.svg"
                 alt="Elevato Estratégia"
                 width={44}
                 height={44}

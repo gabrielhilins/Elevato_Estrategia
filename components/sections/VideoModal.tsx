@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useModalScrollLock } from "@/components/scroll/useModalScrollLock";
 import type { VideoWork } from "@/data/videos";
 
 const MODAL_TRANSITION_MS = 320;
@@ -79,18 +80,26 @@ export function VideoModal({
   onSelectIndex,
 }: VideoModalProps) {
   const isOpen = activeIndex !== null;
+  const [prevActiveIndex, setPrevActiveIndex] = useState<number | null>(activeIndex);
   const [displayIndex, setDisplayIndex] = useState<number>(activeIndex ?? 0);
   const [isRendered, setIsRendered] = useState(isOpen);
   const [isVisible, setIsVisible] = useState(false);
 
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-
-  // Sincroniza montagem, entrada suave (rAF duplo) e saída suave (timeout)
-  useEffect(() => {
+  if (activeIndex !== prevActiveIndex) {
+    setPrevActiveIndex(activeIndex);
     if (activeIndex !== null) {
       setDisplayIndex(activeIndex);
       setIsRendered(true);
+    } else {
+      setIsVisible(false);
+    }
+  }
 
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Sincroniza entrada suave (rAF duplo) e saída suave (timeout)
+  useEffect(() => {
+    if (activeIndex !== null) {
       let raf2 = 0;
       const raf1 = window.requestAnimationFrame(() => {
         raf2 = window.requestAnimationFrame(() => {
@@ -102,15 +111,15 @@ export function VideoModal({
         window.cancelAnimationFrame(raf1);
         window.cancelAnimationFrame(raf2);
       };
-    } else {
-      setIsVisible(false);
-      const timer = window.setTimeout(() => {
-        setIsRendered(false);
-      }, MODAL_TRANSITION_MS);
-
-      return () => window.clearTimeout(timer);
     }
-  }, [activeIndex]);
+
+    if (!isRendered) return;
+    const timer = window.setTimeout(() => {
+      setIsRendered(false);
+    }, MODAL_TRANSITION_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, isRendered]);
 
   const handlePrev = useCallback(() => {
     if (activeIndex === null) return;
@@ -122,35 +131,12 @@ export function VideoModal({
     onSelectIndex((activeIndex + 1) % videos.length);
   }, [activeIndex, videos.length, onSelectIndex]);
 
-  // Trava o scroll da página inteira enquanto o modal está montado
+  // Trava o scroll da página inteira (inclusive Lenis) enquanto o modal está montado
+  useModalScrollLock(isRendered);
+
   useEffect(() => {
     if (!isRendered) return;
-
-    const html = document.documentElement;
-    const body = document.body;
-    const scrollbarWidth = window.innerWidth - html.clientWidth;
-
-    const prevHtmlOverflow = html.style.overflow;
-    const prevBodyOverflow = body.style.overflow;
-    const prevBodyPaddingRight = body.style.paddingRight;
-    const prevHtmlOverscroll = html.style.overscrollBehavior;
-
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
-    html.style.overscrollBehavior = "none";
-
-    if (scrollbarWidth > 0) {
-      body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-
     closeButtonRef.current?.focus({ preventScroll: true });
-
-    return () => {
-      html.style.overflow = prevHtmlOverflow;
-      body.style.overflow = prevBodyOverflow;
-      body.style.paddingRight = prevBodyPaddingRight;
-      html.style.overscrollBehavior = prevHtmlOverscroll;
-    };
   }, [isRendered]);
 
   // Atalhos de teclado: ESC fecha, setas navegam

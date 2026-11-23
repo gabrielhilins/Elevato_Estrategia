@@ -32,7 +32,7 @@ export default function ContatoPage() {
           className="group inline-flex items-center py-1 transition-transform duration-300 hover:scale-105"
         >
           <Image
-            src="/img/marca/setinha branca.png"
+            src="/img/marca/setinha branca.svg"
             alt="Elevato Estratégia"
             width={58}
             height={58}

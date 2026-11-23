@@ -216,7 +216,7 @@ export function CTA() {
                   {/* Brilho radial suave em CSS puro substituindo drop-shadow */}
                   <div className="pointer-events-none absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(138,63,252,0.28)_0%,rgba(197,38,255,0.08)_45%,transparent_72%)]" />
                   <Image
-                    src="/img/marca/setinha branca.png"
+                    src="/img/marca/setinha branca.svg"
                     alt=""
                     width={370}
                     height={340}

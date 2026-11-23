@@ -68,6 +68,28 @@ function ThemeToggleButton({ compact = false }: { compact?: boolean }) {
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState<string>("");
+  const [isRevealed, setIsRevealed] = useState(false);
+
+  useEffect(() => {
+    const reveal = () => setIsRevealed(true);
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      (window as Window & { __elevatoPreloaderDone?: boolean })
+        .__elevatoPreloaderDone
+    ) {
+      const id = window.requestAnimationFrame(reveal);
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    window.addEventListener("elevato:preloader-reveal", reveal, { once: true });
+    const fallbackTimer = window.setTimeout(reveal, 16500);
+
+    return () => {
+      window.removeEventListener("elevato:preloader-reveal", reveal);
+      window.clearTimeout(fallbackTimer);
+    };
+  }, []);
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -123,8 +145,12 @@ export function Navbar() {
     <>
       <header
         aria-label="Navegação principal"
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[var(--ease-elevato)] ${
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isScrolled ? "px-3 pt-3 sm:px-6 lg:px-8" : "px-3 pt-3 sm:px-6 lg:px-8 lg:pt-4"
+        } ${
+          isRevealed
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-3 opacity-0"
         }`}
       >
         <nav

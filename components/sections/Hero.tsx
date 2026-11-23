@@ -113,12 +113,15 @@ export function Hero() {
     }
 
     let cancelled = false;
+    let choreographyStarted = false;
     let startRaf = 0;
     let actionsTimer = 0;
     let videosTimer = 0;
 
     const startChoreography = () => {
-      if (cancelled) return;
+      if (cancelled || choreographyStarted) return;
+      choreographyStarted = true;
+
       startRaf = window.requestAnimationFrame(() => {
         if (cancelled) return;
         setIsReady(true);
@@ -134,16 +137,43 @@ export function Hero() {
       });
     };
 
-    // Aguarda a fonte Manrope (teto de 120ms) para iniciar todas as animações no mesmo relógio sem FOUT/glitch
+    // Aguarda a fonte Manrope (teto de 120ms) + o sinal de abertura do Preloader para iniciar todas as animações no mesmo relógio
     const fontsReady =
       typeof document !== "undefined" && "fonts" in document
         ? document.fonts.ready.catch(() => undefined)
         : Promise.resolve();
-    const maxWait = new Promise<void>((resolve) => {
+    const maxFontWait = new Promise<void>((resolve) => {
       window.setTimeout(resolve, 120);
     });
 
-    Promise.race([fontsReady, maxWait]).then(startChoreography);
+    const preloaderReady = new Promise<void>((resolve) => {
+      if (
+        (window as Window & { __elevatoPreloaderDone?: boolean })
+          .__elevatoPreloaderDone
+      ) {
+        resolve();
+        return;
+      }
+
+      const onPreloaderReveal = () => {
+        window.removeEventListener("elevato:preloader-reveal", onPreloaderReveal);
+        resolve();
+      };
+
+      window.addEventListener("elevato:preloader-reveal", onPreloaderReveal, {
+        once: true,
+      });
+
+      // Fallback de segurança caso o Hero seja montado isoladamente
+      window.setTimeout(() => {
+        window.removeEventListener("elevato:preloader-reveal", onPreloaderReveal);
+        resolve();
+      }, 16500);
+    });
+
+    Promise.all([Promise.race([fontsReady, maxFontWait]), preloaderReady]).then(
+      startChoreography,
+    );
 
     let scrollRafId = 0;
     const onScroll = () => {
@@ -233,10 +263,14 @@ export function Hero() {
               reducedMotion
                 ? "inline-block"
                 : isReady
-                  ? "hero-type-word inline-block"
+                  ? "hero-type-clip inline-block"
                   : "inline-block opacity-0"
             }
-            style={!reducedMotion && isReady ? { animationDelay: "145ms" } : undefined}
+            style={
+              !reducedMotion && isReady
+                ? { animationDelay: "120ms", animationDuration: "390ms" }
+                : undefined
+            }
           >
             <GradientText
               colors={["#C526FF", "#8A3FFC", "#6C2BFF", "#C526FF"]}
@@ -253,10 +287,14 @@ export function Hero() {
               reducedMotion
                 ? "inline-block"
                 : isReady
-                  ? "hero-type-word inline-block"
+                  ? "hero-type-clip inline-block"
                   : "inline-block opacity-0"
             }
-            style={!reducedMotion && isReady ? { animationDelay: "430ms" } : undefined}
+            style={
+              !reducedMotion && isReady
+                ? { animationDelay: "530ms", animationDuration: "280ms" }
+                : undefined
+            }
           >
             <GradientText
               colors={["#C526FF", "#8A3FFC", "#6C2BFF", "#C526FF"]}
@@ -272,7 +310,7 @@ export function Hero() {
           <span className="hidden sm:inline"> </span>
           <SmoothTypedText
             text="começa aqui."
-            startDelayMs={720}
+            startDelayMs={830}
             stepMs={52}
             active={isReady}
             instant={reducedMotion}
@@ -284,8 +322,8 @@ export function Hero() {
           <p className="relative mt-3 font-display text-[0.9375rem] font-medium leading-[1.35] tracking-[-0.015em] text-primary/90 sm:mt-4 sm:text-[1.25rem] md:text-[1.35rem] lg:text-[1.5rem]">
             <SmoothTypedText
               text="Marketing, posicionamento e performance."
-              startDelayMs={1340}
-              stepMs={22}
+              startDelayMs={1460}
+              stepMs={20}
               active={isReady}
               instant={reducedMotion}
             />
@@ -297,8 +335,8 @@ export function Hero() {
           <p className="relative mt-2 max-w-[270px] font-sans text-[0.75rem] leading-[1.55] text-secondary sm:mt-2.5 sm:max-w-[540px] sm:text-[0.8125rem] md:max-w-[660px] md:text-[0.875rem] lg:max-w-none lg:whitespace-nowrap lg:text-[0.9375rem]">
             <SmoothTypedText
               text="Referência em produção de conteúdo para as redes sociais de empresas de diversos segmentos."
-              startDelayMs={2160}
-              stepMs={8}
+              startDelayMs={2280}
+              stepMs={7}
               active={isReady}
               instant={reducedMotion}
             />

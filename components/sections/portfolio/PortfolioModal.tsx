@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
+import { useModalScrollLock } from "@/components/scroll/useModalScrollLock";
 import type { BrandIdentityProject, PortfolioNicheCluster } from "@/data/portfolio";
 import { ArtVisual, BrandApplicationVisual } from "./PortfolioArtworkPreview";
 
@@ -149,33 +150,11 @@ export function PortfolioModal({
     }
   }, [state, niches, brands, onChangeState]);
 
+  useModalScrollLock(isRendered);
+
   useEffect(() => {
     if (!isRendered) return;
-
-    const html = document.documentElement;
-    const body = document.body;
-    const scrollbarWidth = window.innerWidth - html.clientWidth;
-
-    const prevHtmlOverflow = html.style.overflow;
-    const prevBodyOverflow = body.style.overflow;
-    const prevBodyPaddingRight = body.style.paddingRight;
-    const prevHtmlOverscroll = html.style.overscrollBehavior;
-
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
-    html.style.overscrollBehavior = "none";
-    if (scrollbarWidth > 0) {
-      body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-
     closeButtonRef.current?.focus({ preventScroll: true });
-
-    return () => {
-      html.style.overflow = prevHtmlOverflow;
-      body.style.overflow = prevBodyOverflow;
-      body.style.paddingRight = prevBodyPaddingRight;
-      html.style.overscrollBehavior = prevHtmlOverscroll;
-    };
   }, [isRendered]);
 
   useEffect(() => {

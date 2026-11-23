@@ -1,113 +1,94 @@
 export type FlagCode = "br" | "us" | "pt" | "es" | "rj" | "mg";
 
-export type DestinationId = "es" | "rj" | "bh" | "us" | "pt";
+export type TerritoryId = "es" | "rj" | "mg" | "us" | "pt";
 
+export type MarkerId = "es" | "rj" | "mg" | "us" | "pt";
+
+/** Território preenchido em destaque no globo (estados do Brasil ou países) */
 export interface HighlightedTerritory {
-  id: DestinationId;
-  name: string;
-  flag: FlagCode;
+  id: TerritoryId;
   kind: "state" | "country";
-  /** Código IBGE UF (para estados do Brasil) ou ISO numérico (para países no world-atlas) */
+  /** Código IBGE UF (estados do Brasil) ou ISO numérico (países no world-atlas) */
   geoCode: string;
-  /** Coordenada geográfica [lng, lat] exata do ponto destacado */
-  center: [number, number];
-  /** Offset do rótulo relativo ao ponto [dx, dy] em px base (referência 500px) para evitar sobreposição */
-  labelOffset: [number, number];
-  /** Rotação alvo [lambda, phi] e zoom ideal ao focar individualmente */
-  focusRotation: [number, number];
-  focusZoom: number;
-  /** Cor de preenchimento nas paletas Light e Dark da Elevato */
   fillLight: string;
   fillDark: string;
-  hoverLight: string;
-  hoverDark: string;
-  pulseDelay: number;
+}
+
+/** Marcador fixo (sempre visível de cara) com rótulo legível sobre o globo */
+export interface GlobeMarker {
+  id: MarkerId;
+  name: string;
+  detail?: string;
+  /** Coordenada geográfica [lng, lat] do ponto */
+  center: [number, number];
+  /** Posição do rótulo em relação ao ponto (estados vizinhos usam lados diferentes para não sobrepor) */
+  placement: "top" | "bottom" | "left" | "right";
+  /** Rotação [lambda, phi] e zoom ao tocar no rótulo */
+  focusRotation: [number, number];
+  focusZoom: number;
 }
 
 export const ONDE_CHEGAMOS_CONTENT = {
   title: "Onde chegamos",
-  exploreHint: "Arraste para explorar ou toque em um destino",
+  subtitle: "Do Espírito Santo para o Mundo",
+  exploreHint: "Arraste para girar • use + / − para aproximar",
 } as const;
 
-export const HIGHLIGHTED_TERRITORIES: readonly HighlightedTerritory[] = [
+/** Vista inicial: Brasil, Estados Unidos e Portugal visíveis ao mesmo tempo, sem esperar animação */
+export const GLOBE_INITIAL_VIEW = {
+  rotation: [52, -12] as [number, number],
+  zoom: 1.08,
+};
+
+export const GLOBE_ZOOM_LIMITS = { min: 0.9, max: 6 } as const;
+
+export const GLOBE_MARKERS: readonly GlobeMarker[] = [
   {
     id: "es",
     name: "Espírito Santo",
-    flag: "es",
-    kind: "state",
-    geoCode: "32",
     center: [-40.31, -20.15],
-    labelOffset: [86, -54],
-    focusRotation: [41.5, 20.4],
-    focusZoom: 3.0,
-    fillLight: "#C526FF",
-    fillDark: "#D04BFF",
-    hoverLight: "#D24AFF",
-    hoverDark: "#E280FF",
-    pulseDelay: 0,
+    placement: "right",
+    focusRotation: [41.8, 20.6],
+    focusZoom: 4.6,
   },
   {
     id: "rj",
     name: "Rio de Janeiro",
-    flag: "rj",
-    kind: "state",
-    geoCode: "33",
     center: [-43.17, -22.75],
-    labelOffset: [16, 78],
-    focusRotation: [42.8, 21.8],
-    focusZoom: 3.0,
-    fillLight: "#8A3FFC",
-    fillDark: "#9A57FF",
-    hoverLight: "#A05EFF",
-    hoverDark: "#B480FF",
-    pulseDelay: 0.55,
+    placement: "bottom",
+    focusRotation: [42.6, 21.2],
+    focusZoom: 4.6,
   },
   {
-    id: "bh",
-    name: "Belo Horizonte",
-    flag: "mg",
-    kind: "state",
-    geoCode: "31",
+    id: "mg",
+    name: "Minas Gerais",
     center: [-43.94, -19.92],
-    labelOffset: [-92, -62],
-    focusRotation: [43.5, 20.0],
-    focusZoom: 3.0,
-    fillLight: "#6C2BFF",
-    fillDark: "#7C3EFF",
-    hoverLight: "#7F44FF",
-    hoverDark: "#9562FF",
-    pulseDelay: 1.1,
+    placement: "left",
+    focusRotation: [43.4, 19.8],
+    focusZoom: 4.6,
   },
   {
     id: "us",
     name: "Estados Unidos",
-    flag: "us",
-    kind: "country",
-    geoCode: "840",
     center: [-97.5, 39.2],
-    labelOffset: [0, -56],
-    focusRotation: [96.0, -37.0],
-    focusZoom: 1.32,
-    fillLight: "#6C2BFF",
-    fillDark: "#7C3EFF",
-    hoverLight: "#8245FF",
-    hoverDark: "#9A66FF",
-    pulseDelay: 0.75,
+    placement: "top",
+    focusRotation: [97.5, -38],
+    focusZoom: 1.7,
   },
   {
     id: "pt",
     name: "Portugal",
-    flag: "pt",
-    kind: "country",
-    geoCode: "620",
     center: [-8.2, 39.55],
-    labelOffset: [0, -52],
-    focusRotation: [9.0, -39.2],
-    focusZoom: 1.85,
-    fillLight: "#9A35FF",
-    fillDark: "#AE55FF",
-    hoverLight: "#B35CFF",
-    hoverDark: "#C780FF",
-    pulseDelay: 1.4,
+    placement: "top",
+    focusRotation: [8.2, -39.5],
+    focusZoom: 3.4,
   },
+];
+
+export const HIGHLIGHTED_TERRITORIES: readonly HighlightedTerritory[] = [
+  { id: "es", kind: "state", geoCode: "32", fillLight: "#C526FF", fillDark: "#D04BFF" },
+  { id: "rj", kind: "state", geoCode: "33", fillLight: "#8A3FFC", fillDark: "#9A57FF" },
+  { id: "mg", kind: "state", geoCode: "31", fillLight: "#6C2BFF", fillDark: "#7C3EFF" },
+  { id: "us", kind: "country", geoCode: "840", fillLight: "#6C2BFF", fillDark: "#7C3EFF" },
+  { id: "pt", kind: "country", geoCode: "620", fillLight: "#9A35FF", fillDark: "#AE55FF" },
 ];

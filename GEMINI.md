@@ -11,7 +11,7 @@
 - **UI:** React `19.3` + TypeScript `5` + Tailwind CSS `4.3` + Fonte principal `Manrope` (`next/font/google`)
 - **Motion & Scroll:** `lenis` (`lenis/react`), `aos`, `motion`, `gsap`
 - **Mapas & Gráficos:** `d3-geo`, `topojson-client`, `world-atlas`, Canvas 2D + SVG determinístico SSR (`RidgelineMountains`) e shader/gradiente (`Grainient`)
-- **Rotas:** `/` (landing page principal), `/videos` (`app/videos/page.tsx` com `NavbarSecundario`, `AllVideosGrid` e `Footer` simplificado) e `/contato` (`app/contato/page.tsx` com `NavbarSecundario`, `ContatoForm`, `FooterContato` e envio via `app/api/contato/route.ts` com `nodemailer`)
+- **Rotas:** `/` (landing page principal), `/videos` (`app/videos/page.tsx` com `NavbarSecundario`, `AllVideosGrid` e `Footer` simplificado) e `/contato` (`app/contato/page.tsx` com `NavbarSecundario`, `ContatoForm`, `FooterContato` e envio via `app/api/contato/route.ts` usando `nodemailer` integrado ao **Resend** via SMTP)
 - **Idioma da interface e comunicação:** Português do Brasil (`pt-BR`)
 
 ---
@@ -68,12 +68,12 @@
 - **Resultados, Sobre & Onde Chegamos (`Resultados.tsx`, `Sobre.tsx`, `OndeChegamos.tsx`, `GlobePulse.tsx`):**
   - `Resultados`: sem bloco inferior de logo/ano.
   - `Sobre`: sem expansão dinâmica (`ScrollExpand` descontinuado). Ocupa 100vw com respiro inicial onde o topo da foto da equipe (`Agência criativa cheia de vida.webp`) já desponta na primeira dobra.
-    - **Desktop (`lg+`):** scroll horizontal cinematográfico em 3 atos dentro de container `lg:h-[310svh]` e palco sticky `100svh` com `w-[300vw]` (Painel 1: equipe panorâmica 100vw; Painel 2: mosaico arquitetônico com sala de estratégia, equipe reunida, `ambiente-3.webp` exibindo o manifesto *"Posicionamento vem antes da venda"* e salas executivas; Painel 3: lounge criativo `sede-3.webp` + grid 2×2 com detalhes audiovisuais: claquete, câmera analógica, quadros de arte e porta de vidro).
-    - **Mobile (`< lg`):** foto Hero da equipe (`h-[68svh]`) seguida por grid contínuo e perfeitamente simétrico de 2 colunas (`grid-cols-2 gap-0`) com exatamente **10 fotos organizadas em 5 pares** (`SOBRE_MOBILE_GALLERY`), todas com `aspect-[4/3]`, garantindo zero células vazias ou lacunas em branco.
-  - `OndeChegamos`: sem labels/pílulas de países, com subtítulo *"Do Espírito Santo para o Mundo"* em itálico light (`font-light italic`). `GlobePulse` cancela o `requestAnimationFrame` quando sai da viewport (`IntersectionObserver`) para evitar engasgos de scroll.
+    - **Desktop (`lg+`):** scroll horizontal cinematográfico em 4 atos dentro de container `lg:h-[410svh]` e palco sticky `100svh` com `w-[400vw]` (Painel 1: equipe panorâmica 100vw; Painel 2: mosaico arquitetônico com sala de estratégia, equipe reunida, `ambiente-3.webp` exibindo o manifesto *"Posicionamento vem antes da venda"* e salas executivas; Painel 3: lounge criativo `sede-3.webp` em tela cheia 100vw panorâmica, exibindo com nitidez tanto o letreiro neon Elevato quanto a parede *"Pense Fora da Caixa"*; Painel 4: detalhes audiovisuais e artísticos com coluna horizontal ampla 67vw para `sede-claquete-estante.webp` e `sede-obras-abstratas.webp` inteiras sem corte lateral nos quadros de arte, e coluna vertical 33vw com divisão assimétrica 40%/60% para `sede-entrada-vidro.webp` e `sede-detalhes-camera.webp` com foco `center 42%`, mantendo 100% visíveis as peças de xadrez no topo, os livros e a câmera Yashica na base).
+    - **Mobile (`< lg`):** foto Hero da equipe 100vw, 2 pares proporcionais de salas e reuniões (`SOBRE_MOBILE_ROWS_TOP`), destaque do Lounge Criativo `sede-3.webp` em largura total 100vw com proporção panorâmica real `aspect-[16/10]`, trio vertical de equipamentos e portas executivas (`SOBRE_MOBILE_ROW_TRIO`), e dupla horizontal (`SOBRE_MOBILE_ROW_DUO`) com `sede-claquete-estante.webp` e `sede-obras-abstratas.webp` lado a lado com suas proporções reais (~1.5 e 1.55), eliminando qualquer corte lateral indesejado.
+  - `OndeChegamos`: sem listeners de scroll (anéis orbitais estáticos), subtítulo *"Do Espírito Santo para o Mundo"* em itálico light (`font-light italic`). `GlobePulse` é **estático e interativo**: vista inicial já mostra todos os destinos marcados separadamente (`GLOBE_MARKERS`: Espírito Santo, Rio de Janeiro, Minas Gerais, Estados Unidos e Portugal — rótulos dos estados vizinhos saem para lados diferentes via `placement`) sem tour automático; arrastar gira (touch com `pan-y` para não travar o scroll), pinça / ctrl+roda / botões `+`, `−` e recentralizar (posicionados em linha abaixo do globo, sem texto explicativo) controlam o zoom, e tocar no rótulo aproxima o destino. O canvas só redesenha sob demanda (interação, tema, resize); pulsos e rótulos são DOM com animação CSS — nunca reintroduzir loop `rAF` contínuo.
 - **Portfólio (`FeedsClientes.tsx` & `PortfolioDesign.tsx`):**
   - Linhas verticais laterais contínuas saindo de `FeedsClientes` (acima do dissolve basal) até os cards de `PortfolioDesign` (sem linha vertical no final de `PortfolioDesign`).
-  - Em `FeedsClientes`, `FEED // 01 DE 31` e `DIREÇÃO VISUAL & CONTEÚDO` (sem seta) têm espaçamento lateral (`px-16`), e apenas slides na janela `±2` do ativo montam `<Image>` para manter o scroll fluido.
+  - Em `FeedsClientes`, `FEED // 01 DE 31` e `DIREÇÃO VISUAL & CONTEÚDO` (sem seta) têm espaçamento lateral (`px-16`), apenas slides na janela `±2` do ativo montam `<Image>`, tela interna em `aspect-[9/16.2]` sem Home Bar artificial (os prints já trazem o indicador nativo do iOS) e `Dynamic Island` compacta para dar respiro aos ícones do topo.
   - Em `PortfolioDesign`:
     - Layout de **colagem editorial minimalista** (sem molduras pesadas de card, sem tags flutuantes coloridas sobrepostas e com cantos suavemente arredondados `rounded-2xl`).
     - Botão *"Ver mais"* expansível com estilo adaptativo ao tema (superfície translúcida com texto acessível e transição suave).
@@ -90,6 +90,11 @@
 
 ### 3.4 Organização de Dados & Arrays Estáticos (`data/`)
 - **Regra obrigatória de separação de dados:** Sempre extrair arrays estáticos de opções, listas, catálogos, métricas ou conteúdos para arquivos TypeScript dedicados dentro de `data/` (ex.: `data/form.ts`, `data/servicos.ts`, `data/videos.ts`, `data/portfolio.ts`, `data/resultados.ts`, `data/depoimentos.ts`, `data/sobre.ts`, `data/onde-chegamos.ts`), importando-os nos componentes de UI em vez de declarar arrays longos diretamente nos arquivos `.tsx`.
+
+### 3.5 Modais & Overlays (`createPortal` + Trava de Scroll)
+- **Sempre renderizar via `createPortal(..., document.body)`** com `z-[90]` (ou superior), nunca inline dentro de seções ou containers que possuam `transform`, animações CSS (`contato-fade-up`), `filter` ou `overflow-hidden` — caso contrário, o `position: fixed` fica preso ao bloco pai em vez da viewport.
+- **Trava real de scroll:** Sempre utilizar o hook compartilhado `useModalScrollLock` (`components/scroll/useModalScrollLock.ts`), que trava `html` e `body` (`overflow: hidden`, `overscroll-behavior: none`), compensa a largura da scrollbar e pausa/retoma o Lenis (`lenis?.stop()` / `lenis?.start()`). Em containers internos roláveis dentro do modal, adicionar `data-lenis-prevent` e `overscroll-contain`.
+- **Entrada *smooth* e acessibilidade:** Todo modal deve ter transição suave de entrada/saída (`.modal-backdrop-in` / `.modal-card-in` ou transição `rAF` dupla com `cubic-bezier(0.22, 1, 0.36, 1)`), respeitar `prefers-reduced-motion`, fechar com `ESC` e ao clicar no backdrop.
 
 ---
 

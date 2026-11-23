@@ -202,9 +202,9 @@ O acabamento *liquid glass* traduz modernidade, tecnologia e sofisticação tát
 
 Seguindo rigorosamente a hierarquia e a diretriz *"Tipografia menor, mais sofisticada, com respiro"* do Moodboard:
 
-### 5.1 Família Tipográfica (única): Inter
+### 5.1 Família Tipográfica (única): Manrope
 
-O projeto usa **uma única família: Inter** (`next/font/google`, variável, estilos `normal` + `italic`, eixo óptico `opsz`). Display, corpo, labels e métricas se distinguem **apenas por peso, tamanho, itálico e tracking**. Não carregar outra família.
+O projeto usa **uma única família: Manrope** (`next/font/google`, variável, `--font-manrope`). Display, corpo, labels e métricas se distinguem **apenas por peso, tamanho, itálico e tracking**. Não carregar outra família.
 
 | Papel | Peso | Recurso |
 | :--- | :--- | :--- |
@@ -216,7 +216,7 @@ O projeto usa **uma única família: Inter** (`next/font/google`, variável, est
 
 > O único `UPPERCASE` permitido é o **rótulo do lockup** e os **metadados** (`.t-meta`). Títulos **nunca** em caixa-alta espaçada (regra antiga `+0.12em` revogada: os criativos reais usam frase em caixa normal com contraste de peso).
 
-### 5.2 Escala Tipográfica (Inter)
+### 5.2 Escala Tipográfica (Manrope)
 
 | Nível | Mobile (`360–430px`) → Notebook (`1280–1440px`) | Peso | Line-Height | Letter-Spacing | Notas |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -299,7 +299,7 @@ A landing page define automaticamente o tema conforme o **horário local do disp
 3. **Política de Persistência Inteligente:**
    - Se o usuário **não** clicar no toggle, o tema sempre segue a regra automática (`06:00–17:59` Claro / `18:00–05:59` Escuro).
    - Se o usuário alternar manualmente, salvar a escolha junto ao período atual (`day` ou `night`) no `localStorage`. Ao virar para o próximo período (às `06:00` ou às `18:00`), o override expira suavemente e o modo automático volta a atuar (mantendo a proposta viva sem ignorar a escolha da sessão atual).
-4. **Transição Suave:** Mudanças manuais de tema aplicam transição curta (`220ms ease`) em cores de fundo, texto e bordas — nunca na carga inicial da página.
+4. **Transição Unificada (View Transitions API):** Mudanças manuais de tema utilizam `document.startViewTransition` com callback síncrona (`flushSync`), garantindo crossfade unificado via GPU entre `<canvas>`, gradientes e seções — nunca aplicar `transition: background-color` individual em `body`/`header`/`section`.
 5. **Coerência Visual em Mídia:** Fotografias e thumbnails de vídeo mantêm suas cores naturais em ambos os temas; apenas overlays de legibilidade, molduras e badges *liquid glass* adaptam sua opacidade/contraste.
 
 ---
@@ -349,8 +349,8 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 - **Atmosfera & Elementos Visuais:**
   - Fundo com arco orbital fino luminoso (`╭`), glow roxo/magenta sutil posicionado assimetricamente e linha diagonal `45°` de acento.
   - Eyebrow em *liquid glass* (`ESTRATÉGIA · PESSOAS · IDEIAS · RESULTADOS`) com ponto luminoso em `#6C2BFF`.
-  - Headline principal em `Inter` (ex.: *"Estratégia que move marcas adiante."*) com destaque cromático pontual em `#6C2BFF`/`#8A3FFC` ou gradiente da marca em apenas 1–2 palavras-chave.
-  - Subtítulo conciso em `Inter` explicando a atuação integrada (estratégia, conteúdo, audiovisual, design e performance).
+  - Headline principal em `Manrope` (ex.: *"Estratégia que move marcas adiante."*) com destaque cromático pontual em `#6C2BFF`/`#8A3FFC` ou gradiente da marca em apenas 1–2 palavras-chave.
+  - Subtítulo conciso em `Manrope` explicando a atuação integrada (estratégia, conteúdo, audiovisual, design e performance).
   - Par de CTAs: **CTA Primário** sólido `#6C2BFF` com seta `↗` animada + **CTA Secundário** em *liquid glass* com borda roxa sutil.
   - Composição visual editorial de apoio (retrato/cena real estratégica ou composição com fragmentos de seta `⌝` + micro-card flutuante em *liquid glass* com KPI-síntese).
 - **Adaptação Notebook vs. Mobile:**
@@ -398,7 +398,7 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 - **Direção Visual:**
   - Seção de **alto impacto visual** inspirada nos cards roxo/escuro do Moodboard (`+60` / `+420%` e `Case: Da visão ao resultado`).
   - Pode adotar faixa de contraste estratégico (superfície com degradê roxo controlado ou cards com *dot grid* modular + glow sutil + painéis *liquid glass* para métricas secundárias).
-  - Números grandes em `Inter` (`tabular-nums`) acompanhados de rótulos curtos em `Inter` e uma linha fina horizontal/diagonal separadora.
+  - Números grandes em `Manrope` (`tabular-nums`) acompanhados de rótulos curtos em `Manrope` e uma linha fina horizontal/diagonal separadora.
 - **Adaptação Notebook vs. Mobile:**
   - *Notebook:* Linha de 4 métricas principais (ou layout 2×2 com bloco narrativo editorial ao lado).
   - *Mobile:* Grid `2×2` bem espaçado com números escalados com precisão (`32px`–`36px`) para evitar quebras desarmônicas.
@@ -409,40 +409,43 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 - **Objetivo:** Humanizar a marca, apresentar a infraestrutura de ponta, equipe presencial e o manifesto prático da Elevato (*"Pessoas movem estratégia."* / *"Posicionamento vem antes da venda"*).
 - **Direção Visual:**
   - **Narrativa visual imersiva da sede em Vitória – ES:** sem expansão dinâmica artificial (`ScrollExpand` descontinuado). A seção ocupa 100vw com respiro inicial de cabeçalho onde o topo da fotografia da equipe já surge convidando à rolagem.
-  - **Desktop & Laptops (`lg+`):** scroll horizontal contínuo em 3 atos cinematográficos:
+  - **Desktop & Laptops (`lg+`):** scroll horizontal contínuo em 4 atos cinematográficos (`w-[400vw]`, `lg:h-[410svh]`):
     1. *Ato 1 (100vw × 100vh):* Foto panorâmica da equipe completa reunida na agência (`Agência criativa cheia de vida.webp`).
     2. *Ato 2 (100vw × 100vh):* Mosaico arquitetônico com a porta/símbolo da Sala de Estratégia, mesa de trabalho colaborativo, `ambiente-3.webp` destacando o manifesto *"Posicionamento vem antes da venda"* com iluminação quente, e salas executivas de reunião.
-    3. *Ato 3 (100vw × 100vh):* Lounge criativo com poltronas de couro marrom e letreiro neon (`sede-3.webp`), complementado por um grid 2×2 de autoridade audiovisual (claquete de cinema, câmera clássica com peças de xadrez, quadros de arte contemporânea e porta de vidro jateado da marca).
-  - **Mobile (< `lg`):** foto panorâmica Hero inicial seguida de um grid contínuo de 2 colunas com proporção uniforme (`aspect-[4/3]`) contendo **exatamente 10 fotos em 5 pares simétricos** (`SOBRE_MOBILE_GALLERY`), eliminando qualquer lacuna ou espaço em branco órfão.
+    3. *Ato 3 (100vw × 100vh):* Lounge criativo panorâmico com poltronas de couro marrom, letreiro neon e parede *"Pense Fora da Caixa"* (`sede-3.webp`) em tela cheia sem cortes laterais.
+    4. *Ato 4 (100vw × 100vh):* Detalhes audiovisuais e artísticos com coluna horizontal ampla (`67vw`) para claquete e quadros de arte (`sede-claquete-estante.webp` e `sede-obras-abstratas.webp`) e coluna vertical (`33vw`, divisão `40%/60%`) para porta de vidro (`sede-entrada-vidro.webp`) e câmera Yashica com livros e peças de xadrez (`sede-detalhes-camera.webp`, foco `center 42%`).
+  - **Mobile (< `lg`):** foto panorâmica Hero inicial, 2 pares proporcionais de salas executivas (`SOBRE_MOBILE_ROWS_TOP`), destaque do Lounge `sede-3.webp` em largura total (`100vw`, `aspect-[16/10]`), trio vertical (`SOBRE_MOBILE_ROW_TRIO`) e dupla horizontal (`SOBRE_MOBILE_ROW_DUO`) respeitando a proporção real de cada imagem.
 
 ---
 
 ### Seção 6 — `OndeChegamos`
-- **Objetivo:** Demonstrar alcance geográfico, expansão, setores atendidos e amplitude de impacto da agência (*"Mais longe sempre."*).
+- **Objetivo:** Demonstrar alcance geográfico, expansão e amplitude de impacto da agência (*"Do Espírito Santo para o Mundo"*).
 - **Direção Visual:**
-  - Estética tecnológica e orbital inspirada nos **arcos de movimento (`╭`)**, **grid modular de pontos (`⋮⋮⋮`)** e **interseções (`×`)** do Moodboard.
-  - Visualização limpa de presença/alcance (ex.: origem em Vitória/ES conectando-se a clientes/estados/países ou segmentos atendidos por meio de arcos luminosos sutis e pontos pulsantes em `#6C2BFF`/`#C526FF`), acompanhada de cards/pills em *liquid glass* com cidades, regiões ou verticais de mercado.
+  - Estética tecnológica e orbital estática (anéis concêntricos de `1px`, `dot-grid` e glow ambiente, sem listeners de scroll).
+  - **Globo Geográfico Interativo (`GlobePulse`):** projeção ortográfica em `d3-geo` redesenhada apenas sob demanda (arraste, zoom, tema ou resize — sem loop `rAF` contínuo). A vista inicial já exibe todos os 5 destinos marcados separadamente (**Espírito Santo**, **Rio de Janeiro**, **Minas Gerais**, **Estados Unidos** e **Portugal**) com pontos pulsantes e rótulos clicáveis.
+  - Controles de zoom (`+`, `−` e recentralizar) centralizados em linha logo abaixo do globo (sem texto explicativo); no desktop aceita `Ctrl/⌘ + roda` ou pinça no trackpad, mantendo o scroll da página livre.
 - **Adaptação Notebook vs. Mobile:**
-  - *Notebook:* Composição panorâmica (visualização orbital/geográfica à esquerda ou central + cards de alcance/segmentos integrados).
-  - *Mobile:* Visualização simplificada e proporcional no topo + lista organizada em pills/grid 2 colunas de regiões/setores sem poluição visual.
+  - *Notebook:* Título e subtítulo acima do globo centralizado e controles abaixo.
+  - *Mobile:* Globo no topo com `touch-action: pan-y` (rolagem vertical livre), controles abaixo e cabeçalho logo em seguida.
 
 ---
 
 ### Seção 7 — `Portfolio`
-- **Objetivo:** Apresentar a direção criativa da Elevato através de feeds reais de clientes e projetos autorais de design gráfico e identidade visual.
+- **Objetivo:** Apresentar a direção criativa da Elevato através de feeds reais de clientes, design gráfico, identidade visual e campanhas audiovisuais.
 - **Direção Visual:**
-  - **Feeds de Clientes (`FeedsClientes.tsx`):** carrossel interativo em mockup de smartphone com navegação contínua, janela de montagem `±2` para máxima fluidez, metadados laterais limpos (`FEED // 01 DE 31`) e linhas laterais verticais contínuas que conectam visualmente a seção superior à grade de design.
+  - **Feeds de Clientes (`FeedsClientes.tsx`):** carrossel interativo em mockup de smartphone (`aspect-[9/16.2]` sem Home Bar duplicado — usando o indicador nativo dos próprios prints — e `Dynamic Island` compacta no topo), janela de montagem `±2` para máxima fluidez, metadados laterais limpos (`FEED // 01 DE 31`) e linhas laterais verticais contínuas que conectam visualmente a seção superior à grade de design.
   - **Design & Identidade Visual (`PortfolioDesign.tsx`):**
-    - Seletor de abas minimalista (*"Design"* e *"Identidade visual"*).
-    - **Aba Design (Artes por nicho):** colagem editorial fluida sem caixas de card ou molduras artificiais, sem tags/badges flutuantes sobrepostas e com cantos suavemente arredondados (`rounded-2xl`). Paginação responsiva (4 artes no mobile `< 640px` e 6 artes no desktop `≥ 640px`) com botão *"Ver mais"* expansível com visual adaptado ao tema.
+    - Seletor de abas minimalista com 3 frentes: *"Artes"*, *"Identidade visual"* e *"Campanhas"*.
+    - **Aba Artes (por nicho):** colagem editorial fluida sem caixas de card ou molduras artificiais, sem tags/badges flutuantes sobrepostas e com cantos suavemente arredondados (`rounded-2xl`). Paginação responsiva (4 artes no mobile `< 640px` e 6 artes no desktop `≥ 640px`) com botão *"Ver mais"* expansível com visual adaptado ao tema.
     - **Aba Identidade visual:** apresentação curada dos cases principais (**Bubu** e **Matte Club**), seguindo a hierarquia visual: 1) Logo principal em destaque, 2) Paleta de cores à esquerda, e 3) Dois mockups de aplicação da marca.
+    - **Aba Campanhas:** produções audiovisuais institucionais (`INSTITUCIONAL_VIDEO_WORKS`) com abertura em modal.
 
 ---
 
 ### Seção 8 — `Depoimentos`
 - **Objetivo:** Validar autoridade e relacionamento por meio de relatos autênticos de clientes (*"Parceria para ir mais longe."*).
 - **Direção Visual:**
-  - Cards refinados com aspas geométricas sutis em `#6C2BFF`, texto do depoimento em `Inter` com ótimo `line-height`, foto real/avatar do cliente, nome, cargo e empresa.
+  - Cards refinados com aspas geométricas sutis em `#6C2BFF`, texto do depoimento em `Manrope` com ótimo `line-height`, foto real/avatar do cliente, nome, cargo e empresa.
   - Superfície elevada limpa (com variante *liquid glass* sutil para o depoimento em destaque), evitando poluição visual com estrelas exageradas.
 - **Adaptação Notebook vs. Mobile:**
   - *Notebook:* Grid 3 colunas equilibrado ou carrossel suave horizontal de 2–3 cards visíveis.
@@ -481,7 +484,7 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 ### Seção 11 — `Footer`
 - **Objetivo:** Encerramento institucional sólido, navegação secundária, contatos, redes sociais e identidade legal.
 - **Direção Visual:**
-  - Linha divisória fina no topo (`1px`), layout limpo e organizado em colunas.
+  - Sem borda superior (`border-t`) e sem linha vertical central; degradê condicional (branco → roxo no Light / preto → roxo no Dark), layout limpo e organizado em colunas.
   - Coluna de marca: Logo oficial Elevato + tagline *"Estratégia que move marcas adiante."* + links sociais com ícones minimalistas.
   - Colunas de navegação rápida (seções da página), Serviços principais e Contato/Localização (Vitória – ES, e-mail, WhatsApp).
   - Barra inferior minimalista com direitos autorais (`© Elevato Estratégia`), indicação sutil de tema/topo (`↑`) e assinatura discreta.
@@ -528,4 +531,4 @@ Para assegurar que o design da landing page transpareça sofisticação humana, 
 6. **PROIBIDO: Emojis ou símbolos clichês de IA (✨, 🚀, 💡, ⚡) em títulos e CTAs:**
    - A Elevato é uma agência de comunicação estratégica e posicionamento corporativo sério. Toda comunicação visual deve ser editorial, tipográfica e fundamentada.
 7. **Priorizar design editorial minimalista:**
-   - Respiro generoso (*whitespace*), alinhamento rigoroso, hierarquia tipográfica precisa com Inter (família única), e protagonismo absoluto das peças e projetos reais da agência.
+   - Respiro generoso (*whitespace*), alinhamento rigoroso, hierarquia tipográfica precisa com Manrope (família única), e protagonismo absoluto das peças e projetos reais da agência.

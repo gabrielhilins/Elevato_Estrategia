@@ -473,16 +473,16 @@ export function FeedsClientes() {
                 onPointerUp={finishDrag}
                 onPointerCancel={finishDrag}
                 style={{ touchAction: "pan-y" }}
-                className={`relative aspect-[9/18.4] w-full overflow-hidden rounded-[34px] bg-[#0D0D12] sm:rounded-[36px] ${
+                className={`relative aspect-[9/16.2] w-full overflow-hidden rounded-[34px] bg-[#0D0D12] sm:rounded-[36px] ${
                   isDragging ? "cursor-grabbing" : "cursor-grab"
                 }`}
               >
-                {/* Dynamic Island fixa no topo da tela */}
+                {/* Dynamic Island compacta no topo da tela para manter respiro até os ícones dos prints */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-2.5 z-20 flex h-[22px] w-[84px] -translate-x-1/2 items-center justify-end rounded-full bg-[#060608] px-2.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                  className="pointer-events-none absolute left-1/2 top-1.5 z-20 flex h-[16px] w-[68px] -translate-x-1/2 items-center justify-end rounded-full bg-[#060608] px-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:top-2 sm:h-[18px] sm:w-[74px]"
                 >
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#151520] ring-1 ring-[#2B2B3A]" />
+                  <span className="h-2 w-2 rounded-full bg-[#151520] ring-1 ring-[#2B2B3A]" />
                 </div>
 
                 {/* Pista deslizante de capturas de perfil */}
@@ -510,12 +510,6 @@ export function FeedsClientes() {
                     );
                   })}
                 </div>
-
-                {/* Indicador inferior (Home Bar) fixo */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-2 left-1/2 z-20 h-[4px] w-[92px] -translate-x-1/2 rounded-full bg-black/35 backdrop-blur-sm dark:bg-white/40"
-                />
               </div>
             </div>
           </div>

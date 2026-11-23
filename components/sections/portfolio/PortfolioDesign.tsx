@@ -9,6 +9,8 @@ import {
   useState,
   type PointerEvent,
 } from "react";
+import { createPortal } from "react-dom";
+import { useModalScrollLock } from "@/components/scroll/useModalScrollLock";
 import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import AOS from "aos";
 import {
@@ -187,10 +189,9 @@ function PortfolioLightboxModal({
     totalSlides > 0 ? Math.min(modal.slideIndex, totalSlides - 1) : 0;
   const currentSrc = slides[safeSlideIdx];
 
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+  useModalScrollLock(true);
 
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
@@ -205,7 +206,6 @@ function PortfolioLightboxModal({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [onClose, onStepSlide, totalSlides]);
@@ -223,18 +223,20 @@ function PortfolioLightboxModal({
     }
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`Artes do nicho ${modal.niche.niche}`}
       data-lenis-prevent
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4 backdrop-blur-xl sm:p-6"
+      className="modal-backdrop-in fixed inset-0 z-[90] flex items-center justify-center bg-black/82 p-4 backdrop-blur-xl sm:p-6"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[92dvh] w-full max-w-[520px] flex-col items-center"
+        className="modal-card-in relative flex max-h-[92dvh] w-full max-w-[520px] flex-col items-center"
       >
         {/* Barra superior do modal: Nicho + botão Fechar */}
         <div className="mb-3.5 flex w-full items-center justify-between gap-4 px-1">
@@ -332,7 +334,8 @@ function PortfolioLightboxModal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -354,10 +357,9 @@ function BrandIdentityLightboxModal({
     totalSlides > 0 ? Math.min(modal.slideIndex, totalSlides - 1) : 0;
   const currentApp = applications[safeSlideIdx];
 
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+  useModalScrollLock(true);
 
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
@@ -372,7 +374,6 @@ function BrandIdentityLightboxModal({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [onClose, onStepSlide, totalSlides]);
@@ -390,18 +391,20 @@ function BrandIdentityLightboxModal({
     }
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`Identidade visual — ${modal.project.client}`}
       data-lenis-prevent
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/84 p-4 backdrop-blur-xl sm:p-6"
+      className="modal-backdrop-in fixed inset-0 z-[90] flex items-center justify-center bg-black/84 p-4 backdrop-blur-xl sm:p-6"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[92dvh] w-full max-w-[920px] flex-col items-center"
+        className="modal-card-in relative flex max-h-[92dvh] w-full max-w-[920px] flex-col items-center"
       >
         {/* Barra superior do modal */}
         <div className="mb-3.5 flex w-full items-center justify-between gap-4 px-1">
@@ -508,7 +511,8 @@ function BrandIdentityLightboxModal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

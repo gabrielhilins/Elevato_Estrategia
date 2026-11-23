@@ -29,9 +29,9 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 - **Experiências Interativas Customizadas:**
   - **Montanhas Procedurais em Dither (`RidgelineMountains`):** renderização em `<canvas>` 2D sincronizada com Light/Dark Mode e parallax suave.
   - **Coverflow 3D de Vídeos (`Videos` + `VideoModal`):** carrossel interativo com arraste por toque/mouse e reprodução em tela cheia via Portal.
-  - **Galeria Arquitetônica da Sede (`Sobre`):** apresentação da infraestrutura e do manifesto da agência com scroll horizontal cinematográfico em 3 atos no desktop (`lg+`) e mosaico simétrico contínuo de 10 fotografias (5 pares uniformes) no mobile.
-  - **Globo Geográfico Interativo (`GlobePulse`):** projeção ortográfica em `d3-geo` + `topojson-client` + `world-atlas` destacando Espírito Santo, Rio de Janeiro, Belo Horizonte, Estados Unidos e Portugal.
-  - **Portfólio Interativo:** carrossel de feeds em mockup de iPhone com swipe nativo e grade de design (colagem editorial minimalista de artes por nicho + identidade visual estruturada para Bubu e Matte Club) com paginação responsiva (4 cards no mobile / 6 no desktop).
+  - **Galeria Arquitetônica da Sede (`Sobre`):** apresentação da infraestrutura e do manifesto da agência com scroll horizontal cinematográfico em 4 atos no desktop (`lg+`) e mosaico responsivo no mobile (Hero + pares proporcionais + lounge em largura total + trio vertical + dupla horizontal).
+  - **Globo Geográfico Interativo (`GlobePulse`):** projeção ortográfica em `d3-geo` + `topojson-client` + `world-atlas` redesenhada sob demanda (sem loop `rAF` contínuo), destacando Espírito Santo, Rio de Janeiro, Minas Gerais, Estados Unidos e Portugal com zoom por botões (`+`, `−`, recentralizar), pinça ou `Ctrl + roda`.
+  - **Portfólio Interativo:** carrossel de feeds em mockup de smartphone (`aspect-[9/16.2]`) com swipe nativo e grade de design com 3 abas (*Artes*, *Identidade visual* para Bubu e Matte Club, e *Campanhas*) e paginação responsiva (4 cards no mobile / 6 no desktop).
 - **SEO & GEO Completos:**
   - Metadados enriquecidos, `metadataBase`, canonical e tags geográficas (`BR-ES`, Vitória – ES).
   - Preview otimizado para WhatsApp, Instagram, LinkedIn e X/Twitter (`og:image` em `1200×1200` leve e sem espaços na URL).
@@ -50,7 +50,7 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 | 02 | **Vídeos** | `components/sections/Videos.tsx` | Coverflow 3D de produções audiovisuais com player modal em tela cheia |
 | 03 | **Serviços** | `components/sections/Servicos.tsx` | Carrossel responsivo com as 5 soluções: *Base, Movimento, Pulso, Rota e Tecnologia* |
 | 04 | **Resultados** | `components/sections/Resultados.tsx` | Fundo shader `Grainient` e contagem animada (+4.000 vídeos, +5.000 copies, +2.000 designs) |
-| 05 | **Sobre Nós** | `components/sections/Sobre.tsx` | Apresentação institucional com galeria horizontal em 3 atos (desktop) e mosaico de 5 pares (mobile) da sede em Vitória – ES |
+| 05 | **Sobre Nós** | `components/sections/Sobre.tsx` | Apresentação institucional com galeria horizontal em 4 atos (desktop) e mosaico proporcional (mobile) da sede em Vitória – ES |
 | 06 | **Onde Chegamos** | `components/sections/OndeChegamos.tsx` | Globo interativo destacando atuação nacional e internacional |
 | 07 | **Portfólio** | `components/sections/Portfolio.tsx` | Feeds de clientes no mockup de celular + grade de colagem editorial de Artes e Identidade Visual |
 | 08 | **Posicionamento** | `components/sections/Posicionamento.tsx` | Faixa editorial de impacto visual sobre o posicionamento de marca |
@@ -68,6 +68,7 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 - **Tipografia:** Manrope (variável) via `next/font/google`
 - **Motion & Scroll:** [Lenis](https://lenis.darkroom.engineering/), [AOS](https://michalsnik.github.io/aos/), [Motion](https://motion.dev/), [GSAP](https://gsap.com/)
 - **Visualização Geográfica:** `d3-geo`, `topojson-client`, `world-atlas`
+- **E-mail & Contato:** `nodemailer` via SMTP do **Resend** (`app/api/contato/route.ts`)
 - **Ícones:** `react-icons` (`Fi*` / `FaInstagram`)
 
 ---
@@ -77,6 +78,8 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 ```text
 agencia_elevato/
 ├── app/
+│   ├── api/contato/route.ts # Endpoint de envio do formulário via nodemailer
+│   ├── contato/page.tsx     # Página dedicada de contato (NavbarSecundario + ContatoForm)
 │   ├── favicon.ico          # Favicon multi-resolução arredondado
 │   ├── globals.css          # Tokens semânticos (Light/Dark), Liquid Glass e estilos globais
 │   ├── layout.tsx           # RootLayout, fonte Manrope, providers, SEO/GEO e JSON-LD
@@ -85,13 +88,14 @@ agencia_elevato/
 │   ├── robots.ts            # Regras de indexação (/robots.txt)
 │   └── sitemap.ts           # Mapa do site (/sitemap.xml)
 ├── components/
-│   ├── scroll/              # SmoothScrollProvider (Lenis) e AOSProvider
-│   ├── sections/            # Seções da página, NavbarSecundario, AllVideosGrid e portfólio
+│   ├── scroll/              # SmoothScrollProvider (Lenis), AOSProvider e useModalScrollLock
+│   ├── sections/            # Seções da página, NavbarSecundario, AllVideosGrid, ContatoForm e portfólio
 │   ├── theme/               # ThemeProvider (View Transitions) e script anti-FOUC
-│   └── ui/                  # Componentes visuais (RidgelineMountains, GlobePulse, Grainient, ScrollExpand...)
+│   └── ui/                  # Componentes visuais (Preloader, RidgelineMountains, GlobePulse, Grainient...)
 ├── data/                    # Conteúdos estruturados (serviços, portfólio, vídeos, depoimentos, mapa...)
 ├── public/
 │   ├── img/                 # Identidade visual, OG image, sede, portfólio, fundadores e feedbacks
+│   ├── video/               # Vídeos otimizados em WebM (VP9 + Opus)
 │   └── favicon.ico          # Favicon público
 ├── types/                   # Declarações TypeScript auxiliares (ex: aos.d.ts)
 └── DESIGN.md                # Diretrizes de design system da Elevato Estratégia
@@ -127,12 +131,24 @@ npm run lint         # Verificação ESLint
 npx tsc --noEmit     # Checagem estática de tipos TypeScript
 ```
 
-### Variáveis de ambiente (opcional)
+### Variáveis de ambiente
 
-O domínio padrão já está configurado para `https://www.elevatoagencia.com.br`. Caso precise sobrescrever em ambientes de preview/staging:
+O domínio padrão já está configurado para `https://www.elevatoagencia.com.br`. Para o envio do formulário de `/contato` em produção, configure o **Resend** (via `RESEND_API_KEY` ou credenciais `SMTP_*`, conforme `.env.example`):
 
 ```env
 NEXT_PUBLIC_SITE_URL=https://www.elevatoagencia.com.br
+
+# Envio via Resend (Nodemailer SMTP)
+RESEND_API_KEY=re_...
+# Ou configuração SMTP explícita:
+# SMTP_HOST=smtp.resend.com
+# SMTP_PORT=465
+# SMTP_SECURE=true
+# SMTP_USER=resend
+# SMTP_PASS=re_...
+
+CONTACT_FROM_EMAIL="Nome <remetente@seudominio.com.br>"
+CONTACT_TO_EMAIL=destinatario@dominio.com
 ```
 
 ---

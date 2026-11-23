@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { SkeletonImage } from "@/components/ui/SkeletonImage";
+import { ServiceModal } from "./ServiceModal";
 import type { IconType } from "react-icons";
 import {
   FiArrowUpRight,
@@ -91,7 +91,13 @@ function renderServiceLockup(name: string) {
   return trimmed;
 }
 
-function ServiceCard({ service }: { service: ServiceItem }) {
+function ServiceCard({
+  service,
+  onSelectService,
+}: {
+  service: ServiceItem;
+  onSelectService: (service: ServiceItem) => void;
+}) {
   const isFeatured = Boolean(service.featured);
 
   return (
@@ -169,11 +175,12 @@ function ServiceCard({ service }: { service: ServiceItem }) {
 
       {/* Botão fixado na base */}
       <div className="mt-auto pt-4.5">
-        <Link
-          href="/contato"
+        <button
+          type="button"
           onPointerDown={(e) => e.stopPropagation()}
-          aria-label={`Saiba mais sobre ${service.name}`}
-          className={`group/btn inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-[0.84375rem] font-semibold tracking-[-0.01em] transition-all duration-200 ease-[var(--ease-elevato)] ${
+          onClick={() => onSelectService(service)}
+          aria-label={`Solicitar ${service.name}`}
+          className={`group/btn inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-[0.84375rem] font-semibold tracking-[-0.01em] transition-all duration-200 ease-[var(--ease-elevato)] ${
             isFeatured
               ? "bg-gradient-to-r from-[#6C2BFF] via-[#7E34FF] to-[#9836FF] text-white shadow-[0_8px_20px_-6px_rgba(108,43,255,0.5)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_12px_24px_-6px_rgba(108,43,255,0.65)]"
               : "border border-brand/25 bg-brand/10 text-brand hover:border-brand hover:bg-brand hover:text-white hover:shadow-[0_8px_18px_-6px_rgba(108,43,255,0.4)] dark:border-brand-accent/35 dark:bg-brand/18 dark:text-brand-lilac dark:hover:border-brand dark:hover:bg-brand dark:hover:text-white"
@@ -184,7 +191,7 @@ function ServiceCard({ service }: { service: ServiceItem }) {
             aria-hidden="true"
             className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
           />
-        </Link>
+        </button>
       </div>
     </article>
   );
@@ -195,6 +202,7 @@ export function Servicos() {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(FEATURED_SERVICE_INDEX);
   const [isDragging, setIsDragging] = useState(false);
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   const dragStartXRef = useRef<number | null>(null);
   const scrollStartXRef = useRef<number>(0);
@@ -407,7 +415,10 @@ export function Servicos() {
                 }}
                 className="w-[84vw] max-w-[340px] shrink-0 snap-center sm:w-[calc((100%-20px)/2)] sm:max-w-none md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"
               >
-                <ServiceCard service={service} />
+                <ServiceCard
+                  service={service}
+                  onSelectService={(item) => setSelectedService(item)}
+                />
               </div>
             ))}
           </div>
@@ -443,6 +454,11 @@ export function Servicos() {
           })}
         </div>
       </div>
+
+      <ServiceModal
+        service={selectedService}
+        onClose={() => setSelectedService(null)}
+      />
     </section>
   );
 }

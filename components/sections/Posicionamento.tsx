@@ -19,11 +19,18 @@ export function Posicionamento() {
           className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(108,43,255,0.08)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(108,43,255,0.16)_0%,transparent_72%)]"
         />
         <Image
-          src="/img/marca/setinha branca.png"
+          src="/img/marca/setinha preta.svg"
           alt=""
           width={260}
           height={260}
-          className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 object-contain opacity-[0.04] invert sm:h-[260px] sm:w-[260px] dark:invert-0"
+          className="absolute left-1/2 top-1/2 block h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 object-contain opacity-[0.04] sm:h-[260px] sm:w-[260px] dark:hidden"
+        />
+        <Image
+          src="/img/marca/setinha branca.svg"
+          alt=""
+          width={260}
+          height={260}
+          className="absolute left-1/2 top-1/2 hidden h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 object-contain opacity-[0.04] sm:h-[260px] sm:w-[260px] dark:block"
         />
       </div>
 

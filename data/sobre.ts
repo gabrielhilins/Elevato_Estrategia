@@ -58,6 +58,34 @@ export const SOBRE_MOSAIC_BOTTOM = {
     src: "/img/sede/sede-3.webp",
     objectPosition: "center center",
   },
+  detailsHorizontal: [
+    {
+      id: "sede-claquete-estante",
+      alt: "Estante com claquete de produção audiovisual, livros e peças de xadrez douradas",
+      src: "/img/sede/sede-claquete-estante.webp",
+      objectPosition: "center center",
+    },
+    {
+      id: "sede-obras-abstratas",
+      alt: "Quadros contemporâneos na parede do escritório da Elevato Estratégia",
+      src: "/img/sede/sede-obras-abstratas.webp",
+      objectPosition: "center center",
+    },
+  ],
+  detailsVertical: [
+    {
+      id: "sede-entrada-vidro",
+      alt: "Porta de vidro jateado com logotipo da Elevato Estratégia",
+      src: "/img/sede/sede-entrada-vidro.webp",
+      objectPosition: "center center",
+    },
+    {
+      id: "sede-detalhes-camera",
+      alt: "Detalhes da estante com peças de xadrez cromadas, livros de estratégia e câmera clássica",
+      src: "/img/sede/sede-detalhes-camera.webp",
+      objectPosition: "center 42%",
+    },
+  ],
   details: [
     {
       id: "sede-claquete-estante",
@@ -69,7 +97,7 @@ export const SOBRE_MOSAIC_BOTTOM = {
       id: "sede-detalhes-camera",
       alt: "Detalhes da estante com peças de xadrez cromadas, livros de estratégia e câmera clássica",
       src: "/img/sede/sede-detalhes-camera.webp",
-      objectPosition: "center center",
+      objectPosition: "center 42%",
     },
     {
       id: "sede-obras-abstratas",
@@ -86,14 +114,54 @@ export const SOBRE_MOSAIC_BOTTOM = {
   ],
 } as const;
 
-// 10 imagens organizadas em 5 pares simétricos para o grid mobile (< lg)
-// Garantindo fechamento 100% equilibrado (2 colunas × 5 linhas) sem sobrar nenhuma lacuna ou espaço vazio
-export const SOBRE_MOBILE_GALLERY: SobreGalleryItem[] = [
-  { ...SOBRE_MOSAIC_TOP.tallLeft, objectPosition: "center top" },
-  SOBRE_MOSAIC_TOP.centerTop,
-  SOBRE_MOSAIC_TOP.centerBottom,
-  SOBRE_MOSAIC_TOP.rightTop,
-  SOBRE_MOSAIC_TOP.rightBottom,
-  SOBRE_MOSAIC_BOTTOM.featureLeft,
-  ...SOBRE_MOSAIC_BOTTOM.details,
+export interface SobreMobileItem extends SobreGalleryItem {
+  /** Proporção (largura / altura) exibida no mobile — próxima da proporção real para evitar cortes */
+  aspect: number;
+}
+
+const [claquete, camera, obras, entradaVidro] = SOBRE_MOSAIC_BOTTOM.details;
+
+// Imagem do Lounge com neon Elevato e manifesto na parede em largura total no mobile
+export const SOBRE_MOBILE_LOUNGE: SobreGalleryItem = {
+  ...SOBRE_MOSAIC_BOTTOM.featureLeft,
+  objectPosition: "center center",
+};
+
+// Galeria mobile organizada em seções com proporções nativas reais:
+// Bloco 1: Salas executivas e reuniões (2 pares balanceados)
+export const SOBRE_MOBILE_ROWS_TOP: SobreMobileItem[][] = [
+  [
+    { ...SOBRE_MOSAIC_TOP.tallLeft, objectPosition: "center 30%", aspect: 0.82 },
+    { ...SOBRE_MOSAIC_TOP.centerTop, aspect: 1.5 },
+  ],
+  [
+    { ...SOBRE_MOSAIC_TOP.centerBottom, aspect: 1.5 },
+    { ...SOBRE_MOSAIC_TOP.rightBottom, aspect: 1.5 },
+  ],
+];
+
+// Bloco 2: Trio vertical de arquitetura & equipamentos (cada uma com ~33vw e proporção nativa vertical ~0.88)
+export const SOBRE_MOBILE_ROW_TRIO: SobreMobileItem[] = [
+  { ...SOBRE_MOSAIC_TOP.rightTop, objectPosition: "center center", aspect: 0.82 },
+  { ...entradaVidro, objectPosition: "center center", aspect: 0.94 },
+  { ...camera, objectPosition: "center 42%", aspect: 0.88 },
+];
+
+// Bloco 3: Dupla horizontal de cultura, audiovisual e arte (ambas com aspect ~1.5, sem corte lateral)
+export const SOBRE_MOBILE_ROW_DUO: SobreMobileItem[] = [
+  { ...claquete, objectPosition: "center center", aspect: 1086 / 724 },
+  { ...obras, objectPosition: "center center", aspect: 1242 / 800 },
+];
+
+// Mantém export legado para compatibilidade
+export const SOBRE_MOBILE_GALLERY: SobreMobileItem[][] = [
+  ...SOBRE_MOBILE_ROWS_TOP,
+  [
+    { ...SOBRE_MOSAIC_TOP.rightTop, aspect: 0.82 },
+    { ...entradaVidro, aspect: 0.94 },
+  ],
+  [
+    { ...claquete, aspect: 1086 / 724 },
+    { ...obras, aspect: 1242 / 800 },
+  ],
 ];

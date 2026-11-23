@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import {
   SOBRE_CONTENT,
   SOBRE_HERO_IMAGE,
-  SOBRE_MOBILE_GALLERY,
+  SOBRE_MOBILE_LOUNGE,
+  SOBRE_MOBILE_ROW_DUO,
+  SOBRE_MOBILE_ROW_TRIO,
+  SOBRE_MOBILE_ROWS_TOP,
   SOBRE_MOSAIC_BOTTOM,
   SOBRE_MOSAIC_TOP,
   type SobreGalleryItem,
@@ -21,16 +24,19 @@ function MosaicPhoto({
   priority = false,
   loading,
   className = "",
+  style,
 }: {
   item: SobreGalleryItem;
   sizes: string;
   priority?: boolean;
   loading?: "eager" | "lazy";
   className?: string;
+  style?: CSSProperties;
 }) {
   return (
     <figure
       className={`group relative overflow-hidden bg-surface-alt ${className}`}
+      style={style}
     >
       <SkeletonImage
         src={item.src}
@@ -119,10 +125,10 @@ export function Sobre() {
         </header>
       </div>
 
-      {/* ==================== DESKTOP & TABLET PAISAGEM (lg+): 100VW × 100VH COM SCROLL HORIZONTAL EM MOSAICO ==================== */}
+      {/* ==================== DESKTOP & TABLET PAISAGEM (lg+): 100VW × 100VH COM SCROLL HORIZONTAL EM 4 ATOS ==================== */}
       <div
         ref={trackRef}
-        className="relative hidden w-full lg:block lg:h-[310svh] motion-reduce:lg:h-auto"
+        className="relative hidden w-full lg:block lg:h-[410svh] motion-reduce:lg:h-auto"
       >
         <div
           ref={stageRef}
@@ -130,9 +136,9 @@ export function Sobre() {
         >
           <div
             ref={stripRef}
-            className="flex h-full w-[300vw] flex-nowrap will-change-transform motion-reduce:w-full motion-reduce:flex-col"
+            className="flex h-full w-[400vw] flex-nowrap will-change-transform motion-reduce:w-full motion-reduce:flex-col"
           >
-            {/* Painel 1 (100vw × 100svh): Foto Hero panorâmica da equipe na sede (já visível abaixo do texto antes do sticky) */}
+            {/* Ato 1 (100vw × 100svh): Foto Hero panorâmica da equipe na sede (já visível abaixo do texto antes do sticky) */}
             <div className="h-full w-screen shrink-0 motion-reduce:h-[100svh] motion-reduce:w-full">
               <MosaicPhoto
                 item={SOBRE_HERO_IMAGE}
@@ -142,7 +148,7 @@ export function Sobre() {
               />
             </div>
 
-            {/* Painel 2 (100vw × 100svh): Mosaico Arquitetônico 3 Colunas (Vertical alta + 2 empilhadas no centro + 2 empilhadas à direita) */}
+            {/* Ato 2 (100vw × 100svh): Mosaico Arquitetônico 3 Colunas (Vertical alta + 2 empilhadas no centro + 2 empilhadas à direita) */}
             <div className="grid h-full w-screen shrink-0 grid-cols-12 gap-0 motion-reduce:h-[100svh] motion-reduce:w-full">
               <MosaicPhoto
                 item={SOBRE_MOSAIC_TOP.tallLeft}
@@ -182,34 +188,57 @@ export function Sobre() {
               </div>
             </div>
 
-            {/* Painel 3 (100vw × 100svh): Mosaico Lounge + 2×2 Detalhes Estratégicos da Sede */}
-            <div className="grid h-full w-screen shrink-0 grid-cols-12 gap-0 motion-reduce:h-[100svh] motion-reduce:w-full">
+            {/* Ato 3 (100vw × 100svh): Lounge Criativo Panorâmico em tela cheia (letreiro neon Elevato + manifesto 'Pense Fora da Caixa' inteiros) */}
+            <div className="h-full w-screen shrink-0 motion-reduce:h-[100svh] motion-reduce:w-full">
               <MosaicPhoto
                 item={SOBRE_MOSAIC_BOTTOM.featureLeft}
                 loading="eager"
-                sizes="50vw"
-                className="col-span-6 h-full w-full"
+                sizes="100vw"
+                className="h-full w-full"
               />
+            </div>
 
-              <div className="col-span-6 grid h-full grid-cols-2 grid-rows-2 gap-0">
-                {SOBRE_MOSAIC_BOTTOM.details.map((detailItem) => (
-                  <MosaicPhoto
-                    key={detailItem.id}
-                    item={detailItem}
-                    loading="eager"
-                    sizes="25vw"
-                    className="h-full w-full"
-                  />
-                ))}
+            {/* Ato 4 (100vw × 100svh): Detalhes Artísticos e Audiovisuais da Sede */}
+            <div className="grid h-full w-screen shrink-0 grid-cols-12 gap-0 motion-reduce:h-[100svh] motion-reduce:w-full">
+              {/* Coluna Esquerda (67vw): Fotos Horizontais de Alta Resolução (Claquete e Obras Abstratas inteiras) */}
+              <div className="col-span-8 grid h-full grid-rows-2 gap-0">
+                <MosaicPhoto
+                  item={SOBRE_MOSAIC_BOTTOM.detailsHorizontal[0]}
+                  loading="eager"
+                  sizes="67vw"
+                  className="h-full w-full"
+                />
+                <MosaicPhoto
+                  item={SOBRE_MOSAIC_BOTTOM.detailsHorizontal[1]}
+                  loading="eager"
+                  sizes="67vw"
+                  className="h-full w-full"
+                />
+              </div>
+
+              {/* Coluna Direita (33vw): Porta de Vidro (40% da altura) + Estante com Xadrez cromado, livros e Câmera Yashica inteiros (60% da altura) */}
+              <div className="col-span-4 flex h-full flex-col">
+                <MosaicPhoto
+                  item={SOBRE_MOSAIC_BOTTOM.detailsVertical[0]}
+                  loading="eager"
+                  sizes="34vw"
+                  className="h-[40%] w-full"
+                />
+                <MosaicPhoto
+                  item={SOBRE_MOSAIC_BOTTOM.detailsVertical[1]}
+                  loading="eager"
+                  sizes="34vw"
+                  className="h-[60%] w-full"
+                />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ==================== MOBILE & TABLET RETRATO (< lg): MOSAICO VERTICAL CONTÍNUO ==================== */}
+      {/* ==================== MOBILE & TABLET RETRATO (< lg): MOSAICO VERTICAL EQUILIBRADO ==================== */}
       <div className="w-full lg:hidden">
-        {/* Foto Hero inicial logo abaixo do texto (proporção paisagem no mobile para evitar cortes laterais excessivos) */}
+        {/* Foto Hero inicial logo abaixo do texto */}
         <MosaicPhoto
           item={SOBRE_HERO_IMAGE}
           priority
@@ -217,16 +246,64 @@ export function Sobre() {
           className="aspect-[4/3] w-full sm:aspect-[16/10]"
         />
 
-        {/* Grid contínuo de 2 colunas com proporção uniforme para os 5 pares simétricos (zero espaços vazios) */}
-        <div className="grid w-full grid-cols-2 gap-0">
-          {SOBRE_MOBILE_GALLERY.map((item) => (
-            <MosaicPhoto
-              key={item.id}
-              item={item}
-              sizes="50vw"
-              className="aspect-[4/3] w-full sm:aspect-[16/11]"
-            />
-          ))}
+        {/* Bloco 1: Salas executivas e reuniões (2 pares balanceados) */}
+        <div className="flex w-full flex-col">
+          {SOBRE_MOBILE_ROWS_TOP.map((row) => {
+            const totalAspect = row.reduce((sum, item) => sum + item.aspect, 0);
+            return (
+              <div key={row.map((item) => item.id).join("-")} className="flex w-full">
+                {row.map((item) => (
+                  <MosaicPhoto
+                    key={item.id}
+                    item={item}
+                    sizes={`${Math.ceil((item.aspect / totalAspect) * 100)}vw`}
+                    className="min-w-0"
+                    style={{ flex: `${item.aspect} 1 0%`, aspectRatio: item.aspect }}
+                  />
+                ))}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Destaque Lounge Criativo em largura total (100vw com proporção panorâmica real: letreiro + manifesto inteiros) */}
+        <MosaicPhoto
+          item={SOBRE_MOBILE_LOUNGE}
+          loading="lazy"
+          sizes="100vw"
+          className="aspect-[16/10] w-full sm:aspect-[16/9]"
+        />
+
+        {/* Bloco 2: Trio vertical de arquitetura & equipamentos (cada foto com proporção vertical nativa) */}
+        <div className="flex w-full">
+          {(() => {
+            const totalAspect = SOBRE_MOBILE_ROW_TRIO.reduce((sum, item) => sum + item.aspect, 0);
+            return SOBRE_MOBILE_ROW_TRIO.map((item) => (
+              <MosaicPhoto
+                key={item.id}
+                item={item}
+                sizes={`${Math.ceil((item.aspect / totalAspect) * 100)}vw`}
+                className="min-w-0"
+                style={{ flex: `${item.aspect} 1 0%`, aspectRatio: item.aspect }}
+              />
+            ));
+          })()}
+        </div>
+
+        {/* Bloco 3: Dupla horizontal de cultura & arte (obras abstratas e claquete com aspect ~1.5 real, zero corte) */}
+        <div className="flex w-full">
+          {(() => {
+            const totalAspect = SOBRE_MOBILE_ROW_DUO.reduce((sum, item) => sum + item.aspect, 0);
+            return SOBRE_MOBILE_ROW_DUO.map((item) => (
+              <MosaicPhoto
+                key={item.id}
+                item={item}
+                sizes={`${Math.ceil((item.aspect / totalAspect) * 100)}vw`}
+                className="min-w-0"
+                style={{ flex: `${item.aspect} 1 0%`, aspectRatio: item.aspect }}
+              />
+            ));
+          })()}
         </div>
       </div>
     </section>

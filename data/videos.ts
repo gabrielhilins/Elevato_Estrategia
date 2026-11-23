@@ -83,6 +83,11 @@ export const VIDEO_WORKS: VideoWork[] = [
     videoUrl: "/video/hero/destaque/23-09-1.webm",
     poster: "/img/videos/hero/23-09-1.webp",
   },
+  {
+    id: "evento-video-01",
+    videoUrl: "/video/hero/destaque/evento-video-01.webm",
+    poster: "/img/videos/hero/evento-video-01.webp",
+  },
 ];
 
 export const OTHER_VIDEO_WORKS: VideoWork[] = [

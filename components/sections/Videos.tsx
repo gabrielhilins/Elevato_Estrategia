@@ -246,6 +246,10 @@ export function Videos() {
       done += 1;
       if (done >= initialVideos.length) {
         setAllLoaded(true);
+        (
+          window as Window & { __elevatoVideosPostersReady?: boolean }
+        ).__elevatoVideosPostersReady = true;
+        window.dispatchEvent(new CustomEvent("elevato:videos-posters-ready"));
       }
     };
 
@@ -257,7 +261,13 @@ export function Videos() {
     });
 
     const timer = window.setTimeout(() => {
-      if (!cancelled) setAllLoaded(true);
+      if (!cancelled) {
+        setAllLoaded(true);
+        (
+          window as Window & { __elevatoVideosPostersReady?: boolean }
+        ).__elevatoVideosPostersReady = true;
+        window.dispatchEvent(new CustomEvent("elevato:videos-posters-ready"));
+      }
     }, 1500);
 
     return () => {

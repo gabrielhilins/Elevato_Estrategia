@@ -9,6 +9,7 @@ export interface ContatoPayload {
   instagram: string;
   segmento: string;
   segmentoOutro?: string;
+  servicoInteresse?: string;
   objetivos: string[];
   faturamento: string;
   cargo: string;
@@ -32,10 +33,12 @@ function escapeHtml(value: string): string {
 }
 
 function getSmtpConfig() {
-  const host = process.env.SMTP_HOST?.trim();
-  const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
-  const port = Number.parseInt(process.env.SMTP_PORT || "587", 10);
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const host =
+    process.env.SMTP_HOST?.trim() || (resendApiKey ? "smtp.resend.com" : "");
+  const user = process.env.SMTP_USER?.trim() || (resendApiKey ? "resend" : "");
+  const pass = process.env.SMTP_PASS?.trim() || resendApiKey || "";
+  const port = Number.parseInt(process.env.SMTP_PORT || "465", 10);
   const secure =
     process.env.SMTP_SECURE === "true" ||
     (process.env.SMTP_SECURE !== "false" && port === 465);
@@ -73,6 +76,13 @@ function getMailTransporter() {
 }
 
 function buildEmailText(data: ContatoPayload, segmentoFinal: string): string {
+  const escopoLinhas = data.servicoInteresse
+    ? [`Solução escolhida: ${data.servicoInteresse}`]
+    : [
+        "O que busca com a agência:",
+        ...data.objetivos.map((item) => `  - ${item}`),
+      ];
+
   return [
     "ELEVATO ESTRATÉGIA — NOVO LEAD QUALIFICADO",
     "==========================================",
@@ -85,8 +95,7 @@ function buildEmailText(data: ContatoPayload, segmentoFinal: string): string {
     `Segmento: ${segmentoFinal}`,
     "",
     "02. ESCOPO & MOMENTO DA MARCA",
-    "O que busca com a agência:",
-    ...data.objetivos.map((item) => `  - ${item}`),
+    ...escopoLinhas,
     `Faturamento Médio Mensal: ${data.faturamento}`,
     `Cargo: ${data.cargo}`,
   ].join("\n");
@@ -101,6 +110,20 @@ function buildEmailHtml(data: ContatoPayload, segmentoFinal: string): string {
         )}</li>`,
     )
     .join("");
+
+  const escopoHtml = data.servicoInteresse
+    ? `<div style="margin-bottom:16px;">
+        <p style="margin:0 0 8px;color:#c0afd1;font-size:13px;">Solução escolhida:</p>
+        <div style="display:inline-block;padding:8px 14px;background:#2b1b4d;border:1px solid rgba(168,85,255,0.45);border-radius:8px;color:#f7f7f5;font-size:14px;font-weight:600;">
+          ${escapeHtml(data.servicoInteresse)}
+        </div>
+      </div>`
+    : `<div style="margin-bottom:16px;">
+        <p style="margin:0 0 8px;color:#c0afd1;font-size:13px;">O que busca com a agência:</p>
+        <ul style="list-style:none;padding:0;margin:0;">
+          ${objetivosHtml}
+        </ul>
+      </div>`;
 
   return `
 <!DOCTYPE html>
@@ -149,12 +172,7 @@ function buildEmailHtml(data: ContatoPayload, segmentoFinal: string): string {
       <h2 style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#a855ff;margin:0 0 12px;">
         02. Escopo &amp; Momento da Marca
       </h2>
-      <div style="margin-bottom:16px;">
-        <p style="margin:0 0 8px;color:#c0afd1;font-size:13px;">O que busca com a agência:</p>
-        <ul style="list-style:none;padding:0;margin:0;">
-          ${objetivosHtml}
-        </ul>
-      </div>
+      ${escopoHtml}
 
       <table style="width:100%;border-collapse:collapse;">
         <tr>
@@ -203,6 +221,10 @@ export async function POST(request: Request) {
       typeof body.segmento === "string" ? body.segmento.trim() : "";
     const segmentoOutro =
       typeof body.segmentoOutro === "string" ? body.segmentoOutro.trim() : "";
+    const servicoInteresse =
+      typeof body.servicoInteresse === "string"
+        ? body.servicoInteresse.trim()
+        : "";
     const objetivos = Array.isArray(body.objetivos)
       ? body.objetivos
           .filter((item): item is string => typeof item === "string")
@@ -257,7 +279,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (objetivos.length === 0) {
+    if (!servicoInteresse && objetivos.length === 0) {
       return NextResponse.json(
         {
           error:
@@ -291,7 +313,13 @@ export async function POST(request: Request) {
       instagram,
       segmento,
       segmentoOutro,
-      objetivos,
+      servicoInteresse: servicoInteresse || undefined,
+      objetivos:
+        objetivos.length > 0
+          ? objetivos
+          : servicoInteresse
+            ? [servicoInteresse]
+            : [],
       faturamento,
       cargo,
     };
@@ -326,15 +354,17 @@ export async function POST(request: Request) {
       });
     }
 
-    const smtpUser = process.env.SMTP_USER!.trim();
     const fromEmail = sanitizeHeaderValue(
-      process.env.CONTACT_FROM_EMAIL || `Elevato Estratégia <${smtpUser}>`,
+      process.env.CONTACT_FROM_EMAIL ||
+        "GGABS TECH & DESIGN <gabriel@ggabstechdesign.com.br>",
     );
     const toEmail = sanitizeHeaderValue(
-      process.env.CONTACT_TO_EMAIL || "elevatoestrategia@gmail.com",
+      process.env.CONTACT_TO_EMAIL || "ivan_i.b.m@hotmail.com",
     );
     const subject = sanitizeHeaderValue(
-      `[Novo Lead Elevato] ${nome} — ${segmentoFinal}`,
+      servicoInteresse
+        ? `[Novo Lead Elevato · ${servicoInteresse}] ${nome} — ${segmentoFinal}`
+        : `[Novo Lead Elevato] ${nome} — ${segmentoFinal}`,
     );
     const replyTo = sanitizeHeaderValue(`${nome} <${email}>`);
 
