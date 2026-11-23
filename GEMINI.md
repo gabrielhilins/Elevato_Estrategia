@@ -11,7 +11,7 @@
 - **UI:** React `19.3` + TypeScript `5` + Tailwind CSS `4.3` + Fonte principal `Manrope` (`next/font/google`)
 - **Motion & Scroll:** `lenis` (`lenis/react`), `aos`, `motion`, `gsap`
 - **Mapas & Gráficos:** `d3-geo`, `topojson-client`, `world-atlas`, Canvas 2D + SVG determinístico SSR (`RidgelineMountains`) e shader/gradiente (`Grainient`)
-- **Rotas:** `/` (landing page principal) e `/videos` (`app/videos/page.tsx` com `NavbarSecundario`, `AllVideosGrid` e `Footer` simplificado)
+- **Rotas:** `/` (landing page principal), `/videos` (`app/videos/page.tsx` com `NavbarSecundario`, `AllVideosGrid` e `Footer` simplificado) e `/contato` (`app/contato/page.tsx` com `NavbarSecundario`, `ContatoForm`, `FooterContato` e envio via `app/api/contato/route.ts` com `nodemailer`)
 - **Idioma da interface e comunicação:** Português do Brasil (`pt-BR`)
 
 ---
@@ -87,6 +87,9 @@
   - Frase *"sabe como fazer isso."* em estilo marca-texto (`bg-brand text-white`); dois botões de ação (WhatsApp primário + Instagram outline roxo).
 - **Footer (`Footer.tsx`):**
   - Sem borda superior (`border-t`) e sem linha vertical central; degradê condicional (branco → roxo no Light / preto → roxo no Dark), logos `Logo 2 light.svg` e `Logo 2 dark.svg`, copyright quebrado em 2 linhas, assinatura `DevelopedBy` da GGABS e props opcionais `hideGrid` e `backToHome` para rotas secundárias.
+
+### 3.4 Organização de Dados & Arrays Estáticos (`data/`)
+- **Regra obrigatória de separação de dados:** Sempre extrair arrays estáticos de opções, listas, catálogos, métricas ou conteúdos para arquivos TypeScript dedicados dentro de `data/` (ex.: `data/form.ts`, `data/servicos.ts`, `data/videos.ts`, `data/portfolio.ts`, `data/resultados.ts`, `data/depoimentos.ts`, `data/sobre.ts`, `data/onde-chegamos.ts`), importando-os nos componentes de UI em vez de declarar arrays longos diretamente nos arquivos `.tsx`.
 
 ---
 

@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FiArrowDown, FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import GradientText from "@/components/ui/GradientText";
 import { RidgelineMountains } from "@/components/ui/RidgelineMountains";
 
@@ -304,7 +305,7 @@ export function Hero() {
           </p>
         </div>
 
-        {/* Ações principais + Indicador de rolagem — Entrada suave junto com os Vídeos após a copy */}
+        {/* Ação principal — Entrada suave junto com os Vídeos após a copy */}
         <div
           className={`w-full transition-[opacity,transform] duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             actionsVisible
@@ -312,16 +313,15 @@ export function Hero() {
               : "pointer-events-none translate-y-4 scale-[0.98] opacity-0"
           }`}
         >
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8 sm:gap-4">
-            {/* CTA Primário chamativo estilo Noite Violeta (Resultados) com ícone circular branco e setinha subindo no hover */}
-            <a
-              href="#contato"
-              className="group relative inline-flex min-h-[46px] items-center justify-center gap-3 overflow-hidden rounded-full border border-[#8A3FFC]/35 bg-[linear-gradient(125deg,#1B0B33_0%,#2E1055_38%,#4C2F85_74%,#6C2BFF_100%)] py-2 pl-6 pr-2.5 text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-white shadow-[0_14px_34px_-8px_rgba(46,16,85,0.62),0_0_24px_-6px_rgba(108,43,255,0.45)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:border-[#C526FF]/50 hover:shadow-[0_18px_42px_-8px_rgba(76,47,133,0.75),0_0_30px_-4px_rgba(138,63,252,0.55)] active:scale-[0.98] sm:min-h-[48px] sm:pl-7 sm:pr-3 sm:text-[15.5px]"
+          <div className="mt-7 flex w-full items-center justify-center sm:mt-8">
+            <Link
+              href="/contato"
+              className="group relative inline-flex min-h-[46px] items-center justify-center gap-3 overflow-hidden rounded-full bg-[linear-gradient(135deg,#C526FF_0%,#8A3FFC_48%,#6C2BFF_100%)] py-2 pl-6 pr-2.5 text-[14.5px] font-semibold leading-none tracking-[-0.01em] text-white shadow-[0_14px_34px_-8px_rgba(138,63,252,0.55),0_0_24px_-6px_rgba(197,38,255,0.45)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:shadow-[0_18px_42px_-8px_rgba(138,63,252,0.72),0_0_32px_-4px_rgba(197,38,255,0.6)] active:scale-[0.98] sm:min-h-[48px] sm:pl-7 sm:pr-3 sm:text-[15.5px]"
             >
-              <span>Quero subir de nível</span>
+              <span>Quero saber mais informações</span>
               <span
                 aria-hidden="true"
-                className="relative grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-[#5B1EE6] shadow-sm sm:h-[30px] sm:w-[30px]"
+                className="relative grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-[#6C2BFF] shadow-sm sm:h-[30px] sm:w-[30px]"
               >
                 <FiArrowUpRight
                   strokeWidth={2.5}
@@ -332,24 +332,8 @@ export function Hero() {
                   className="absolute h-4 w-4 -translate-x-[150%] translate-y-[150%] transition-transform duration-300 ease-in-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:delay-100"
                 />
               </span>
-            </a>
-
-            {/* Ação secundária discreta ao lado para não competir com o CTA principal */}
-            <a
-              href="#servicos"
-              className="group inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-border-strong/75 bg-surface/55 px-5 py-2.5 text-[13.5px] font-medium leading-none tracking-[-0.01em] text-secondary backdrop-blur-sm transition-all duration-200 ease-[var(--ease-elevato)] hover:-translate-y-px hover:border-brand/35 hover:text-primary sm:min-h-[46px] sm:text-[14px] dark:bg-surface/40 dark:hover:border-brand-accent/45 dark:hover:text-white"
-            >
-              <span>Saiba mais</span>
-              <FiArrowDown
-                aria-hidden="true"
-                className="h-3.5 w-3.5 text-secondary transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:translate-y-0.5 group-hover:text-brand dark:group-hover:text-brand-lilac"
-              />
-            </a>
+            </Link>
           </div>
-
-          <p className="mt-3.5 text-center font-sans text-[11.5px] tracking-[0.02em] text-secondary dark:text-white/75 sm:text-[12px]">
-            Deslize para conhecer mais sobre a agência
-          </p>
         </div>
       </div>
     </section>

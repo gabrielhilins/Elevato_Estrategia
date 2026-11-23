@@ -26,8 +26,8 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
         className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-brand/55 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:via-brand-accent/70"
       />
 
-      {/* Cabeçalho do card: avatar circular, nome e empresa com altura padronizada */}
-      <div className="flex items-start justify-between gap-4 md:min-h-[68px]">
+      {/* Cabeçalho do card: avatar circular, nome e empresa */}
+      <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft sm:h-13 sm:w-13">
             {item.avatar ? (
@@ -68,9 +68,9 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
         </span>
       </div>
 
-      {/* Texto do depoimento justificado */}
-      <blockquote className="mt-5 flex-1 border-t border-border-subtle pt-5">
-        <p className="text-justify font-sans text-[0.9375rem] leading-[1.68] text-primary/85 sm:text-[0.96875rem]">
+      {/* Texto do depoimento alinhado à esquerda para evitar espaçamentos irregulares entre palavras */}
+      <blockquote className="mt-4 flex-1 border-t border-border-subtle pt-4">
+        <p className="text-left font-sans text-[0.9375rem] leading-[1.68] text-primary/85 sm:text-[0.96875rem]">
           &ldquo;{item.quote}&rdquo;
         </p>
       </blockquote>
@@ -135,7 +135,7 @@ export function Depoimentos() {
                 key={item.id}
                 data-aos="fade-up"
                 data-aos-delay={index * 90}
-                className={gridClassName}
+                className={`${gridClassName} h-full`}
               >
                 <TestimonialCard item={item} />
               </div>

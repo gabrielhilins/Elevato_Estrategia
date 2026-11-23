@@ -75,7 +75,7 @@ export const PORTFOLIO_DESIGN_CONTENT = {
     },
     {
       id: "videos-institucionais" as const,
-      label: "Audiovisual",
+      label: "Campanhas",
       description: "Produções audiovisuais cinematográficas para fortalecer marcas.",
     },
   ],

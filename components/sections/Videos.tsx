@@ -502,14 +502,6 @@ export function Videos() {
                     shouldPlay={shouldPlayCarouselVideos}
                   />
 
-                  {/* Cantoneiras técnicas de seta (⌝ / ⌞) exclusivas no card central ativo */}
-                  {isActive && (
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
-                      <span className="absolute right-3 top-3 h-2.5 w-2.5 border-r-[1.5px] border-t-[1.5px] border-white/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      <span className="absolute bottom-3 left-3 h-2.5 w-2.5 border-b-[1.5px] border-l-[1.5px] border-white/45 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:translate-y-0.5" />
-                    </div>
-                  )}
-
                   {/* Botão de ação na parte inferior: Clique para ver em tela cheia (sem fundo) */}
                   <div className="pointer-events-none absolute inset-x-0 bottom-3.5 z-10 flex items-center justify-center px-2 sm:bottom-4">
                     <span className="inline-flex items-center gap-1.5 bg-transparent px-2 py-1 text-[10.5px] font-medium tracking-tight text-white/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] [transform:translateZ(0)] [-webkit-font-smoothing:subpixel-antialiased] transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:scale-105 group-hover:text-white sm:text-[11.5px]">

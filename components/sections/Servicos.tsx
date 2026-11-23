@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { IconType } from "react-icons";
 import {
@@ -168,8 +169,8 @@ function ServiceCard({ service }: { service: ServiceItem }) {
 
       {/* Botão fixado na base */}
       <div className="mt-auto pt-4.5">
-        <a
-          href="#contato"
+        <Link
+          href="/contato"
           onPointerDown={(e) => e.stopPropagation()}
           aria-label={`Saiba mais sobre ${service.name}`}
           className={`group/btn inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-[0.84375rem] font-semibold tracking-[-0.01em] transition-all duration-200 ease-[var(--ease-elevato)] ${
@@ -183,7 +184,7 @@ function ServiceCard({ service }: { service: ServiceItem }) {
             aria-hidden="true"
             className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
           />
-        </a>
+        </Link>
       </div>
     </article>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { FaInstagram } from "react-icons/fa6";
@@ -169,11 +170,9 @@ export function CTA() {
               </h2>
 
               <div className="mt-9 flex w-full flex-col items-center gap-3.5 sm:mt-10 sm:w-auto lg:items-start">
-                {/* Botão Primário: WhatsApp */}
-                <a
-                  href="https://wa.me/5527981446677?text=Ol%C3%A1!%20Quero%20contar%20a%20hist%C3%B3ria%20da%20minha%20marca%20com%20a%20Elevato%20Estrat%C3%A9gia."
-                  target="_blank"
-                  rel="noopener noreferrer"
+                {/* Botão Primário: Página de Contato */}
+                <Link
+                  href="/contato"
                   className="group relative inline-flex min-h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-brand px-7 py-3.5 font-sans text-[0.96875rem] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_10px_24px_-10px_rgba(108,43,255,0.55)] transition-all duration-300 ease-[var(--ease-elevato)] hover:-translate-y-px hover:bg-brand-hover hover:shadow-[0_14px_28px_-10px_rgba(138,63,252,0.65)] sm:w-auto"
                 >
                   <span className="relative">
@@ -183,7 +182,7 @@ export function CTA() {
                     aria-hidden="true"
                     className="relative h-4 w-4 shrink-0 transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
-                </a>
+                </Link>
 
                 {/* Botão Secundário: Acompanhe a Elevato no Instagram */}
                 <a
@@ -208,40 +207,24 @@ export function CTA() {
             {/* ==================== ILUSTRAÇÃO UNIFICADA: SETA OFICIAL + INSTAGRAMS + FUNDADORES (COLADO NA BASE DO CARD) ==================== */}
             <div className="relative -mb-12 flex flex-col items-center justify-end self-end pt-4 sm:-mb-16 lg:col-span-7 lg:-mb-18 lg:pt-0 xl:-mb-20">
               <div className="relative flex w-full max-w-[660px] flex-col items-center justify-end">
-                {/* CAMADA 1: Seta Oficial da Elevato (vetorial pura sem filter: drop-shadow para evitar artefato de quadrado preto na GPU mobile) */}
+                {/* CAMADA 1: Seta Oficial da Elevato */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute left-1/2 -top-2 z-0 -translate-x-1/2 sm:-top-4 lg:-top-6"
                 >
-                  {/* Brilho radial suave em CSS puro substituindo drop-shadow no SVG */}
+                  {/* Brilho radial suave em CSS puro substituindo drop-shadow */}
                   <div className="pointer-events-none absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(138,63,252,0.28)_0%,rgba(197,38,255,0.08)_45%,transparent_72%)]" />
-                  <svg
-                    viewBox="0 0 351 323"
-                    fill="none"
-                    className="relative h-[230px] w-[250px] sm:h-[300px] sm:w-[326px] lg:h-[340px] lg:w-[370px]"
-                  >
-                    <defs>
-                      <linearGradient
-                        id="cta-official-arrow-grad"
-                        x1="8%"
-                        y1="92%"
-                        x2="92%"
-                        y2="10%"
-                      >
-                        <stop offset="0%" stopColor="#C526FF" stopOpacity="0.05" />
-                        <stop offset="48%" stopColor="#8A3FFC" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="#9B6BFF" stopOpacity="0.32" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M320 42H74C54.1177 42 38 58.1177 38 78V100H213L8 290H96L260 135V290H284C303.882 290 320 273.882 320 254V42Z"
-                      fill="url(#cta-official-arrow-grad)"
-                    />
-                  </svg>
+                  <Image
+                    src="/img/marca/setinha branca.png"
+                    alt=""
+                    width={370}
+                    height={340}
+                    className="relative h-[230px] w-[250px] select-none object-contain opacity-20 sm:h-[300px] sm:w-[326px] lg:h-[340px] lg:w-[370px]"
+                  />
                 </div>
 
                 {/* CAMADA 2: Telas do Instagram inclinadas e abertas simetricamente nas laterais para ficarem bem visíveis */}
-                <div className="pointer-events-none absolute inset-x-0 top-[6%] z-10 flex items-center justify-between px-0 sm:top-[8%] lg:top-[9%]">
+                <div className="pointer-events-none absolute inset-x-0 top-[4%] z-10 flex items-center justify-between px-0 sm:top-[6%] lg:top-[7%]">
                   <div
                     data-aos="fade-right"
                     data-aos-delay="180"
@@ -279,21 +262,21 @@ export function CTA() {
                   </div>
                 </div>
 
-                {/* CAMADA 3: Retrato recortado dos Fundadores sobressaindo à frente e acima do card, sem aumentar a altura do card */}
+                {/* CAMADA 3: Retrato recortado dos Fundadores contornado apenas por moldura sutil transparente */}
                 <div
                   data-aos="zoom-in-up"
                   data-aos-delay="140"
                   data-aos-duration="850"
-                  className="pointer-events-none relative z-20 w-[90%] max-w-[390px] sm:w-[80%] sm:max-w-[440px] lg:w-[84%] lg:max-w-[465px]"
+                  className="pointer-events-none relative z-20 w-[92%] max-w-[360px] sm:w-[78%] sm:max-w-[410px] lg:w-[80%] lg:max-w-[435px] xl:max-w-[455px]"
                 >
-                  <div className="relative aspect-[1100/1204] w-full">
+                  <div className="relative aspect-[1024/1305] w-full overflow-hidden rounded-t-[26px] border-x border-t border-white/18 bg-transparent shadow-[0_0_28px_-6px_rgba(168,85,255,0.32)] sm:rounded-t-[32px]">
                     <Image
                       src="/img/fundadores/fundadores-cutout.webp"
                       alt="Fundadores da Elevato Estratégia"
                       fill
                       unoptimized
                       priority={false}
-                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 440px, 465px"
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 410px, 455px"
                       className="select-none object-contain object-bottom lg:drop-shadow-[0_24px_48px_rgba(7,5,14,0.85)]"
                     />
                   </div>

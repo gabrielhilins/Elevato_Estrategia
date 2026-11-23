@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { FiSun, FiMoon, FiArrowUpRight, FiX } from "react-icons/fi";
+import { FiSun, FiMoon, FiArrowUpRight } from "react-icons/fi";
 import { FaInstagram } from "react-icons/fa6";
-import { IoMenu } from "react-icons/io5";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 const NAV_LINKS = [
@@ -68,7 +67,6 @@ function ThemeToggleButton({ compact = false }: { compact?: boolean }) {
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState<string>("");
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -120,41 +118,17 @@ export function Navbar() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!isMenuOpen) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsMenuOpen(false);
-      }
-    };
-
-    const onResize = () => {
-      if (window.innerWidth >= 1024) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", onResize);
-
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [isMenuOpen]);
-
   return (
     <>
       <header
         aria-label="Navegação principal"
-        className={`pointer-events-none fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[var(--ease-elevato)] ${
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[var(--ease-elevato)] ${
           isScrolled ? "px-3 pt-3 sm:px-6 lg:px-8" : "px-3 pt-3 sm:px-6 lg:px-8 lg:pt-4"
         }`}
       >
         <nav
           aria-label="Menu principal"
-          className={`pointer-events-auto relative mx-auto flex max-w-[1240px] items-center justify-between rounded-full border px-3 sm:px-4 transition-all duration-500 ease-[var(--ease-elevato)] lg:px-7 ${
+          className={`relative mx-auto flex max-w-[1240px] items-center justify-between rounded-full border px-3 sm:px-4 transition-all duration-500 ease-[var(--ease-elevato)] lg:px-7 ${
             isScrolled
               ? "h-[60px] liquid-glass-strong border-border-subtle shadow-[0_14px_38px_-14px_rgba(8,8,10,0.18)] sm:h-[62px] lg:h-[68px] dark:shadow-[0_18px_48px_-12px_rgba(0,0,0,0.7)]"
               : "h-[60px] border-border-subtle bg-[var(--glass-bg-strong)] shadow-[0_14px_38px_-14px_rgba(8,8,10,0.18)] backdrop-blur-xl sm:h-[62px] dark:shadow-[0_18px_48px_-12px_rgba(0,0,0,0.7)] lg:h-[76px] lg:border-transparent lg:bg-transparent lg:shadow-none lg:backdrop-blur-none lg:dark:shadow-none"
@@ -262,108 +236,32 @@ export function Navbar() {
               />
             </a>
 
-            <div className="flex items-center gap-1 sm:gap-1.5">
+            <div className="flex items-center gap-1 sm:gap-2">
               {/* Instagram Mobile sem fundo */}
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram da Elevato Estratégia"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-secondary transition-colors hover:text-brand dark:hover:text-brand-lilac"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-secondary transition-colors hover:text-brand dark:hover:text-brand-lilac"
               >
-                <FaInstagram className="h-[18px] w-[18px]" />
+                <FaInstagram className="h-[17px] w-[17px]" />
               </a>
 
               {/* Botão de Tema Mobile sem fundo */}
               <ThemeToggleButton compact />
 
-              {/* Botão Menu Hambúrguer Mobile */}
-              <button
-                type="button"
-                onClick={() => setIsMenuOpen((prev) => !prev)}
-                aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
-                aria-expanded={isMenuOpen}
-                aria-controls="mobile-nav-drawer"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-secondary transition-colors duration-200 hover:text-brand dark:hover:text-brand-lilac"
+              {/* Botão Entre em Contato Mobile */}
+              <a
+                href="#contato"
+                className="group ml-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-3.5 py-2 text-[12px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_8px_18px_-8px_rgba(108,43,255,0.45)] transition-all duration-200 active:scale-95 sm:px-4 sm:py-2.5 sm:text-[13.5px]"
               >
-                {isMenuOpen ? (
-                  <FiX aria-hidden="true" className="h-[22px] w-[22px]" />
-                ) : (
-                  <IoMenu aria-hidden="true" className="h-[24px] w-[24px]" />
-                )}
-              </button>
+                <span>Entre em contato</span>
+                <FiArrowUpRight className="h-3 w-3 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
             </div>
           </div>
         </nav>
-
-        {/* ==================== MENU DRAWER MOBILE (< lg) ==================== */}
-        <div
-          id="mobile-nav-drawer"
-          role="dialog"
-          aria-label="Menu de navegação móvel"
-          aria-hidden={!isMenuOpen}
-          className={`mx-auto mt-2.5 max-w-[1240px] origin-top rounded-[24px] border border-border-subtle bg-[var(--glass-bg-strong)] p-5 shadow-[0_20px_48px_-14px_rgba(8,8,10,0.24)] backdrop-blur-2xl transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-elevato)] lg:hidden dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.75)] ${
-            isMenuOpen
-              ? "visible pointer-events-auto translate-y-0 scale-100 opacity-100"
-              : "invisible pointer-events-none -translate-y-2.5 scale-[0.97] opacity-0"
-          }`}
-        >
-          <ul className="flex flex-col gap-1">
-            {NAV_LINKS.map((link, index) => {
-              const isActive = activeHref === link.href;
-              return (
-                <li
-                  key={link.href}
-                  style={{
-                    transitionDelay: isMenuOpen ? `${50 + index * 35}ms` : "0ms",
-                  }}
-                  className={`transition-[opacity,transform] duration-300 ease-[var(--ease-elevato)] ${
-                    isMenuOpen
-                      ? "translate-y-0 opacity-100"
-                      : "-translate-y-1.5 opacity-0"
-                  }`}
-                >
-                  <a
-                    href={link.href}
-                    tabIndex={isMenuOpen ? undefined : -1}
-                    onClick={() => setIsMenuOpen(false)}
-                    aria-current={isActive ? "location" : undefined}
-                    className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-200 hover:bg-brand/8 hover:text-brand dark:hover:bg-white/[0.06] dark:hover:text-brand-lilac ${
-                      isActive
-                        ? "bg-brand/8 text-brand dark:bg-white/[0.06] dark:text-brand-lilac"
-                        : "text-primary"
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div
-            style={{
-              transitionDelay: isMenuOpen
-                ? `${50 + NAV_LINKS.length * 35}ms`
-                : "0ms",
-            }}
-            className={`mt-4 border-t border-border-subtle pt-4 transition-[opacity,transform] duration-300 ease-[var(--ease-elevato)] ${
-              isMenuOpen
-                ? "translate-y-0 opacity-100"
-                : "translate-y-1.5 opacity-0"
-            }`}
-          >
-            <a
-              href="#contato"
-              tabIndex={isMenuOpen ? undefined : -1}
-              onClick={() => setIsMenuOpen(false)}
-              className="group flex w-full items-center justify-center gap-1.5 rounded-full bg-brand px-5 py-3 text-[14px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_10px_24px_-8px_rgba(108,43,255,0.5)] transition-all duration-200 hover:bg-brand-hover active:scale-[0.98]"
-            >
-              <span>Entre em contato</span>
-              <FiArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </div>
-        </div>
       </header>
     </>
   );

@@ -1,4 +1,4 @@
-import { FrameArrow } from "@/components/ui/FrameStrip";
+import Image from "next/image";
 
 export function Posicionamento() {
   return (
@@ -18,7 +18,13 @@ export function Posicionamento() {
         <div
           className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(108,43,255,0.08)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(108,43,255,0.16)_0%,transparent_72%)]"
         />
-        <FrameArrow className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 text-primary opacity-[0.035] sm:h-[260px] sm:w-[260px] dark:text-white dark:opacity-[0.035]" />
+        <Image
+          src="/img/marca/setinha branca.png"
+          alt=""
+          width={260}
+          height={260}
+          className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 object-contain opacity-[0.04] invert sm:h-[260px] sm:w-[260px] dark:invert-0"
+        />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
