@@ -208,15 +208,17 @@ export function CTA() {
             {/* ==================== ILUSTRAÇÃO UNIFICADA: SETA OFICIAL + INSTAGRAMS + FUNDADORES (COLADO NA BASE DO CARD) ==================== */}
             <div className="relative -mb-12 flex flex-col items-center justify-end self-end pt-4 sm:-mb-16 lg:col-span-7 lg:-mb-18 lg:pt-0 xl:-mb-20">
               <div className="relative flex w-full max-w-[660px] flex-col items-center justify-end">
-                {/* CAMADA 1: Seta Oficial da Elevato (vetorial pura, fiel ao formato da marca) com opacidade atrás dos fundadores */}
+                {/* CAMADA 1: Seta Oficial da Elevato (vetorial pura sem filter: drop-shadow para evitar artefato de quadrado preto na GPU mobile) */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute left-1/2 -top-2 z-0 -translate-x-1/2 sm:-top-4 lg:-top-6"
                 >
+                  {/* Brilho radial suave em CSS puro substituindo drop-shadow no SVG */}
+                  <div className="pointer-events-none absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(138,63,252,0.28)_0%,rgba(197,38,255,0.08)_45%,transparent_72%)]" />
                   <svg
                     viewBox="0 0 351 323"
                     fill="none"
-                    className="h-[230px] w-[250px] opacity-28 drop-shadow-[0_0_54px_rgba(138,63,252,0.5)] sm:h-[300px] sm:w-[326px] lg:h-[340px] lg:w-[370px]"
+                    className="relative h-[230px] w-[250px] sm:h-[300px] sm:w-[326px] lg:h-[340px] lg:w-[370px]"
                   >
                     <defs>
                       <linearGradient
@@ -226,9 +228,9 @@ export function CTA() {
                         x2="92%"
                         y2="10%"
                       >
-                        <stop offset="0%" stopColor="#C526FF" stopOpacity="0.15" />
-                        <stop offset="48%" stopColor="#8A3FFC" stopOpacity="0.78" />
-                        <stop offset="100%" stopColor="#9B6BFF" stopOpacity="0.95" />
+                        <stop offset="0%" stopColor="#C526FF" stopOpacity="0.05" />
+                        <stop offset="48%" stopColor="#8A3FFC" stopOpacity="0.22" />
+                        <stop offset="100%" stopColor="#9B6BFF" stopOpacity="0.32" />
                       </linearGradient>
                     </defs>
                     <path
@@ -292,7 +294,7 @@ export function CTA() {
                       unoptimized
                       priority={false}
                       sizes="(max-width: 640px) 90vw, (max-width: 1024px) 440px, 465px"
-                      className="select-none object-contain object-bottom drop-shadow-[0_24px_48px_rgba(7,5,14,0.9)]"
+                      className="select-none object-contain object-bottom lg:drop-shadow-[0_24px_48px_rgba(7,5,14,0.85)]"
                     />
                   </div>
                 </div>

@@ -148,13 +148,13 @@ export function Navbar() {
     <>
       <header
         aria-label="Navegação principal"
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[var(--ease-elevato)] ${
+        className={`pointer-events-none fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[var(--ease-elevato)] ${
           isScrolled ? "px-3 pt-3 sm:px-6 lg:px-8" : "px-3 pt-3 sm:px-6 lg:px-8 lg:pt-4"
         }`}
       >
         <nav
           aria-label="Menu principal"
-          className={`relative mx-auto flex max-w-[1240px] items-center justify-between rounded-full border px-3 sm:px-4 transition-all duration-500 ease-[var(--ease-elevato)] lg:px-7 ${
+          className={`pointer-events-auto relative mx-auto flex max-w-[1240px] items-center justify-between rounded-full border px-3 sm:px-4 transition-all duration-500 ease-[var(--ease-elevato)] lg:px-7 ${
             isScrolled
               ? "h-[60px] liquid-glass-strong border-border-subtle shadow-[0_14px_38px_-14px_rgba(8,8,10,0.18)] sm:h-[62px] lg:h-[68px] dark:shadow-[0_18px_48px_-12px_rgba(0,0,0,0.7)]"
               : "h-[60px] border-border-subtle bg-[var(--glass-bg-strong)] shadow-[0_14px_38px_-14px_rgba(8,8,10,0.18)] backdrop-blur-xl sm:h-[62px] dark:shadow-[0_18px_48px_-12px_rgba(0,0,0,0.7)] lg:h-[76px] lg:border-transparent lg:bg-transparent lg:shadow-none lg:backdrop-blur-none lg:dark:shadow-none"
@@ -302,10 +302,10 @@ export function Navbar() {
           role="dialog"
           aria-label="Menu de navegação móvel"
           aria-hidden={!isMenuOpen}
-          className={`mx-auto mt-2.5 max-w-[1240px] origin-top rounded-[24px] border border-border-subtle bg-[var(--glass-bg-strong)] p-5 shadow-[0_20px_48px_-14px_rgba(8,8,10,0.24)] backdrop-blur-2xl transition-[opacity,transform] duration-300 ease-[var(--ease-elevato)] lg:hidden dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.75)] ${
+          className={`mx-auto mt-2.5 max-w-[1240px] origin-top rounded-[24px] border border-border-subtle bg-[var(--glass-bg-strong)] p-5 shadow-[0_20px_48px_-14px_rgba(8,8,10,0.24)] backdrop-blur-2xl transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-elevato)] lg:hidden dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.75)] ${
             isMenuOpen
-              ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
-              : "pointer-events-none -translate-y-2.5 scale-[0.97] opacity-0"
+              ? "visible pointer-events-auto translate-y-0 scale-100 opacity-100"
+              : "invisible pointer-events-none -translate-y-2.5 scale-[0.97] opacity-0"
           }`}
         >
           <ul className="flex flex-col gap-1">

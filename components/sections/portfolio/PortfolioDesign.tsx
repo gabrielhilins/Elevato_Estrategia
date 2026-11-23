@@ -543,9 +543,12 @@ export function PortfolioDesign() {
   const safeCurrentPage =
     totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
 
-  // Recalcula triggers do AOS ao trocar aba ou paginação
+  // Recalcula triggers do AOS ao trocar aba ou paginação (refreshHard garante detecção imediata de nós recém-montados)
   useEffect(() => {
-    const id = window.setTimeout(() => AOS.refresh(), 60);
+    const id = window.setTimeout(() => {
+      AOS.refreshHard();
+      AOS.refresh();
+    }, 60);
     return () => window.clearTimeout(id);
   }, [selectedCategory, safeCurrentPage]);
 
