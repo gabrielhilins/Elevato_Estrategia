@@ -13,17 +13,17 @@ export const FATURAMENTO_OPTIONS: ReadonlyArray<FormOptionItem> = [
 ];
 
 export const SEGMENTO_OPTIONS: ReadonlyArray<FormOptionItem> = [
+  { value: "Clínica/Consultório", label: "Clínica/Consultório" },
+  { value: "E-commerce", label: "E-commerce" },
+  { value: "Educação", label: "Educação" },
+  { value: "Finanças", label: "Finanças" },
+  { value: "Food service", label: "Food service" },
+  { value: "Franquia", label: "Franquia" },
+  { value: "Imobiliária", label: "Imobiliária" },
+  { value: "Indústria", label: "Indústria" },
+  { value: "Instituto", label: "Instituto" },
+  { value: "SAAS", label: "SAAS" },
   { value: "Serviço", label: "Serviço" },
   { value: "Varejo", label: "Varejo" },
-  { value: "E-commerce", label: "E-commerce" },
-  { value: "Clínica/Consultório", label: "Clínica/Consultório" },
-  { value: "Instituto", label: "Instituto" },
-  { value: "Indústria", label: "Indústria" },
-  { value: "SAAS", label: "SAAS" },
-  { value: "Finanças", label: "Finanças" },
-  { value: "Franquia", label: "Franquia" },
-  { value: "Food service", label: "Food service" },
-  { value: "Educação", label: "Educação" },
-  { value: "Imobiliária", label: "Imobiliária" },
   { value: "Outro", label: "Outro" },
 ];

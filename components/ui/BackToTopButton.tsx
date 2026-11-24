@@ -12,7 +12,7 @@ export function BackToTopButton() {
       type="button"
       onClick={scrollToTop}
       aria-label="Voltar ao início da página"
-      className="group inline-flex cursor-pointer items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-primary/50 transition-colors duration-200 hover:text-primary"
+      className="group inline-flex cursor-pointer items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-secondary transition-colors duration-200 hover:text-primary dark:text-muted dark:hover:text-white"
     >
       <span>Voltar ao início</span>
       <FiArrowUp

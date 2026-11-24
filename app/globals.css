@@ -277,6 +277,40 @@ body {
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
 }
 
+/* Estilos exclusivos e isolados da rota /contato (só aplicam enquanto [data-contato-page] estiver montado) */
+html:has([data-contato-page]),
+html:has([data-contato-page]) body {
+  background-color: #180731;
+}
+
+html:has([data-contato-page])::-webkit-scrollbar-track,
+html:has([data-contato-page])::-webkit-scrollbar-corner {
+  background: linear-gradient(180deg, #180731 0%, #2a1255 100%);
+}
+
+html:has([data-contato-page])::-webkit-scrollbar-thumb {
+  background: #f7f7f5;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html:has([data-contato-page])::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+}
+
+html:has([data-contato-page])::-webkit-scrollbar-thumb:active {
+  background: #e2dcf5;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html:has([data-contato-page]) {
+    scrollbar-color: #f7f7f5 #240d4a;
+  }
+}
+
 h1,
 h2,
 h3 {

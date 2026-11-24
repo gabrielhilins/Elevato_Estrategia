@@ -13,7 +13,7 @@ import {
 import { FiArrowUpRight } from "react-icons/fi";
 import { FATURAMENTO_OPTIONS, SEGMENTO_OPTIONS } from "@/data/form";
 import type { ServiceItem } from "@/data/servicos";
-import { ContatoOptionGrid } from "./contato/ContatoOptionGrid";
+import { ContatoSelectField } from "./contato/ContatoSelectField";
 import {
   ContatoSuccessInline,
   ContatoSuccessModal,
@@ -110,10 +110,10 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
     if (target instanceof HTMLInputElement) {
       window.setTimeout(() => target.focus({ preventScroll: true }), 280);
     } else {
-      const innerInput = target.querySelector("input");
-      if (innerInput) {
+      const innerControl = target.querySelector<HTMLElement>("input, button");
+      if (innerControl) {
         window.setTimeout(
-          () => innerInput.focus({ preventScroll: true }),
+          () => innerControl.focus({ preventScroll: true }),
           280,
         );
       }
@@ -259,7 +259,7 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
             className={
               isModalMode
                 ? "relative"
-                : "relative overflow-hidden rounded-[24px] border border-white/15 bg-transparent p-6 sm:rounded-[28px] sm:p-10 lg:p-12"
+                : "relative overflow-visible rounded-[24px] border border-white/15 bg-transparent p-6 sm:rounded-[28px] sm:p-10 lg:p-12"
             }
           >
             {!isModalMode && (
@@ -306,7 +306,7 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
               <div
                 className={
                   isModalMode
-                    ? "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-3"
+                    ? "grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-4"
                     : "grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6"
                 }
               >
@@ -397,7 +397,7 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
             {/* SEÇÃO 2 — QUALIFICAÇÃO (Perguntas 5 e 6) */}
             <section
               aria-labelledby={isModalMode ? undefined : `${formId}-sec-escopo`}
-              className={isModalMode ? "mt-4" : "mt-10 sm:mt-12"}
+              className={isModalMode ? "mt-5" : "mt-10 sm:mt-12"}
             >
               {!isModalMode && (
                 <div className="mb-6 border-b border-white/12 pb-4 sm:mb-7">
@@ -414,71 +414,54 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
                 </div>
               )}
 
-              <ContatoOptionGrid
-                numberLabel="5."
-                question="Qual sua média de faturamento mensal?"
-                ariaLabel="Média de faturamento mensal"
-                options={FATURAMENTO_OPTIONS}
-                value={faturamento}
-                error={errors.faturamento}
-                isModalMode={isModalMode}
-                gridClassName={
+              <div
+                className={
                   isModalMode
-                    ? "grid grid-cols-2 gap-2 sm:grid-cols-3"
-                    : "grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3"
+                    ? "grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-4"
+                    : "grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6"
                 }
-                optionSizeClass={
-                  isModalMode
-                    ? "min-h-[38px] px-2.5 py-1.5"
-                    : "min-h-[50px] px-4 py-3"
-                }
-                optionTextSizeClass={
-                  isModalMode ? "text-[0.78125rem]" : "text-[0.875rem]"
-                }
-                styles={styles}
-                containerRef={(el) => {
-                  fieldRefs.current.faturamento = el;
-                }}
-                onSelect={(nextValue) => {
-                  setFaturamento(nextValue);
-                  clearFieldError("faturamento");
-                }}
-              />
+              >
+                <ContatoSelectField
+                  id={`${formId}-faturamento`}
+                  numberLabel="5."
+                  question="Qual sua média de faturamento mensal?"
+                  placeholder="Selecione a faixa de faturamento"
+                  options={FATURAMENTO_OPTIONS}
+                  value={faturamento}
+                  error={errors.faturamento}
+                  isModalMode={isModalMode}
+                  styles={styles}
+                  containerRef={(el) => {
+                    fieldRefs.current.faturamento = el;
+                  }}
+                  onSelect={(nextValue) => {
+                    setFaturamento(nextValue);
+                    clearFieldError("faturamento");
+                  }}
+                />
 
-              <ContatoOptionGrid
-                numberLabel="6."
-                question="Qual o seu segmento de atuação?"
-                ariaLabel="Segmento de atuação"
-                options={SEGMENTO_OPTIONS}
-                value={segmento}
-                error={errors.segmento}
-                isModalMode={isModalMode}
-                wrapperClassName={isModalMode ? "mt-4" : "mt-8 sm:mt-9"}
-                gridClassName={
-                  isModalMode
-                    ? "grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4"
-                    : "grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4"
-                }
-                optionSizeClass={
-                  isModalMode
-                    ? "min-h-[36px] px-2.5 py-1.5"
-                    : "min-h-[48px] px-3.5 py-2.5"
-                }
-                optionTextSizeClass={
-                  isModalMode ? "text-[0.8125rem]" : "text-[0.875rem]"
-                }
-                styles={styles}
-                containerRef={(el) => {
-                  fieldRefs.current.segmento = el;
-                }}
-                onSelect={(nextValue) => {
-                  setSegmento(nextValue);
-                  clearFieldError("segmento");
-                  if (nextValue !== "Outro") {
-                    clearFieldError("segmentoOutro");
-                  }
-                }}
-              />
+                <ContatoSelectField
+                  id={`${formId}-segmento`}
+                  numberLabel="6."
+                  question="Qual o seu segmento de atuação?"
+                  placeholder="Selecione o segmento"
+                  options={SEGMENTO_OPTIONS}
+                  value={segmento}
+                  error={errors.segmento}
+                  isModalMode={isModalMode}
+                  styles={styles}
+                  containerRef={(el) => {
+                    fieldRefs.current.segmento = el;
+                  }}
+                  onSelect={(nextValue) => {
+                    setSegmento(nextValue);
+                    clearFieldError("segmento");
+                    if (nextValue !== "Outro") {
+                      clearFieldError("segmentoOutro");
+                    }
+                  }}
+                />
+              </div>
 
               {/* Campo condicional animado caso escolha "Outro" */}
               <div

@@ -290,6 +290,9 @@ export function Videos() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden"
       >
+        {/* Base S0 Canvas somente abaixo do overlap com o Hero (preserva as montanhas atrás dos cards) */}
+        <div className="absolute inset-x-0 top-[140px] bottom-0 bg-canvas sm:top-[160px] lg:top-[180px] xl:top-[190px]" />
+
         {/* Dissolve inferior para a superfície S1 Névoa de Serviços */}
         <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-b from-transparent via-canvas-alt/65 to-canvas-alt" />
 

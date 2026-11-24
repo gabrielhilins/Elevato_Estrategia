@@ -60,9 +60,8 @@ export function Footer({ hideGrid = false, backToHome = false }: FooterProps = {
   return (
     <footer
       aria-label="Rodapé institucional"
-      className={`${
-        hideGrid ? "" : "grain after:opacity-[0.04]"
-      } relative w-full overflow-x-clip bg-gradient-to-b from-[#F7F7F5] via-[#FAF7FF] to-[#6C2BFF]/22 pt-14 pb-10 text-primary sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-14 dark:from-[#08080A] dark:via-[var(--night-900)] dark:to-[var(--violet-deep-b)] dark:text-[#F7F7F5]`}
+      className={`${hideGrid ? "" : "grain after:opacity-[0.04]"
+        } relative w-full overflow-x-clip bg-gradient-to-b from-[#F7F7F5] via-[#FAF7FF] to-[#6C2BFF]/22 pt-14 pb-10 text-primary sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-14 dark:from-[#08080A] dark:via-[var(--night-900)] dark:to-[var(--violet-deep-b)] dark:text-[#F7F7F5]`}
     >
       {/* ==================== CAMADA ATMOSFÉRICA & GRID QUADRICULADO ==================== */}
       <div
@@ -163,7 +162,7 @@ export function Footer({ hideGrid = false, backToHome = false }: FooterProps = {
         </div>
 
         {/* 3. Copyright centralizado */}
-        <p className="mt-7 font-sans text-[0.6875rem] leading-[1.55] text-muted sm:mt-8 sm:text-[0.75rem]">
+        <p className="mt-7 font-sans text-[0.6875rem] leading-[1.55] text-secondary sm:mt-8 sm:text-[0.75rem] dark:text-muted">
           <span>© {CURRENT_YEAR} Agência de Marketing Elevato Estratégia LTDA. </span>
           <span className="mt-0.5 block sm:mt-0 sm:inline">Todos os direitos reservados.</span>
         </p>
@@ -174,7 +173,7 @@ export function Footer({ hideGrid = false, backToHome = false }: FooterProps = {
             <Link
               href="/"
               aria-label="Voltar para página inicial"
-              className="group inline-flex cursor-pointer items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-primary/50 transition-colors duration-200 hover:text-primary"
+              className="group inline-flex cursor-pointer items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-secondary transition-colors duration-200 hover:text-primary dark:text-muted dark:hover:text-white"
             >
               <FiArrowLeft
                 aria-hidden="true"

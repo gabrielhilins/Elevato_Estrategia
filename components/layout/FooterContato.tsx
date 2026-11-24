@@ -5,7 +5,7 @@ import {
   FaLinkedinIn,
   FaTiktok,
 } from "react-icons/fa6";
-import { FiArrowLeft } from "react-icons/fi";
+import { IoMdHome } from "react-icons/io";
 
 const SOCIAL_LINKS = [
   {
@@ -145,9 +145,9 @@ export function FooterContato() {
             aria-label="Voltar para página inicial"
             className="group inline-flex cursor-pointer items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-white/60 transition-colors duration-200 hover:text-white"
           >
-            <FiArrowLeft
+            <IoMdHome
               aria-hidden="true"
-              className="h-3.5 w-3.5 transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:-translate-x-0.5"
+              className="h-4 w-4 transition-transform duration-300 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5"
             />
             <span>Voltar para página inicial</span>
           </Link>

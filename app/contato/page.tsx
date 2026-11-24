@@ -12,35 +12,10 @@ export const metadata: Metadata = {
 
 export default function ContatoPage() {
   return (
-    <div className="on-night surface-night-violet grain relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden text-[#F7F7F5]">
-      <style>{`
-        html, body {
-          background-color: #180731 !important;
-        }
-        ::-webkit-scrollbar-track,
-        ::-webkit-scrollbar-corner {
-          background: linear-gradient(180deg, #180731 0%, #2a1255 100%) !important;
-        }
-        ::-webkit-scrollbar-thumb {
-          background: #f7f7f5 !important;
-          border-radius: 9999px !important;
-          border: 2px solid transparent !important;
-          background-clip: padding-box !important;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-          background: #ffffff !important;
-          border: 1.5px solid transparent !important;
-          background-clip: padding-box !important;
-        }
-        ::-webkit-scrollbar-thumb:active {
-          background: #e2dcf5 !important;
-        }
-        @supports not selector(::-webkit-scrollbar) {
-          html {
-            scrollbar-color: #f7f7f5 #240d4a !important;
-          }
-        }
-      `}</style>
+    <div
+      data-contato-page="true"
+      className="on-night surface-night-violet grain relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden text-[#F7F7F5]"
+    >
       {/* Atmosfera editorial: dot-grid + halos radiais roxo/magenta */}
       <div
         aria-hidden="true"
