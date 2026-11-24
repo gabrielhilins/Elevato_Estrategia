@@ -6,174 +6,57 @@ import { FiArrowUpRight } from "react-icons/fi";
 import GradientText from "@/components/ui/GradientText";
 import { RidgelineMountains } from "@/components/ui/RidgelineMountains";
 
-interface SmoothTypedTextProps {
-  text: string;
-  startDelayMs: number;
-  stepMs: number;
-  active: boolean;
-  instant?: boolean;
-}
-
-function tokenizeWithOffsets(text: string): Array<{
-  token: string;
-  isSpace: boolean;
-  startIdx: number;
-}> {
-  const parts = text.split(/(\s+)/);
-  const result: Array<{ token: string; isSpace: boolean; startIdx: number }> = [];
-  let offset = 0;
-
-  for (const token of parts) {
-    if (!token) continue;
-    result.push({
-      token,
-      isSpace: /^\s+$/.test(token),
-      startIdx: offset,
-    });
-    offset += token.length;
-  }
-
-  return result;
-}
-
-function SmoothTypedText({
-  text,
-  startDelayMs,
-  stepMs,
-  active,
-  instant = false,
-}: SmoothTypedTextProps) {
-  if (instant) {
-    return <>{text}</>;
-  }
-
-  if (!active) {
-    return (
-      <>
-        <span className="sr-only">{text}</span>
-        <span aria-hidden="true" className="opacity-0">
-          {text}
-        </span>
-      </>
-    );
-  }
-
-  const tokens = tokenizeWithOffsets(text);
-
-  return (
-    <>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
-        {tokens.map(({ token, isSpace, startIdx }, tokenIdx) => {
-          if (isSpace) {
-            return <span key={`s-${tokenIdx}`}>{token}</span>;
-          }
-
-          return (
-            <span key={`w-${tokenIdx}`} className="inline-block whitespace-nowrap">
-              {Array.from(token).map((char, i) => (
-                <span
-                  key={i}
-                  className="hero-type-char"
-                  style={{
-                    animationDelay: `${startDelayMs + (startIdx + i) * stepMs}ms`,
-                  }}
-                >
-                  {char}
-                </span>
-              ))}
-            </span>
-          );
-        })}
-      </span>
-    </>
-  );
-}
-
 export function Hero() {
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [isReady, setIsReady] = useState(false);
-  const [actionsVisible, setActionsVisible] = useState(false);
+  const [entered, setEntered] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const markHeroReady = () => {
+      setEntered(true);
+      (window as Window & { __elevatoHeroReady?: boolean }).__elevatoHeroReady = true;
+      window.dispatchEvent(new CustomEvent("elevato:hero-ready"));
+    };
+
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (prefersReduced) {
-      const id = window.requestAnimationFrame(() => {
-        setReducedMotion(true);
-        setIsReady(true);
-        setActionsVisible(true);
-        (window as Window & { __elevatoHeroReady?: boolean }).__elevatoHeroReady = true;
-        window.dispatchEvent(new CustomEvent("elevato:hero-ready"));
-      });
-      return () => window.cancelAnimationFrame(id);
+    if (
+      prefersReduced ||
+      (window as Window & { __elevatoPreloaderDone?: boolean }).__elevatoPreloaderDone
+    ) {
+      const id = window.requestAnimationFrame(markHeroReady);
+      let scrollRafId = 0;
+      const onScroll = () => {
+        if (scrollRafId) return;
+        scrollRafId = window.requestAnimationFrame(() => {
+          scrollRafId = 0;
+          const el = contentRef.current;
+          if (!el) return;
+          const y = Math.min(window.scrollY, 520);
+          el.style.transform = `translate3d(0, ${y * 0.11}px, 0)`;
+        });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => {
+        window.cancelAnimationFrame(id);
+        window.removeEventListener("scroll", onScroll);
+        if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
+      };
     }
 
-    let cancelled = false;
-    let choreographyStarted = false;
-    let startRaf = 0;
-    let actionsTimer = 0;
-    let videosTimer = 0;
-
-    const startChoreography = () => {
-      if (cancelled || choreographyStarted) return;
-      choreographyStarted = true;
-
-      startRaf = window.requestAnimationFrame(() => {
-        if (cancelled) return;
-        setIsReady(true);
-
-        actionsTimer = window.setTimeout(() => {
-          setActionsVisible(true);
-        }, 2680);
-
-        videosTimer = window.setTimeout(() => {
-          (window as Window & { __elevatoHeroReady?: boolean }).__elevatoHeroReady = true;
-          window.dispatchEvent(new CustomEvent("elevato:hero-ready"));
-        }, 2780);
-      });
+    const onPreloaderReveal = () => {
+      window.removeEventListener("elevato:preloader-reveal", onPreloaderReveal);
+      window.requestAnimationFrame(markHeroReady);
     };
-
-    // Aguarda a fonte Manrope (teto de 120ms) + o sinal de abertura do Preloader para iniciar todas as animações no mesmo relógio
-    const fontsReady =
-      typeof document !== "undefined" && "fonts" in document
-        ? document.fonts.ready.catch(() => undefined)
-        : Promise.resolve();
-    const maxFontWait = new Promise<void>((resolve) => {
-      window.setTimeout(resolve, 120);
+    window.addEventListener("elevato:preloader-reveal", onPreloaderReveal, {
+      once: true,
     });
 
-    const preloaderReady = new Promise<void>((resolve) => {
-      if (
-        (window as Window & { __elevatoPreloaderDone?: boolean })
-          .__elevatoPreloaderDone
-      ) {
-        resolve();
-        return;
-      }
-
-      const onPreloaderReveal = () => {
-        window.removeEventListener("elevato:preloader-reveal", onPreloaderReveal);
-        resolve();
-      };
-
-      window.addEventListener("elevato:preloader-reveal", onPreloaderReveal, {
-        once: true,
-      });
-
-      // Fallback de segurança caso o Hero seja montado isoladamente
-      window.setTimeout(() => {
-        window.removeEventListener("elevato:preloader-reveal", onPreloaderReveal);
-        resolve();
-      }, 16500);
-    });
-
-    Promise.all([Promise.race([fontsReady, maxFontWait]), preloaderReady]).then(
-      startChoreography,
-    );
+    const fallbackTimer = window.setTimeout(() => {
+      window.removeEventListener("elevato:preloader-reveal", onPreloaderReveal);
+      markHeroReady();
+    }, 16500);
 
     let scrollRafId = 0;
     const onScroll = () => {
@@ -189,14 +72,18 @@ export function Hero() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      cancelled = true;
-      if (startRaf) window.cancelAnimationFrame(startRaf);
-      if (actionsTimer) window.clearTimeout(actionsTimer);
-      if (videosTimer) window.clearTimeout(videosTimer);
+      window.removeEventListener("elevato:preloader-reveal", onPreloaderReveal);
+      window.clearTimeout(fallbackTimer);
       window.removeEventListener("scroll", onScroll);
       if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
     };
   }, []);
+
+  const subtleSettleBase =
+    "transition-transform duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none";
+  const subtleSettleState = entered
+    ? "translate-y-0 scale-100"
+    : "translate-y-2.5 scale-[0.988]";
 
   return (
     <section
@@ -249,107 +136,58 @@ export function Hero() {
         ref={contentRef}
         className="relative z-20 mx-auto flex max-w-[1280px] flex-col items-center px-4 text-center will-change-transform sm:px-6 lg:px-8"
       >
-        {/* Headline Principal (H1) — Digitação sincronizada pós-hidratação, sem salto horizontal e sem glitch no GradientText */}
-        <h1 className="min-h-[2.2em] w-full font-display text-[clamp(2.25rem,10vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-primary sm:min-h-[1.15em] sm:whitespace-nowrap sm:text-[clamp(2.1rem,5.4vw,4.5rem)] sm:leading-[1.08]">
-          <SmoothTypedText
-            text="O "
-            startDelayMs={0}
-            stepMs={58}
-            active={isReady}
-            instant={reducedMotion}
-          />
-          <span
-            className={
-              reducedMotion
-                ? "inline-block"
-                : isReady
-                  ? "hero-type-clip inline-block"
-                  : "inline-block opacity-0"
-            }
-            style={
-              !reducedMotion && isReady
-                ? { animationDelay: "120ms", animationDuration: "390ms" }
-                : undefined
-            }
+        {/* Headline Principal (H1) — Sempre visível (sem opacity-0), com micro-assentamento sutil ao abrir o Preloader */}
+        <h1
+          className={`min-h-[2.2em] w-full font-display text-[clamp(2.25rem,10vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-primary sm:min-h-[1.15em] sm:whitespace-nowrap sm:text-[clamp(2.1rem,5.4vw,4.5rem)] sm:leading-[1.08] ${subtleSettleBase} ${subtleSettleState}`}
+        >
+          O{" "}
+          <GradientText
+            colors={["#C526FF", "#8A3FFC", "#6C2BFF", "#C526FF"]}
+            animationSpeed={6}
+            variant="flow"
+            glow={0}
+            className="inline-block"
           >
-            <GradientText
-              colors={["#C526FF", "#8A3FFC", "#6C2BFF", "#C526FF"]}
-              animationSpeed={6}
-              variant="flow"
-              glow={0}
-              className="inline-block"
-            >
-              próximo
-            </GradientText>
-          </span>{" "}
-          <span
-            className={
-              reducedMotion
-                ? "inline-block"
-                : isReady
-                  ? "hero-type-clip inline-block"
-                  : "inline-block opacity-0"
-            }
-            style={
-              !reducedMotion && isReady
-                ? { animationDelay: "530ms", animationDuration: "280ms" }
-                : undefined
-            }
+            próximo
+          </GradientText>{" "}
+          <GradientText
+            colors={["#C526FF", "#8A3FFC", "#6C2BFF", "#C526FF"]}
+            animationSpeed={6}
+            variant="flow"
+            glow={0}
+            className="inline-block"
           >
-            <GradientText
-              colors={["#C526FF", "#8A3FFC", "#6C2BFF", "#C526FF"]}
-              animationSpeed={6}
-              variant="flow"
-              glow={0}
-              className="inline-block"
-            >
-              nível
-            </GradientText>
-          </span>
+            nível
+          </GradientText>
           <br className="sm:hidden" />
           <span className="hidden sm:inline"> </span>
-          <SmoothTypedText
-            text="começa aqui."
-            startDelayMs={830}
-            stepMs={52}
-            active={isReady}
-            instant={reducedMotion}
-          />
+          começa aqui.
         </h1>
 
-        {/* Subtítulo — Velocidade média, em fluxo contínuo após o H1 */}
-        <div className="w-full">
-          <p className="relative mt-3 font-display text-[0.9375rem] font-medium leading-[1.35] tracking-[-0.015em] text-primary/90 sm:mt-4 sm:text-[1.25rem] md:text-[1.35rem] lg:text-[1.5rem]">
-            <SmoothTypedText
-              text="Marketing, posicionamento e performance."
-              startDelayMs={1460}
-              stepMs={20}
-              active={isReady}
-              instant={reducedMotion}
-            />
-          </p>
-        </div>
-
-        {/* Texto de apoio — Mais rápido, com quebra controlada no mobile e linha única em lg+ */}
-        <div className="flex w-full justify-center">
-          <p className="relative mt-2 max-w-[270px] font-sans text-[0.75rem] leading-[1.55] text-secondary sm:mt-2.5 sm:max-w-[540px] sm:text-[0.8125rem] md:max-w-[660px] md:text-[0.875rem] lg:max-w-none lg:whitespace-nowrap lg:text-[0.9375rem]">
-            <SmoothTypedText
-              text="Referência em produção de conteúdo para as redes sociais de empresas de diversos segmentos."
-              startDelayMs={2280}
-              stepMs={7}
-              active={isReady}
-              instant={reducedMotion}
-            />
-          </p>
-        </div>
-
-        {/* Ação principal — Entrada suave junto com os Vídeos após a copy */}
+        {/* Subtítulo */}
         <div
-          className={`w-full transition-[opacity,transform] duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            actionsVisible
-              ? "translate-y-0 scale-100 opacity-100"
-              : "pointer-events-none translate-y-4 scale-[0.98] opacity-0"
-          }`}
+          style={{ transitionDelay: entered ? "55ms" : "0ms" }}
+          className={`w-full ${subtleSettleBase} ${subtleSettleState}`}
+        >
+          <p className="relative mt-3 font-display text-[0.9375rem] font-medium leading-[1.35] tracking-[-0.015em] text-primary/90 sm:mt-4 sm:text-[1.25rem] md:text-[1.35rem] lg:text-[1.5rem]">
+            Marketing, posicionamento e performance.
+          </p>
+        </div>
+
+        {/* Texto de apoio */}
+        <div
+          style={{ transitionDelay: entered ? "105ms" : "0ms" }}
+          className={`flex w-full justify-center ${subtleSettleBase} ${subtleSettleState}`}
+        >
+          <p className="relative mt-2 max-w-[270px] font-sans text-[0.75rem] leading-[1.55] text-secondary sm:mt-2.5 sm:max-w-[540px] sm:text-[0.8125rem] md:max-w-[660px] md:text-[0.875rem] lg:max-w-none lg:whitespace-nowrap lg:text-[0.9375rem]">
+            Referência em produção de conteúdo para as redes sociais de empresas de diversos segmentos.
+          </p>
+        </div>
+
+        {/* Ação principal */}
+        <div
+          style={{ transitionDelay: entered ? "150ms" : "0ms" }}
+          className={`w-full ${subtleSettleBase} ${subtleSettleState}`}
         >
           <div className="mt-7 flex w-full items-center justify-center sm:mt-8">
             <Link

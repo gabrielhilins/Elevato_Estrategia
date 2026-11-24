@@ -35,7 +35,7 @@ function MosaicPhoto({
 }) {
   return (
     <figure
-      className={`group relative overflow-hidden bg-surface-alt ${className}`}
+      className={`relative overflow-hidden bg-surface-alt ${className}`}
       style={style}
     >
       <SkeletonImage
@@ -48,7 +48,7 @@ function MosaicPhoto({
         draggable={false}
         skeletonTone="theme"
         style={{ objectPosition: item.objectPosition ?? "center center" }}
-        className="pointer-events-none select-none object-cover transition-[opacity,transform] duration-700 ease-[var(--ease-elevato)] group-hover:scale-[1.025]"
+        className="pointer-events-none select-none object-cover transition-opacity duration-700 ease-[var(--ease-elevato)]"
       />
     </figure>
   );

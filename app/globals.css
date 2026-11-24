@@ -616,6 +616,47 @@ html.theme-switching *::after {
   animation: elevato-shimmer 1.65s ease-in-out infinite;
 }
 
+/* Lâmina de brilho diagonal contínua a todo momento para CTAs de alta conversão */
+@keyframes elevato-btn-sheen {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(340%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset-block: -25%;
+  left: 0;
+  width: 46%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 35%,
+    rgba(255, 255, 255, 0.44) 50%,
+    rgba(255, 255, 255, 0.16) 65%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+  animation: elevato-btn-sheen 2.1s linear infinite;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .liquid-glass,
   .liquid-glass-strong {
@@ -645,7 +686,8 @@ html.theme-switching *::after {
   .modal-backdrop-in,
   .modal-card-in,
   .skeleton-shimmer,
-  .skeleton-shimmer-dark {
+  .skeleton-shimmer-dark,
+  .btn-sheen::after {
     animation: none;
   }
 

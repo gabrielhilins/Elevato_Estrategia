@@ -56,7 +56,7 @@ function ThemeToggleButton({ compact = false }: { compact?: boolean }) {
           : "Alternar tema"
       }
       className={`group relative inline-flex items-center justify-center rounded-full text-secondary transition-colors duration-200 hover:text-brand dark:hover:text-brand-lilac ${
-        compact ? "h-11 w-11" : "h-9 w-9"
+        compact ? "h-9 w-9 sm:h-10 sm:w-10" : "h-9 w-9"
       }`}
     >
       <FiSun className="hidden h-[18px] w-[18px] transition-transform duration-300 group-hover:rotate-12 dark:block" />
@@ -238,10 +238,10 @@ export function Navbar() {
               {/* Botão Entre em Contato */}
               <Link
                 href="/contato"
-                className="group ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-4.5 py-2.5 text-[13.5px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_8px_20px_-8px_rgba(108,43,255,0.45)] transition-all duration-200 hover:-translate-y-px hover:bg-brand-hover hover:shadow-[0_12px_24px_-8px_rgba(108,43,255,0.55)] xl:px-5 xl:text-[14px]"
+                className="btn-sheen group ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-5 py-3 text-[14px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_10px_24px_-8px_rgba(108,43,255,0.55)] transition-all duration-200 hover:-translate-y-px hover:bg-brand-hover hover:shadow-[0_14px_28px_-8px_rgba(108,43,255,0.65)] xl:px-6 xl:py-3.5 xl:text-[14.5px]"
               >
-                <span>Entre em contato</span>
-                <FiArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <span className="relative z-10">Entre em contato</span>
+                <FiArrowUpRight className="relative z-10 h-4 w-4 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>
@@ -281,10 +281,10 @@ export function Navbar() {
               {/* Botão Entre em Contato Mobile */}
               <Link
                 href="/contato"
-                className="group ml-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-3.5 py-2 text-[12px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_8px_18px_-8px_rgba(108,43,255,0.45)] transition-all duration-200 active:scale-95 sm:px-4 sm:py-2.5 sm:text-[13.5px]"
+                className="btn-sheen group ml-1 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2.5 text-[13px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_10px_24px_-6px_rgba(108,43,255,0.6)] transition-all duration-200 hover:bg-brand-hover active:scale-95 min-[390px]:px-4.5 min-[390px]:py-3 min-[390px]:text-[13.5px] sm:px-5 sm:py-3 sm:text-[14.5px]"
               >
-                <span>Entre em contato</span>
-                <FiArrowUpRight className="h-3 w-3 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <span className="relative z-10">Entre em contato</span>
+                <FiArrowUpRight className="relative z-10 h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
               </Link>
             </div>
           </div>

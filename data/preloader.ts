@@ -1,20 +1,22 @@
 export const PRELOADER_TIMINGS = {
-  /** Quantidade mínima de pulsações completas (1.0 -> 0.25 -> 1.0) antes de avaliar a troca para a Logo 2 */
-  requiredPulses: 1,
-  /** Duração de cada pulsação completa de opacidade em ms (1.9s = ritmo lento e suave) */
-  pulseCycleMs: 1900,
+  /** Quantidade mínima de pulsações quando os assets já estão prontos (0 = sem pulsar no melhor cenário) */
+  requiredPulses: 0,
+  /** Janela inicial com a setinha estática em 100% aguardando assets rápidos antes de iniciar pulsação (ms) */
+  initialGraceMs: 140,
+  /** Duração de cada pulsação completa de opacidade em ms quando a rede precisa aguardar (1.05s = ritmo ágil e suave) */
+  pulseCycleMs: 1050,
   /** Pausa nítida com a setinha estática em 100% antes do voo para a Logo 2 (ms) */
-  holdAtFullOpacityMs: 140,
+  holdAtFullOpacityMs: 60,
   /** Duração do voo/encaixe da setinha até sua posição exata na Logo 2 (ms) */
-  dockingDurationMs: 760,
+  dockingDurationMs: 520,
   /** Atraso após o início do voo para revelar as letras da Logo 2 ao redor da seta (ms) */
-  lettersRevealDelayMs: 170,
+  lettersRevealDelayMs: 110,
   /** Tempo de repouso estático da Logo 2 completa antes de iniciar a abertura da página (ms) */
-  logoHoldMs: 500,
-  /** Momento (após início da abertura) em que Hero e Navbar disparam sua coreografia, já com o H1 descoberto pela cortina (ms) */
-  siteRevealTriggerDelayMs: 420,
+  logoHoldMs: 340,
+  /** Momento (após início da abertura) em que Navbar e Vídeos são liberados junto com a subida da cortina (ms) */
+  siteRevealTriggerDelayMs: 150,
   /** Duração total da transição cinematográfica de baixo para cima (ms) */
-  curtainDurationMs: 950,
+  curtainDurationMs: 850,
   /** Teto máximo de espera em redes muito lentas antes de liberar a entrada (ms) */
   maxAssetWaitMs: 14000,
 } as const;

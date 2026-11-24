@@ -1117,7 +1117,7 @@ export function ContatoForm({
                 atento ao celular. Muito obrigado pelo contato!
               </p>
 
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="mt-8 flex justify-center">
                 <Link
                   href="/"
                   onClick={() => setIsSuccessModalOpen(false)}
@@ -1126,14 +1126,6 @@ export function ContatoForm({
                   <FiHome className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
                   <span>Voltar para a página inicial</span>
                 </Link>
-
-                <button
-                  type="button"
-                  onClick={() => setIsSuccessModalOpen(false)}
-                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-full border border-white/16 bg-white/[0.06] px-6 py-3 font-sans text-[0.875rem] font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/12 hover:text-white sm:w-auto"
-                >
-                  Fechar
-                </button>
               </div>
 
               <span className="mt-7 block font-sans text-[0.8125rem] font-semibold tracking-[-0.01em] text-white/45 sm:text-[0.875rem]">

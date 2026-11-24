@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextResponse } from "next/server";
 import nodemailer, { type Transporter } from "nodemailer";
 import type SMTPPool from "nodemailer/lib/smtp-pool";
@@ -75,7 +77,50 @@ function getMailTransporter() {
   return cachedTransporter;
 }
 
+function buildWhatsAppUrl(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (!digits) return "";
+  const fullNumber =
+    digits.length === 10 || digits.length === 11 ? `55${digits}` : digits;
+  return `https://wa.me/${fullNumber}`;
+}
+
+function parseInstagramHandle(raw: string): string {
+  const cleaned = raw
+    .trim()
+    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, "")
+    .replace(/^@+/, "")
+    .split(/[/?#\s]/)[0];
+  return cleaned || "";
+}
+
+function getLogoAttachment() {
+  try {
+    const logoPath = path.join(
+      process.cwd(),
+      "public",
+      "img",
+      "marca",
+      "setinha branca.png",
+    );
+    if (!fs.existsSync(logoPath)) return undefined;
+    return [
+      {
+        filename: "setinha-branca.png",
+        content: fs.readFileSync(logoPath),
+        cid: "elevato-setinha",
+      },
+    ];
+  } catch {
+    return undefined;
+  }
+}
+
 function buildEmailText(data: ContatoPayload, segmentoFinal: string): string {
+  const waUrl = buildWhatsAppUrl(data.whatsapp);
+  const igHandle = parseInstagramHandle(data.instagram);
+  const igUrl = igHandle ? `https://www.instagram.com/${igHandle}/` : "";
+
   const escopoLinhas = data.servicoInteresse
     ? [`Solução escolhida: ${data.servicoInteresse}`]
     : [
@@ -84,14 +129,14 @@ function buildEmailText(data: ContatoPayload, segmentoFinal: string): string {
       ];
 
   return [
-    "ELEVATO ESTRATÉGIA — NOVO LEAD QUALIFICADO",
-    "==========================================",
+    "NOVO LEAD DO FORMULÁRIO DE CONTATO",
+    "===================================",
     "",
     "01. IDENTIFICAÇÃO",
     `Nome: ${data.nome}`,
-    `WhatsApp: ${data.whatsapp}`,
+    `WhatsApp: ${data.whatsapp}${waUrl ? ` (${waUrl})` : ""}`,
     `E-mail: ${data.email}`,
-    `Instagram da Empresa: ${data.instagram}`,
+    `Instagram: ${igHandle ? `@${igHandle} (${igUrl})` : data.instagram}`,
     `Segmento: ${segmentoFinal}`,
     "",
     "02. ESCOPO & MOMENTO DA MARCA",
@@ -101,90 +146,129 @@ function buildEmailText(data: ContatoPayload, segmentoFinal: string): string {
   ].join("\n");
 }
 
-function buildEmailHtml(data: ContatoPayload, segmentoFinal: string): string {
+function buildEmailHtml(
+  data: ContatoPayload,
+  segmentoFinal: string,
+  logoSrc: string,
+): string {
+  const waUrl = buildWhatsAppUrl(data.whatsapp);
+  const igHandle = parseInstagramHandle(data.instagram);
+  const igUrl = igHandle ? `https://www.instagram.com/${igHandle}/` : "";
+  const mailtoUrl = `mailto:${encodeURIComponent(data.email)}`;
+
   const objetivosHtml = data.objetivos
     .map(
       (item) =>
-        `<li style="margin-bottom:6px;padding:8px 12px;background:#1d1738;border-radius:8px;color:#f7f7f5;font-size:14px;">${escapeHtml(
+        `<li style="margin:0 0 6px;padding:8px 12px;background-color:#FFFFFF;border-left:3px solid #6C2BFF;border-radius:4px;color:#141418;font-size:14px;line-height:1.45;">${escapeHtml(
           item,
         )}</li>`,
     )
     .join("");
 
   const escopoHtml = data.servicoInteresse
-    ? `<div style="margin-bottom:16px;">
-        <p style="margin:0 0 8px;color:#c0afd1;font-size:13px;">Solução escolhida:</p>
-        <div style="display:inline-block;padding:8px 14px;background:#2b1b4d;border:1px solid rgba(168,85,255,0.45);border-radius:8px;color:#f7f7f5;font-size:14px;font-weight:600;">
+    ? `<div style="margin-bottom:18px;">
+        <p style="margin:0 0 6px;color:#5A5866;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Solução escolhida</p>
+        <div style="display:inline-block;padding:8px 14px;background-color:#EDE7FF;border-radius:6px;color:#4B19CC;font-size:14px;font-weight:700;">
           ${escapeHtml(data.servicoInteresse)}
         </div>
       </div>`
-    : `<div style="margin-bottom:16px;">
-        <p style="margin:0 0 8px;color:#c0afd1;font-size:13px;">O que busca com a agência:</p>
+    : `<div style="margin-bottom:18px;">
+        <p style="margin:0 0 8px;color:#5A5866;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">O que busca com a agência</p>
         <ul style="list-style:none;padding:0;margin:0;">
           ${objetivosHtml}
         </ul>
       </div>`;
+
+  const whatsappCell = waUrl
+    ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" style="color:#6C2BFF;font-weight:700;text-decoration:underline;">${escapeHtml(data.whatsapp)}</a> <span style="color:#74747E;font-size:12px;">(clique para falar no WhatsApp)</span>`
+    : `<span style="color:#141418;font-weight:600;">${escapeHtml(data.whatsapp)}</span>`;
+
+  const instagramCell = igUrl
+    ? `<a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer" style="color:#6C2BFF;font-weight:700;text-decoration:underline;">@${escapeHtml(igHandle)}</a> <span style="color:#74747E;font-size:12px;">(clique para ver perfil no Instagram)</span>`
+    : `<span style="color:#141418;">${escapeHtml(data.instagram)}</span>`;
 
   return `
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <title>Nova Solicitação de Diagnóstico — Elevato Estratégia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Novo Lead do Formulário de Contato</title>
   </head>
-  <body style="margin:0;padding:24px;background-color:#08080a;font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#f7f7f5;">
-    <div style="max-width:620px;margin:0 auto;background:linear-gradient(160deg,#180731 0%,#120e22 100%);border:1px solid rgba(217,199,255,0.18);border-radius:20px;padding:32px;">
-      <div style="border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:18px;margin-bottom:24px;">
-        <span style="display:inline-block;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#d9c7ff;font-weight:600;">
-          ELEVATO ESTRATÉGIA // NOVO LEAD QUALIFICADO
-        </span>
-        <h1 style="margin:8px 0 0;font-size:24px;font-weight:700;color:#ffffff;">
-          ${escapeHtml(data.nome)}
-        </h1>
-      </div>
+  <body style="margin:0;padding:0;background-color:#F5F3FA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#141418;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;background-color:#F5F3FA;border-collapse:collapse;">
+      <tr>
+        <td style="background:linear-gradient(135deg,#6C2BFF 0%,#8A3FFC 100%);background-color:#6C2BFF;padding:24px 28px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;border-collapse:collapse;">
+            <tr>
+              <td style="vertical-align:middle;width:44px;padding-right:14px;">
+                <img src="${escapeHtml(logoSrc)}" alt="Elevato" width="36" height="33" style="display:block;border:0;outline:none;text-decoration:none;" />
+              </td>
+              <td style="vertical-align:middle;">
+                <p style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#EDE7FF;">
+                  Novo Lead do Formulário de Contato
+                </p>
+                <h1 style="margin:4px 0 0;font-size:22px;font-weight:700;line-height:1.25;color:#FFFFFF;">
+                  ${escapeHtml(data.nome)}
+                </h1>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
 
-      <h2 style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#a855ff;margin:0 0 12px;">
-        01. Identificação
-      </h2>
-      <table style="width:100%;border-collapse:collapse;margin-bottom:24px;">
-        <tr>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#c0afd1;font-size:13px;width:38%;">Nome</td>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#ffffff;font-size:14px;font-weight:600;">${escapeHtml(data.nome)}</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#c0afd1;font-size:13px;">WhatsApp</td>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#ffffff;font-size:14px;font-weight:600;">${escapeHtml(data.whatsapp)}</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#c0afd1;font-size:13px;">E-mail</td>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#ffffff;font-size:14px;">${escapeHtml(data.email)}</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#c0afd1;font-size:13px;">Instagram da Empresa</td>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#ffffff;font-size:14px;">${escapeHtml(data.instagram)}</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#c0afd1;font-size:13px;">Segmento</td>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#ffffff;font-size:14px;font-weight:600;">${escapeHtml(segmentoFinal)}</td>
-        </tr>
-      </table>
+      <tr>
+        <td style="padding:28px;">
+          <div style="max-width:640px;margin:0 auto;">
+            <h2 style="margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6C2BFF;">
+              01. Identificação &amp; Contato Rápido
+            </h2>
 
-      <h2 style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#a855ff;margin:0 0 12px;">
-        02. Escopo &amp; Momento da Marca
-      </h2>
-      ${escopoHtml}
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:28px;">
+              <tr>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;width:36%;vertical-align:top;">Nome</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#141418;font-size:14px;font-weight:700;">${escapeHtml(data.nome)}</td>
+              </tr>
+              <tr>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">WhatsApp</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;font-size:14px;">${whatsappCell}</td>
+              </tr>
+              <tr>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">E-mail</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;font-size:14px;">
+                  <a href="${escapeHtml(mailtoUrl)}" style="color:#6C2BFF;font-weight:700;text-decoration:underline;">${escapeHtml(data.email)}</a> <span style="color:#74747E;font-size:12px;">(clique para enviar e-mail)</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">Instagram</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;font-size:14px;">${instagramCell}</td>
+              </tr>
+              <tr>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">Segmento</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#141418;font-size:14px;font-weight:600;">${escapeHtml(segmentoFinal)}</td>
+              </tr>
+            </table>
 
-      <table style="width:100%;border-collapse:collapse;">
-        <tr>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#c0afd1;font-size:13px;width:38%;">Faturamento Mensal</td>
-          <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);color:#ffffff;font-size:14px;font-weight:600;">${escapeHtml(data.faturamento)}</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 0;color:#c0afd1;font-size:13px;">Cargo</td>
-          <td style="padding:10px 0;color:#ffffff;font-size:14px;font-weight:600;">${escapeHtml(data.cargo)}</td>
-        </tr>
-      </table>
-    </div>
+            <h2 style="margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6C2BFF;">
+              02. Escopo &amp; Momento da Marca
+            </h2>
+
+            ${escopoHtml}
+
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
+              <tr>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;width:36%;vertical-align:top;">Faturamento Mensal</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#141418;font-size:14px;font-weight:700;">${escapeHtml(data.faturamento)}</td>
+              </tr>
+              <tr>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">Cargo</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#141418;font-size:14px;font-weight:600;">${escapeHtml(data.cargo)}</td>
+              </tr>
+            </table>
+          </div>
+        </td>
+      </tr>
+    </table>
   </body>
 </html>
   `.trim();
@@ -363,10 +447,17 @@ export async function POST(request: Request) {
     );
     const subject = sanitizeHeaderValue(
       servicoInteresse
-        ? `[Novo Lead Elevato · ${servicoInteresse}] ${nome} — ${segmentoFinal}`
-        : `[Novo Lead Elevato] ${nome} — ${segmentoFinal}`,
+        ? `[Novo Lead do Formulário de Contato] ${nome} — ${servicoInteresse}`
+        : `[Novo Lead do Formulário de Contato] ${nome} — ${segmentoFinal}`,
     );
     const replyTo = sanitizeHeaderValue(`${nome} <${email}>`);
+    const attachments = getLogoAttachment();
+    const siteUrl = (
+      process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.elevatoagencia.com.br"
+    ).replace(/\/+$/, "");
+    const logoSrc = attachments
+      ? "cid:elevato-setinha"
+      : `${siteUrl}/img/marca/setinha%20branca.png`;
 
     await transporter.sendMail({
       from: fromEmail,
@@ -374,7 +465,8 @@ export async function POST(request: Request) {
       replyTo,
       subject,
       text: buildEmailText(payload, segmentoFinal),
-      html: buildEmailHtml(payload, segmentoFinal),
+      html: buildEmailHtml(payload, segmentoFinal, logoSrc),
+      attachments,
     });
 
     return NextResponse.json({
