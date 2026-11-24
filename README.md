@@ -32,10 +32,11 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
   - **Galeria Arquitetônica da Sede (`Sobre`):** apresentação da infraestrutura e do manifesto da agência com scroll horizontal cinematográfico em 4 atos no desktop (`lg+`) e mosaico responsivo no mobile (Hero + pares proporcionais + lounge em largura total + trio vertical + dupla horizontal).
   - **Globo Geográfico Interativo (`GlobePulse`):** projeção ortográfica em `d3-geo` + `topojson-client` + `world-atlas` redesenhada sob demanda (sem loop `rAF` contínuo), destacando Espírito Santo, Rio de Janeiro, Minas Gerais, Estados Unidos e Portugal com zoom por botões (`+`, `−`, recentralizar), pinça ou `Ctrl + roda`.
   - **Portfólio Interativo:** carrossel de feeds em mockup de smartphone (`aspect-[9/16.2]`) com swipe nativo e grade de design com 3 abas (*Artes*, *Identidade visual* para Bubu e Matte Club, e *Campanhas*) e paginação responsiva (4 cards no mobile / 6 no desktop).
+  - **Página Dedicada de Contato (`/contato`):** formulário estruturado (`ContatoForm`) com selects customizados (`ContatoSelectField`), máscara de WhatsApp, envio via `app/api/contato/route.ts` (`nodemailer` + Resend SMTP) e rodapé integrado (`FooterContato`).
 - **SEO & GEO Completos:**
   - Metadados enriquecidos, `metadataBase`, canonical e tags geográficas (`BR-ES`, Vitória – ES).
   - Preview otimizado para WhatsApp, Instagram, LinkedIn e X/Twitter (`og:image` em `1200×1200` leve e sem espaços na URL).
-  - Favicon multi-resolução arredondado (`32×32`, `64×64`, `128×128`) + Apple Touch Icon gerados via FFmpeg.
+  - Favicon multi-resolução arredondado (`16×16` a `128×128`), `favicon-rounded.png` (`512×512`) e `apple-touch-icon.png` (`180×180`) gerados a partir da versão Light em `public/img/marca/perfil/`.
   - Dados estruturados **Schema.org JSON-LD (`@graph`)** com `MarketingAgency`, `LocalBusiness`, `OfferCatalog` (5 soluções), `Review` (depoimentos reais) e `WebSite`.
   - Rotas dinâmicas [`app/robots.ts`](app/robots.ts) e [`app/sitemap.ts`](app/sitemap.ts).
 

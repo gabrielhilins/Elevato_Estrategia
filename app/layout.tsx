@@ -20,7 +20,7 @@ const manrope = Manrope({
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.elevatoagencia.com.br";
 
-const OG_IMAGE_PATH = "/img/marca/og-elevato.jpg";
+const OG_IMAGE_PATH = "/img/marca/og-elevato.jpg?v=2";
 const SITE_DESCRIPTION =
   "Referência em produção de conteúdo, marketing, posicionamento e performance para redes sociais. Equipe própria e presencial em Vitória – ES atendendo Brasil, Estados Unidos e Portugal. +4.000 vídeos, +5.000 copies e +2.000 designs entregues sem terceirização.";
 
@@ -94,12 +94,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=2", sizes: "any" },
-      { url: "/img/marca/favicon-rounded.png?v=2", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=3", sizes: "any" },
+      { url: "/img/marca/favicon-rounded.png?v=3", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: ["/favicon.ico?v=2"],
+    shortcut: ["/favicon.ico?v=3"],
     apple: [
-      { url: "/img/marca/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" },
+      { url: "/img/marca/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" },
     ],
   },
   openGraph: {

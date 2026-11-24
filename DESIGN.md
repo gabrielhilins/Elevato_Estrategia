@@ -30,12 +30,14 @@ A **Elevato Estratégia** é uma agência de marketing digital e comunicação e
 
 | Arquivo | Caminho | Aplicação Recomendada |
 | :--- | :--- | :--- |
-| **Moodboard Oficial** | `public/img/marca/Moodboard.png` | Referência normativa de identidade visual |
-| **Logo Empilhada (Branca)** | `public/img/marca/Logo 1.png` | Dark Mode (Footer, splash, apresentações verticais) |
-| **Logo Horizontal (Branca)** | `public/img/marca/Logo 2.png` | Dark Mode (Navbar/Header principal e assinaturas horizontais) |
-| **Logo Empilhada c/ Fundo** | `public/img/marca/Logo 1 cor e fundo.png` | OG Image, avatars, cards institucionais |
-| **Ícone Seta c/ Fundo** | `public/img/marca/icone cor e fundo.png` | Favicon, app icon, selos de marca |
-| **Ícone Seta Isolado** | `public/img/marca/icone setinha.svg` | Símbolo isolado, watermarks e marcadores de marca |
+| **Moodboard Oficial** | `public/img/marca/Moodboard.webp` | Referência normativa de identidade visual |
+| **Logo Empilhada (Branca)** | `public/img/marca/Logo 1.webp` | Dark Mode (splash, apresentações verticais) |
+| **Logo Horizontal (Light / Dark)** | `public/img/marca/Logo 2 light.svg` · `Logo 2 dark.svg` | Footer e assinaturas horizontais adaptadas por tema |
+| **Ícone Seta Oficial (Gradiente)** | `public/img/marca/setinha.svg` | Navbar principal, `NavbarSecundario` e composição do `CTA` |
+| **Ícone Seta Monocromático** | `public/img/marca/setinha branca.svg` · `setinha preta.svg` | Rota `/contato` (topo e e-mail via CID), marcas d'água e contraste sobre fundos sólidos |
+| **Pacote Perfil & Avatares (Light / Dark)** | `public/img/marca/perfil/` | Avatares sociais (`1080×1080` Instagram, `512×512` circular, `.svg` master) com estética quadriculada do Hero |
+| **OG Image Oficial** | `public/img/marca/og-elevato.jpg` | Preview de links (`1200×1200`, versão Light quadriculada) para WhatsApp e redes sociais |
+| **Favicon & Apple Touch Icon** | `public/img/marca/favicon-rounded.png` · `apple-touch-icon.png` | Ícone do site (`512×512` / `180×180` circular, versão Light quadriculada) |
 
 > **Regra de adaptação da Logo por Tema:** Os PNGs `Logo 1.png` e `Logo 2.png` possuem tipografia branca (uso direto em Dark Mode). Para o **Light Mode**, utilizar versão adaptada com tipografia em `#08080A` (Preto Profundo) preservando a seta (`↗`) no gradiente oficial (`#C526FF → #8A3FFC → #6C2BFF`), ou filtro/SVG vetorial equivalente para garantir nitidez retina em ambos os temas.
 
@@ -125,7 +127,7 @@ Paleta Noite (amostrada dos criativos): `--night-950 #07050E` · `--night-900 #1
 - **Cantoneiras técnicas (`⌝ / ⌞`):** aplicadas exclusivamente no card central ativo do Coverflow 3D de `Videos`.
 - **Lockup de Soluções (`Serviços`):** `ELEVATO` em display semibold itálico `--brand-vivid` + sufixo em caixa alta; descrição direta abaixo do título (sem traço vertical intermediário).
 - **Minimalismo em `Resultados`, `Sobre`, `Onde Chegamos` e `CTA`:** removidos selos/labels redundantes (sem bloco inferior de logo/ano em `Resultados`; sem logo nem fundo no endereço em `Sobre`; sem pílulas de países em `Onde Chegamos`, substituídas pelo subtítulo *"Do Espírito Santo para o Mundo"* em itálico light; no `CTA`, os fundadores integram a ilustração visual central com a seta ao fundo sem etiquetas ou crachás artificiais de texto).
-- **Rotas secundárias (`/videos`):** topo padronizado com `NavbarSecundario` (botão Voltar à esquerda, `setinha.svg` centralizada, Instagram + alternador de tema à direita), grid responsivo limpo de vídeos e `Footer` com `hideGrid` e `backToHome` (seta para a esquerda + *"Voltar para a página inicial"*).
+- **Rotas secundárias (`/videos` e `/contato`):** topo padronizado com `NavbarSecundario` (botão Voltar à esquerda, `setinha.svg` — ou `setinha branca.png` em `/contato` — centralizada, Instagram + alternador de tema à direita). `/videos` exibe grid responsivo limpo de vídeos e `Footer` com `hideGrid` e `backToHome`; `/contato` utiliza superfície roxa contínua, scrollbar isolada (barra branca sobre trilho roxo via `html:has([data-contato-page])`), `ContatoForm` e `FooterContato`.
 
 **Ritmo vertical:** `--section-y` (`clamp(4rem, 2.5rem + 4.5vw, 6.5rem)`) e `--section-y-immersive` aplicados como `py-[var(--section-y)]`. Divisores full-bleed (`border-b`) foram removidos: a troca de superfície separa as seções.
 
@@ -474,7 +476,7 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
     - Telas anguladas e flutuantes de smartphone com os perfis oficiais do Instagram ladeando os fundadores, compondo um conjunto unificado de autoridade digital e prova de presença.
     - Sem etiquetas, crachás artificiais ou textos sobrepostos aos rostos dos fundadores.
   - Headline direta com ênfase visual *"sabe como fazer isso."* em estilo marca-texto (`bg-brand text-white`).
-  - Par de botões de ação: botão primário de alta conversão para o WhatsApp + botão secundário em estilo outline roxo direcionando ao Instagram oficial.
+  - Par de botões de ação: botão primário de alta conversão direcionando para `/contato` (*"Quero contar minha história com vocês"*) + botão secundário em estilo outline roxo direcionando ao Instagram oficial.
 - **Adaptação Notebook vs. Mobile:**
   - *Notebook:* Composição horizontal equilibrada dentro do card `max-w-[1240px]`, com os fundadores e as telas do Instagram centralizados com profundidade e respiro generoso.
   - *Mobile:* Empilhamento conciso com a composição visual dos fundadores em destaque, mantendo botões de ação confortáveis para toque.
@@ -482,15 +484,13 @@ A página segue rigorosamente a sequência abaixo, construindo uma jornada de **
 ---
 
 ### Seção 11 — `Footer`
-- **Objetivo:** Encerramento institucional sólido, navegação secundária, contatos, redes sociais e identidade legal.
+- **Objetivo:** Encerramento institucional sólido, canais diretos, redes sociais, endereço e identidade legal.
 - **Direção Visual:**
-  - Sem borda superior (`border-t`) e sem linha vertical central; degradê condicional (branco → roxo no Light / preto → roxo no Dark), layout limpo e organizado em colunas.
-  - Coluna de marca: Logo oficial Elevato + tagline *"Estratégia que move marcas adiante."* + links sociais com ícones minimalistas.
-  - Colunas de navegação rápida (seções da página), Serviços principais e Contato/Localização (Vitória – ES, e-mail, WhatsApp).
-  - Barra inferior minimalista com direitos autorais (`© Elevato Estratégia`), indicação sutil de tema/topo (`↑`) e assinatura discreta.
-- **Adaptação Notebook vs. Mobile:**
-  - *Notebook:* Grid 4 colunas bem distribuído com amplo respiro.
-  - *Mobile:* Empilhamento limpo em 1 coluna (ou 2 colunas para listas curtas de links), sem esmagar informações de contato.
+  - Sem borda superior (`border-t`) e sem linha vertical central; degradê condicional (branco → roxo no Light / preto → roxo no Dark), composição centralizada dentro de `max-w-[1240px]`.
+  - Bloco superior centralizado: Logo oficial Elevato (`Logo 2 light.svg` / `Logo 2 dark.svg`) + tagline *"Estratégia que move marcas adiante."*.
+  - Fileiras organizadas de botões em pílula para **Redes sociais** (4 colunas em `sm+`, 2 no mobile) e **Contato / Endereço** (WhatsApp, E-mail, Google Maps).
+  - Botão de retorno (`BackToTopButton` na landing page ou retorno à home em rotas secundárias), direitos autorais (`© Elevato Estratégia`) e assinatura discreta (`DevelopedBy`).
+  - Na rota `/contato`, `FooterContato` mantém os mesmos canais essenciais diretamente sobre o fundo roxo contínuo da página.
 
 ---
 

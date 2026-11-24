@@ -60,7 +60,7 @@
   - Sem logo acima do título; grid quadriculado + pauta quíntupla vertical à direita preservados.
   - Conteúdo do Hero renderizado sempre visível (`opacity-100`, sem tela vazia) sob a cortina do `Preloader`, executando apenas um micro-assentamento sutil (`translate-y-2.5 scale-[0.988] → translate-y-0 scale-100`) ao receber `elevato:preloader-reveal`, além de parallax leve no scroll e disparo de `elevato:hero-ready`. `GradientText` pré-calcula o gradiente `flow` no primeiro render (sem salto `linear → radial`).
   - **Mobile:** `h1` grande quebrando em 2 linhas (`"O próximo nível"` / `"começa aqui."`), voltando a 1 linha em `sm+`. Texto de apoio compacto com quebra controlada no mobile e linha única em `lg+`.
-  - Botão `"deslize para conhecer mais sobre a agência"` exibe a seta para baixo sem fundo circular.
+  - Botão principal de ação (`<Link href="/contato">Quero saber mais informações</Link>`) com gradiente roxo/magenta e círculo branco com `FiArrowUpRight` animada.
 - **Vídeos (`Videos.tsx` & `app/videos/page.tsx`):**
   - Entrada escalonada 3D do centro para as laterais (sem `filter: blur()` na seção), preload restrito aos 5 posters visíveis com atualização única de estado e montagem dos `<video>` apenas após `hasEntered`.
   - Botão `"clique para ver em tela cheia"` **sem fundo** (`bg-transparent`), com `[transform:translateZ(0)]`, `drop-shadow` e `whitespace-nowrap`.
@@ -87,9 +87,9 @@
 - **CTA & Fundadores (`CTA.tsx`):**
   - **Seções unificadas em `CTA.tsx`:** composição visual integrada contendo o recorte fotográfico sem fundo dos fundadores Palloma Spala e Ivan Boone (`public/img/fundadores/fundadores-cutout.png`), a seta oficial da Elevato (`public/img/marca/setinha.svg`) ampliada ao fundo com opacidade suave (`opacity-25 dark:opacity-20`), e os dois celulares diagonais com os perfis do Instagram ladeando os fundadores.
   - Sem crachás ou textos redundantes com nomes dos fundadores sobrepostos à imagem.
-  - Frase *"sabe como fazer isso."* em estilo marca-texto (`bg-brand text-white`); dois botões de ação (WhatsApp primário + Instagram outline roxo).
-- **Footer (`Footer.tsx`):**
-  - Sem borda superior (`border-t`) e sem linha vertical central; degradê condicional (branco → roxo no Light / preto → roxo no Dark), logos `Logo 2 light.svg` e `Logo 2 dark.svg`, copyright quebrado em 2 linhas, assinatura `DevelopedBy` da GGABS e props opcionais `hideGrid` e `backToHome` para rotas secundárias.
+  - Frase *"sabe como fazer isso."* em estilo marca-texto (`bg-brand text-white`); dois botões de ação (primário `<Link href="/contato">Quero contar minha história com vocês</Link>` + secundário Instagram outline roxo).
+- **Footer (`Footer.tsx` & `FooterContato.tsx`):**
+  - Sem borda superior (`border-t`) e sem linha vertical central; degradê condicional (branco → roxo no Light / preto → roxo no Dark), logos `Logo 2 light.svg` e `Logo 2 dark.svg`, `BackToTopButton`, copyright quebrado em 2 linhas, assinatura `DevelopedBy` da GGABS e props opcionais `hideGrid` e `backToHome` para rotas secundárias (em `/contato`, usa `FooterContato.tsx` sobre fundo roxo contínuo).
 
 ### 3.4 Organização de Dados & Arrays Estáticos (`data/`)
 - **Regra obrigatória de separação de dados:** Sempre extrair arrays estáticos de opções, listas, catálogos, métricas ou conteúdos para arquivos TypeScript dedicados dentro de `data/` (ex.: `data/form.ts`, `data/servicos.ts`, `data/videos.ts`, `data/portfolio.ts`, `data/resultados.ts`, `data/depoimentos.ts`, `data/sobre.ts`, `data/onde-chegamos.ts`), importando-os nos componentes de UI em vez de declarar arrays longos diretamente nos arquivos `.tsx`.
@@ -105,10 +105,10 @@
 
 - **Domínio canônico:** `https://www.elevatoagencia.com.br` (configurável via `NEXT_PUBLIC_SITE_URL`).
 - **Title oficial:** `"Elevato Estratégia"`.
-- **Ativos gerados via FFmpeg a partir de `public/img/marca/perfil.webp` (originalmente `perfil.jpg`):**
-  - `public/favicon.ico` e `app/favicon.ico`: multi-resolução (`16×16`, `32×32`, `48×48`, `64×64`, `128×128`), circular e sem fundo branco.
-  - `public/img/marca/favicon-rounded.png` (`512×512`) e `public/img/marca/apple-touch-icon.png` (`180×180`), circulares sem fundo branco.
-  - `public/img/marca/og-elevato.jpg` (`1200×1200`, ~73 KB, sem espaços na URL) para preview confiável no WhatsApp e redes sociais.
+- **Ativos de Perfil, Favicon e Open Graph gerados a partir da versão Light em `public/img/marca/perfil/` (`perfil-elevato-light.svg` / `perfil-elevato-light.jpg`; pacote completo Light & Dark disponível em `public/img/marca/perfil/`):**
+  - `public/favicon.ico` e `app/favicon.ico`: multi-resolução (`16×16`, `32×32`, `48×48`, `64×64`, `128×128`), circular com fundo quadriculado `#F7F7F5` e seta no gradiente oficial, com transparência fora do círculo.
+  - `public/img/marca/favicon-rounded.png` (`512×512`) e `public/img/marca/apple-touch-icon.png` (`180×180`), circulares sem fundo externo.
+  - `public/img/marca/og-elevato.jpg` (`1200×1200`, ~120 KB, sem espaços na URL, referenciada com `?v=2` em `app/layout.tsx`) para preview confiável no WhatsApp e redes sociais.
 - **Dados estruturados & Crawl:** `JSON-LD` (`MarketingAgency`, `LocalBusiness`, `OfferCatalog`, `Review`, `WebSite` com `creator: GGABS TECH & DESIGN`) em `app/layout.tsx`, acompanhado de `app/robots.ts` e `app/sitemap.ts`.
 
 ---

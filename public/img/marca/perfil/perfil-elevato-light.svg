@@ -1,0 +1,51 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Máscara Radial 100% Centralizada (cx=50%, cy=50%) para simetria nos 4 cantos e no corte circular -->
+    <radialGradient id="grid-mask-grad-perfect-light" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="64%" stop-color="#FFFFFF" stop-opacity="0.92" />
+      <stop offset="88%" stop-color="#FFFFFF" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12" />
+    </radialGradient>
+    <mask id="grid-mask-perfect-light">
+      <rect width="1200" height="1200" fill="url(#grid-mask-grad-perfect-light)" />
+    </mask>
+
+    <!-- ClipPath único da Seta para anti-aliasing puro de 1 camada -->
+    <clipPath id="arrow-clip-perfect-light">
+      <path d="M37.8 99.2V76.5C37.8 52.5 54 40.2 76.5 40.2H320.2V250C320.2 275 308.5 291 290.5 291H259.8V135.7L97.7 291H8.7L212.2 99.2H37.8Z" />
+    </clipPath>
+
+    <!-- Gradiente Principal da Seta (Tokens oficiais de Navbar.tsx e Hero.tsx) -->
+    <linearGradient id="arrow-main-grad-perfect-light" x1="8.7" y1="291" x2="320.2" y2="40.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C526FF" />
+      <stop offset="28%" stop-color="#AD33FE" />
+      <stop offset="52%" stop-color="#8A3FFC" />
+      <stop offset="80%" stop-color="#6C2BFF" />
+      <stop offset="100%" stop-color="#581EE6" />
+    </linearGradient>
+
+    <!-- Gradiente Transversal Suave (Volume entre asa superior e haste vertical) -->
+    <linearGradient id="arrow-cross-grad-perfect-light" x1="48" y1="40.2" x2="310" y2="291" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9E5CFF" stop-opacity="0.24" />
+      <stop offset="50%" stop-color="#8A3FFC" stop-opacity="0" />
+      <stop offset="100%" stop-color="#49258C" stop-opacity="0.26" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Fundo Canvas Oficial (#08080A Dark / #F7F7F5 Light) -->
+  <rect width="1200" height="1200" fill="#F7F7F5" />
+
+  <!-- 2. Grid Quadriculado Simétrico (path único sem corte de tile e sem soma de opacidade nos cruzamentos) -->
+  <g mask="url(#grid-mask-perfect-light)" opacity="0.16">
+    <path d="M 0 24 H 1200 M 0 96 H 1200 M 0 168 H 1200 M 0 240 H 1200 M 0 312 H 1200 M 0 384 H 1200 M 0 456 H 1200 M 0 528 H 1200 M 0 600 H 1200 M 0 672 H 1200 M 0 744 H 1200 M 0 816 H 1200 M 0 888 H 1200 M 0 960 H 1200 M 0 1032 H 1200 M 0 1104 H 1200 M 0 1176 H 1200 M 60 0 V 1200 M 132 0 V 1200 M 204 0 V 1200 M 276 0 V 1200 M 348 0 V 1200 M 420 0 V 1200 M 492 0 V 1200 M 564 0 V 1200 M 636 0 V 1200 M 708 0 V 1200 M 780 0 V 1200 M 852 0 V 1200 M 924 0 V 1200 M 996 0 V 1200 M 1068 0 V 1200 M 1140 0 V 1200" stroke="#161224" stroke-width="1.8" stroke-linecap="square" />
+  </g>
+
+  <!-- 3. Seta Oficial travada no grid com base nivelada e anti-aliasing único -->
+  <g transform="translate(300.4593, 314.7560) scale(1.722488)">
+    <g clip-path="url(#arrow-clip-perfect-light)">
+      <rect x="0" y="0" width="351" height="323" fill="url(#arrow-main-grad-perfect-light)" />
+      <rect x="0" y="0" width="351" height="323" fill="url(#arrow-cross-grad-perfect-light)" />
+    </g>
+  </g>
+</svg>
