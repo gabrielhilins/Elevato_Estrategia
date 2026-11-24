@@ -93,7 +93,7 @@ export function ServiceCard({ service, onSelectService }: ServiceCardProps) {
     <article
       className={`group relative flex h-full flex-col overflow-hidden rounded-[20px] border p-4 transition-all duration-300 ease-[var(--ease-elevato)] sm:p-4.5 xl:p-4.5 ${
         isFeatured
-          ? "border-brand/40 bg-gradient-to-b from-[#FAF7FF] via-white to-[#F2EBFF] shadow-[0_16px_40px_-14px_rgba(108,43,255,0.22),0_4px_12px_-4px_rgba(8,8,10,0.05)] hover:border-brand/55 hover:shadow-[0_20px_48px_-12px_rgba(108,43,255,0.3)] xl:py-5.5 dark:border-brand-accent/55 dark:from-[#1B152C] dark:via-[#14141C] dark:to-[#21153B] dark:shadow-[0_20px_46px_-14px_rgba(108,43,255,0.36),0_6px_20px_-8px_rgba(0,0,0,0.6)] dark:hover:border-brand-accent/70"
+          ? "border-brand/50 bg-gradient-to-b from-[#EFE6FF] via-[#F5EFFF] to-[#E5D4FF] shadow-[0_16px_40px_-14px_rgba(108,43,255,0.28),0_4px_12px_-4px_rgba(8,8,10,0.06)] hover:border-brand/65 hover:shadow-[0_20px_48px_-12px_rgba(108,43,255,0.36)] xl:py-5.5 dark:border-brand-accent/60 dark:from-[#241645] dark:via-[#1C1333] dark:to-[#2B1754] dark:shadow-[0_20px_46px_-14px_rgba(108,43,255,0.42),0_6px_20px_-8px_rgba(0,0,0,0.6)] dark:hover:border-brand-accent/75"
           : "border-border-subtle bg-surface shadow-[0_4px_18px_-10px_rgba(8,8,10,0.07)] hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_12px_28px_-12px_rgba(108,43,255,0.14)] dark:shadow-[0_6px_20px_-10px_rgba(0,0,0,0.4)] dark:hover:border-brand-accent/40 dark:hover:shadow-[0_14px_32px_-12px_rgba(108,43,255,0.2)]"
       }`}
     >

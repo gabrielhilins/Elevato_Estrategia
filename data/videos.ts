@@ -9,6 +9,11 @@ export interface VideoWork {
 
 export const VIDEO_WORKS: VideoWork[] = [
   {
+    id: "evento-video-01",
+    videoUrl: "/video/hero/destaque/evento-video-01.webm",
+    poster: "/img/videos/hero/evento-video-01.webp",
+  },
+  {
     id: "video-bendito-fit-copa-do-mundo-1",
     videoUrl: "/video/hero/destaque/video-bendito-fit-copa-do-mundo-1.webm",
     poster: "/img/videos/hero/video-bendito-fit-copa-do-mundo-1.webp",
@@ -83,11 +88,6 @@ export const VIDEO_WORKS: VideoWork[] = [
     videoUrl: "/video/hero/destaque/23-09-1.webm",
     poster: "/img/videos/hero/23-09-1.webp",
   },
-  {
-    id: "evento-video-01",
-    videoUrl: "/video/hero/destaque/evento-video-01.webm",
-    poster: "/img/videos/hero/evento-video-01.webp",
-  },
 ];
 
 export const OTHER_VIDEO_WORKS: VideoWork[] = [
@@ -135,7 +135,7 @@ export const INSTITUCIONAL_VIDEO_WORKS: VideoWork[] = [
   {
     id: "oticas-fiorese-dia-das-maes",
     videoUrl: "/video/horizontal/oticas-fiorese-dia-das-maes.webm",
-    poster: "/img/videos/horizontal/oticas-fiorese-dia-das-maes.webp",
+    poster: "/img/videos/horizontal/oticas-fiorese-dia-das-maes-capa.webp",
     orientation: "landscape",
     title: "Campanha Dia das Mães - Óticas Fiorese",
     category: "institucional",

@@ -373,7 +373,7 @@ export function FeedsClientes() {
       aria-labelledby="feeds-clientes-heading"
       aria-roledescription="carousel"
       onKeyDown={handleKeyDown}
-      className="relative w-full scroll-mt-20 overflow-x-clip bg-canvas py-[var(--section-y)]"
+      className="relative w-full scroll-mt-20 overflow-x-clip bg-gradient-to-b from-[#261056] via-[#200D4A] to-[#1A0A3D] py-[var(--section-y)] text-white"
     >
       {/* Geometria orbital assimétrica de 1px + linhas verticais laterais contínuas até os cards de PortfolioDesign */}
       <div
@@ -381,27 +381,24 @@ export function FeedsClientes() {
         className="pointer-events-none absolute inset-0 select-none overflow-hidden"
       >
         {/* Arcos concêntricos finos irradiando atrás do celular */}
-        <div className="absolute left-1/2 top-[52%] h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/12 sm:h-[600px] sm:w-[600px] lg:h-[680px] lg:w-[680px] dark:border-white/8" />
-        <div className="absolute left-1/2 top-[52%] h-[660px] w-[660px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/8 sm:h-[780px] sm:w-[780px] lg:h-[880px] lg:w-[880px] dark:border-white/5" />
+        <div className="absolute left-1/2 top-[52%] h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 sm:h-[600px] sm:w-[600px] lg:h-[680px] lg:w-[680px]" />
+        <div className="absolute left-1/2 top-[52%] h-[660px] w-[660px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/6 sm:h-[780px] sm:w-[780px] lg:h-[880px] lg:w-[880px]" />
 
         {/* Eixo horizontal de 1px com metadados editoriais nas laterais (lg+) */}
         <div className="absolute inset-0 mx-auto hidden max-w-[1240px] items-center justify-between px-16 lg:flex">
           <div className="flex w-[240px] flex-col items-start gap-2">
-            <span className="h-px w-full bg-gradient-to-r from-border-strong to-transparent" />
+            <span className="h-px w-full bg-gradient-to-r from-white/25 to-transparent" />
           </div>
 
           <div className="flex w-[240px] flex-col items-end gap-2">
-            <span className="h-px w-full bg-gradient-to-l from-border-strong to-transparent" />
+            <span className="h-px w-full bg-gradient-to-l from-white/25 to-transparent" />
           </div>
         </div>
 
-        {/* Dissolve basal suave preparando a superfície S1 Névoa de PortfolioDesign */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-canvas-alt" />
-
-        {/* Linhas verticais laterais de 1px acima do dissolve basal para tocar perfeitamente na continuação de PortfolioDesign */}
+        {/* Linhas verticais laterais de 1px para tocar perfeitamente na continuação de PortfolioDesign */}
         <div className="absolute inset-0 mx-auto flex max-w-[1240px] justify-between px-5 sm:px-8 lg:px-10">
-          <span className="hidden h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-border-strong lg:block" />
-          <span className="hidden h-full w-px bg-gradient-to-b from-transparent via-border-subtle to-border-strong lg:block" />
+          <span className="hidden h-full w-px bg-gradient-to-b from-transparent via-white/15 to-white/25 lg:block" />
+          <span className="hidden h-full w-px bg-gradient-to-b from-transparent via-white/15 to-white/25 lg:block" />
         </div>
       </div>
 
@@ -411,9 +408,9 @@ export function FeedsClientes() {
           data-aos="fade-up"
           className="mx-auto flex max-w-3xl flex-col items-center px-2 text-center"
         >
-          <SectionTitle id="feeds-clientes-heading">{FEEDS_CONTENT.title}</SectionTitle>
+          <SectionTitle id="feeds-clientes-heading" className="text-white">{FEEDS_CONTENT.title}</SectionTitle>
 
-          <p className="mt-2.5 font-sans text-[0.9375rem] font-medium tracking-[0.01em] text-secondary sm:text-[1rem] lg:text-[1.0625rem]">
+          <p className="mt-2.5 font-sans text-[0.9375rem] font-medium tracking-[0.01em] text-white/80 sm:text-[1rem] lg:text-[1.0625rem]">
             {FEEDS_CONTENT.subtitle}
           </p>
         </header>
@@ -426,7 +423,7 @@ export function FeedsClientes() {
               type="button"
               onClick={goPrev}
               aria-label="Feed anterior"
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-subtle text-primary transition-all duration-200 ease-[var(--ease-elevato)] hover:border-brand hover:text-brand sm:h-12 sm:w-12 dark:hover:border-brand-accent dark:hover:text-brand-lilac"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white transition-all duration-200 ease-[var(--ease-elevato)] hover:border-brand-lilac hover:text-brand-lilac sm:h-12 sm:w-12"
             >
               <FiChevronLeft aria-hidden="true" className="h-5 w-5 stroke-[2.2]" />
             </button>

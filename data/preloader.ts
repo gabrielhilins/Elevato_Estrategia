@@ -2,21 +2,21 @@ export const PRELOADER_TIMINGS = {
   /** Quantidade mínima de pulsações quando os assets já estão prontos (0 = sem pulsar no melhor cenário) */
   requiredPulses: 0,
   /** Janela inicial com a setinha estática em 100% aguardando assets rápidos antes de iniciar pulsação (ms) */
-  initialGraceMs: 140,
-  /** Duração de cada pulsação completa de opacidade em ms quando a rede precisa aguardar (1.05s = ritmo ágil e suave) */
-  pulseCycleMs: 1050,
+  initialGraceMs: 40,
+  /** Duração de cada pulsação completa de opacidade em ms quando a rede precisa aguardar */
+  pulseCycleMs: 750,
   /** Pausa nítida com a setinha estática em 100% antes do voo para a Logo 2 (ms) */
-  holdAtFullOpacityMs: 60,
+  holdAtFullOpacityMs: 20,
   /** Duração do voo/encaixe da setinha até sua posição exata na Logo 2 (ms) */
-  dockingDurationMs: 520,
+  dockingDurationMs: 280,
   /** Atraso após o início do voo para revelar as letras da Logo 2 ao redor da seta (ms) */
-  lettersRevealDelayMs: 110,
+  lettersRevealDelayMs: 50,
   /** Tempo de repouso estático da Logo 2 completa antes de iniciar a abertura da página (ms) */
-  logoHoldMs: 340,
+  logoHoldMs: 120,
   /** Momento (após início da abertura) em que Navbar e Vídeos são liberados junto com a subida da cortina (ms) */
-  siteRevealTriggerDelayMs: 150,
+  siteRevealTriggerDelayMs: 60,
   /** Duração total da transição cinematográfica de baixo para cima (ms) */
-  curtainDurationMs: 850,
+  curtainDurationMs: 450,
   /** Teto máximo de espera em redes muito lentas antes de liberar a entrada (ms) */
   maxAssetWaitMs: 14000,
 } as const;

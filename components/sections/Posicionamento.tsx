@@ -5,32 +5,25 @@ export function Posicionamento() {
     <section
       id="posicionamento"
       aria-label="Posicionamento de marca"
-      className="relative isolate flex min-h-[20rem] w-full flex-col overflow-hidden bg-canvas sm:min-h-[23rem] lg:min-h-[26rem]"
+      className="relative isolate flex min-h-[20rem] w-full flex-col overflow-hidden bg-gradient-to-r from-[#261056] via-[#31136E] to-[#261056] text-white sm:min-h-[23rem] lg:min-h-[26rem]"
     >
-      {/* Atmosfera editorial limpa em Light e Dark Mode: grid discreto + halo radial sutil + marca d'água da seta */}
+      {/* Atmosfera editorial roxa: grid discreto + halo radial sutil + marca d'água da seta */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden"
       >
         <div
-          className="dot-grid absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,#000_15%,transparent_85%)] dark:opacity-20"
+          className="dot-grid absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,#000_15%,transparent_85%)]"
         />
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(108,43,255,0.08)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(108,43,255,0.16)_0%,transparent_72%)]"
-        />
-        <Image
-          src="/img/marca/setinha preta.svg"
-          alt=""
-          width={260}
-          height={260}
-          className="absolute left-1/2 top-1/2 block h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 object-contain opacity-[0.04] sm:h-[260px] sm:w-[260px] dark:hidden"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(152,54,255,0.28)_0%,transparent_72%)]"
         />
         <Image
           src="/img/marca/setinha branca.svg"
           alt=""
           width={260}
           height={260}
-          className="absolute left-1/2 top-1/2 hidden h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 object-contain opacity-[0.04] sm:h-[260px] sm:w-[260px] dark:block"
+          className="absolute left-1/2 top-1/2 block h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 object-contain opacity-[0.07] sm:h-[260px] sm:w-[260px]"
         />
       </div>
 
@@ -40,9 +33,9 @@ export function Posicionamento() {
           data-aos-duration="800"
           className="flex flex-1 flex-col items-center justify-center py-12 text-center sm:py-14"
         >
-          <p className="max-w-[20ch] font-display text-[1.1875rem] font-light italic leading-[1.4] tracking-[-0.02em] text-primary/90 sm:max-w-none sm:whitespace-nowrap sm:text-[1.4375rem] lg:text-[1.75rem]">
+          <p className="max-w-[20ch] font-display text-[1.1875rem] font-light italic leading-[1.4] tracking-[-0.02em] text-white sm:max-w-none sm:whitespace-nowrap sm:text-[1.4375rem] lg:text-[1.75rem]">
             Nosso foco é construir um{" "}
-            <em className="t-em font-semibold">posicionamento forte</em> para a
+            <em className="font-bold">posicionamento forte</em> para a
             sua marca.
           </p>
         </div>

@@ -395,8 +395,8 @@ export function Videos() {
                   aria-label="Reproduzir vídeo"
                   className={`group relative cursor-pointer touch-manipulation overflow-hidden rounded-[22px] border bg-[#111116] text-left focus-visible:outline-2 focus-visible:outline-offset-4 ${aspectDimensions} ${
                     isActive
-                      ? "border-white/45 shadow-[0_24px_54px_-16px_rgba(8,8,10,0.55),0_0_40px_-10px_rgba(108,43,255,0.45)] ring-1 ring-white/35 dark:ring-[#D9C7FF]/25"
-                      : "border-white/20 shadow-[0_18px_38px_-14px_rgba(8,8,10,0.38)] hover:border-brand-accent/60 dark:border-white/10"
+                      ? "border-white/30 shadow-[0_24px_54px_-16px_rgba(8,8,10,0.55)] ring-1 ring-white/20"
+                      : "border-white/15 shadow-[0_18px_38px_-14px_rgba(8,8,10,0.38)] hover:border-white/35 dark:border-white/10"
                   }`}
                 >
                   <VideoCardMedia
