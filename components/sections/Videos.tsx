@@ -393,10 +393,10 @@ export function Videos() {
                   type="button"
                   onClick={() => handleCardClick(index)}
                   aria-label="Reproduzir vídeo"
-                  className={`group relative cursor-pointer touch-manipulation overflow-hidden rounded-[22px] border bg-[#111116] text-left focus-visible:outline-2 focus-visible:outline-offset-4 ${aspectDimensions} ${
+                  className={`group relative cursor-pointer touch-manipulation overflow-hidden rounded-[22px] border-0 bg-[#111116] text-left focus-visible:outline-2 focus-visible:outline-offset-4 ${aspectDimensions} ${
                     isActive
-                      ? "border-white/30 shadow-[0_24px_54px_-16px_rgba(8,8,10,0.55)] ring-1 ring-white/20"
-                      : "border-white/15 shadow-[0_18px_38px_-14px_rgba(8,8,10,0.38)] hover:border-white/35 dark:border-white/10"
+                      ? "shadow-[0_24px_54px_-16px_rgba(8,8,10,0.55)]"
+                      : "shadow-[0_18px_38px_-14px_rgba(8,8,10,0.38)]"
                   }`}
                 >
                   <VideoCardMedia
