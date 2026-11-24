@@ -7,7 +7,7 @@ import { useModalScrollLock } from "@/components/scroll/useModalScrollLock";
 import type { ServiceItem } from "@/data/servicos";
 import { ContatoForm } from "./ContatoForm";
 
-const MODAL_TRANSITION_MS = 280;
+const MODAL_TRANSITION_MS = 420;
 
 interface ServiceModalProps {
   service: ServiceItem | null;
@@ -99,7 +99,7 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
     window.addEventListener("keydown", handleKeyDown);
     const focusTimer = window.setTimeout(() => {
       closeButtonRef.current?.focus({ preventScroll: true });
-    }, 60);
+    }, MODAL_TRANSITION_MS);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
@@ -122,7 +122,7 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
       <div
         aria-hidden="true"
         onClick={onClose}
-        className={`fixed inset-0 bg-[#08080A]/55 backdrop-blur-md transition-opacity duration-[280ms] ease-[var(--ease-elevato)] dark:bg-[#06040D]/78 ${
+        className={`fixed inset-0 bg-[#08080A]/55 backdrop-blur-md transition-opacity duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#06040D]/78 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -130,10 +130,10 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
       {/* Modal na estética limpa Light/Dark da landing page */}
       <div
         data-lenis-prevent
-        className={`relative z-10 flex max-h-[92dvh] w-full max-w-[820px] flex-col overflow-hidden rounded-[22px] border border-border-subtle bg-surface text-primary shadow-[0_24px_70px_-16px_rgba(8,8,10,0.22),0_0_40px_-14px_rgba(108,43,255,0.16)] transition-[opacity,transform] duration-[280ms] ease-[var(--ease-elevato)] sm:rounded-[26px] dark:border-white/14 dark:shadow-[0_32px_90px_-16px_rgba(0,0,0,0.85),0_0_48px_-12px_rgba(108,43,255,0.28)] ${
+        className={`relative z-10 flex max-h-[94dvh] w-full max-w-[920px] flex-col overflow-hidden rounded-[22px] border border-border-subtle bg-surface text-primary shadow-[0_24px_70px_-16px_rgba(8,8,10,0.22),0_0_40px_-14px_rgba(108,43,255,0.16)] transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] sm:rounded-[26px] dark:border-white/14 dark:shadow-[0_32px_90px_-16px_rgba(0,0,0,0.85),0_0_48px_-12px_rgba(108,43,255,0.28)] ${
           isVisible
             ? "translate-y-0 scale-100 opacity-100"
-            : "translate-y-4 scale-[0.97] opacity-0"
+            : "translate-y-6 scale-[0.95] opacity-0"
         }`}
       >
         {/* Filete especular roxo sutil no topo */}
@@ -143,7 +143,7 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
         />
 
         {/* Cabeçalho enxuto com o lockup Diagnóstico ELEVATO [SERVIÇO] */}
-        <header className="relative z-10 flex items-center justify-between gap-4 border-b border-border-subtle px-5 py-4 sm:px-8 sm:py-5">
+        <header className="relative z-10 flex items-center justify-between gap-4 border-b border-border-subtle px-5 py-3 sm:px-7 sm:py-3.5">
           <div className="flex min-w-0 flex-wrap items-center gap-2.5">
             <h2 id="service-modal-title" className="leading-tight">
               {renderDiagnosticTitle(displayService.name)}
@@ -168,10 +168,10 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
           </button>
         </header>
 
-        {/* Área rolável apenas com as perguntas, inputs, seleções e envio */}
+        {/* Conteúdo compacto dimensionado para caber sem scroll em telas padrão */}
         <div
           data-lenis-prevent
-          className="relative z-10 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-8 sm:py-7"
+          className="relative z-10 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-7 sm:py-5"
         >
           <ContatoForm
             key={displayService.id}

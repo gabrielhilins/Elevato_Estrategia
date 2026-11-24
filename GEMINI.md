@@ -18,7 +18,7 @@
 
 ## 2. Ordem Oficial das Seções (`app/page.tsx`)
 
-1. `Navbar` (`components/sections/Navbar.tsx`)
+1. `Navbar` (`components/layout/Navbar.tsx`)
 2. `Hero` (`components/sections/Hero.tsx`)
 3. `Videos` (`components/sections/Videos.tsx`)
 4. `Servicos` (`components/sections/Servicos.tsx`)
@@ -29,7 +29,7 @@
 9. `Posicionamento` (`components/sections/Posicionamento.tsx`)
 10. `Depoimentos` (`components/sections/Depoimentos.tsx`)
 11. `CTA` (`components/sections/CTA.tsx` — unificado com Fundadores)
-12. `Footer` (`components/sections/Footer.tsx`)
+12. `Footer` (`components/layout/Footer.tsx`)
 
 ---
 
@@ -94,8 +94,8 @@
 ### 3.4 Organização de Dados & Arrays Estáticos (`data/`)
 - **Regra obrigatória de separação de dados:** Sempre extrair arrays estáticos de opções, listas, catálogos, métricas ou conteúdos para arquivos TypeScript dedicados dentro de `data/` (ex.: `data/form.ts`, `data/servicos.ts`, `data/videos.ts`, `data/portfolio.ts`, `data/resultados.ts`, `data/depoimentos.ts`, `data/sobre.ts`, `data/onde-chegamos.ts`), importando-os nos componentes de UI em vez de declarar arrays longos diretamente nos arquivos `.tsx`.
 
-### 3.5 Modais & Overlays (`createPortal` + Trava de Scroll)
-- **Sempre renderizar via `createPortal(..., document.body)`** com `z-[90]` (ou superior), nunca inline dentro de seções ou containers que possuam `transform`, animações CSS (`contato-fade-up`), `filter` ou `overflow-hidden` — caso contrário, o `position: fixed` fica preso ao bloco pai em vez da viewport.
+### 3.5 Modais & Overlays (`ModalPortal` + Trava de Scroll)
+- **Sempre renderizar via `ModalPortal`** (`components/ui/ModalPortal.tsx`, que encapsula `createPortal(..., document.body)`, `useModalScrollLock`, tecla `ESC` e backdrop) com `z-[90]` (ou superior), nunca inline dentro de seções ou containers que possuam `transform`, animações CSS (`contato-fade-up`), `filter` ou `overflow-hidden` — caso contrário, o `position: fixed` fica preso ao bloco pai em vez da viewport.
 - **Trava real de scroll:** Sempre utilizar o hook compartilhado `useModalScrollLock` (`components/scroll/useModalScrollLock.ts`), que trava `html` e `body` (`overflow: hidden`, `overscroll-behavior: none`), compensa a largura da scrollbar e pausa/retoma o Lenis (`lenis?.stop()` / `lenis?.start()`). Em containers internos roláveis dentro do modal, adicionar `data-lenis-prevent` e `overscroll-contain`.
 - **Entrada *smooth* e acessibilidade:** Todo modal deve ter transição suave de entrada/saída (`.modal-backdrop-in` / `.modal-card-in` ou transição `rAF` dupla com `cubic-bezier(0.22, 1, 0.36, 1)`), respeitar `prefers-reduced-motion`, fechar com `ESC` e ao clicar no backdrop.
 

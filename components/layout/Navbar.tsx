@@ -155,17 +155,17 @@ export function Navbar() {
       >
         <nav
           aria-label="Menu principal"
-          className={`relative mx-auto flex max-w-[1240px] items-center justify-between rounded-full border px-3 sm:px-4 transition-all duration-500 ease-[var(--ease-elevato)] lg:px-7 ${
+          className={`relative isolate mx-auto flex max-w-[1240px] items-center justify-between rounded-full pl-3.5 pr-2 transition-[height] duration-500 ease-[var(--ease-elevato)] sm:pl-4 sm:pr-2.5 lg:px-7 ${
             isScrolled
-              ? "h-[60px] liquid-glass-strong border-border-subtle shadow-[0_14px_38px_-14px_rgba(8,8,10,0.18)] sm:h-[62px] lg:h-[68px] dark:shadow-[0_18px_48px_-12px_rgba(0,0,0,0.7)]"
-              : "h-[60px] border-border-subtle bg-[var(--glass-bg-strong)] shadow-[0_14px_38px_-14px_rgba(8,8,10,0.18)] backdrop-blur-xl sm:h-[62px] dark:shadow-[0_18px_48px_-12px_rgba(0,0,0,0.7)] lg:h-[76px] lg:border-transparent lg:bg-transparent lg:shadow-none lg:backdrop-blur-none lg:dark:shadow-none"
+              ? "h-[60px] sm:h-[62px] lg:h-[68px]"
+              : "h-[60px] sm:h-[62px] lg:h-[76px]"
           }`}
         >
-          {/* Filete especular superior sutil ao rolar */}
-          <span
+          {/* Camada isolada de vidro (sem overflow-hidden no nav e sem saturate/inset que geram traços na borda sobre fotos) */}
+          <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-brand-accent/45 to-transparent transition-opacity duration-500 ${
-              isScrolled ? "opacity-100" : "opacity-0 lg:opacity-0"
+            className={`pointer-events-none absolute inset-0 -z-10 rounded-full border border-brand/15 bg-white/82 shadow-[0_12px_32px_-12px_rgba(108,43,255,0.18)] backdrop-blur-xl transition-opacity duration-500 ease-[var(--ease-elevato)] dark:border-white/12 dark:bg-[#121119]/82 dark:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.65)] ${
+              isScrolled ? "opacity-100" : "opacity-100 lg:opacity-0"
             }`}
           />
 
@@ -238,10 +238,10 @@ export function Navbar() {
               {/* Botão Entre em Contato */}
               <Link
                 href="/contato"
-                className="btn-sheen group ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-5 py-3 text-[14px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_10px_24px_-8px_rgba(108,43,255,0.55)] transition-all duration-200 hover:-translate-y-px hover:bg-brand-hover hover:shadow-[0_14px_28px_-8px_rgba(108,43,255,0.65)] xl:px-6 xl:py-3.5 xl:text-[14.5px]"
+                className="btn-sheen group ml-2 inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_12px_28px_-8px_rgba(108,43,255,0.6)] transition-all duration-200 hover:-translate-y-px hover:bg-brand-hover hover:shadow-[0_16px_32px_-8px_rgba(108,43,255,0.7)] xl:min-h-[48px] xl:px-7 xl:text-[15.5px]"
               >
                 <span className="relative z-10">Entre em contato</span>
-                <FiArrowUpRight className="relative z-10 h-4 w-4 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <FiArrowUpRight className="relative z-10 h-[18px] w-[18px] transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>
@@ -259,18 +259,18 @@ export function Navbar() {
                 width={36}
                 height={36}
                 priority
-                className="h-[32px] w-[32px] select-none object-contain sm:h-[36px] sm:w-[36px]"
+                className="h-[30px] w-[30px] select-none object-contain min-[390px]:h-[34px] min-[390px]:w-[34px] sm:h-[36px] sm:w-[36px]"
               />
             </a>
 
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex items-center gap-0.5 sm:gap-1.5">
               {/* Instagram Mobile sem fundo */}
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram da Elevato Estratégia"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-secondary transition-colors hover:text-brand dark:hover:text-brand-lilac"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-secondary transition-colors hover:text-brand dark:hover:text-brand-lilac sm:h-9 sm:w-9"
               >
                 <FaInstagram className="h-[17px] w-[17px]" />
               </a>
@@ -281,10 +281,10 @@ export function Navbar() {
               {/* Botão Entre em Contato Mobile */}
               <Link
                 href="/contato"
-                className="btn-sheen group ml-1 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2.5 text-[13px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_10px_24px_-6px_rgba(108,43,255,0.6)] transition-all duration-200 hover:bg-brand-hover active:scale-95 min-[390px]:px-4.5 min-[390px]:py-3 min-[390px]:text-[13.5px] sm:px-5 sm:py-3 sm:text-[14.5px]"
+                className="btn-sheen group ml-1 inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-5 py-3 text-[14px] font-semibold leading-none tracking-[-0.01em] text-on-brand shadow-[0_12px_26px_-6px_rgba(108,43,255,0.65)] transition-all duration-200 hover:bg-brand-hover active:scale-95 min-[390px]:min-h-[46px] min-[390px]:px-5.5 min-[390px]:text-[14.5px] sm:min-h-[48px] sm:px-6 sm:text-[15px]"
               >
                 <span className="relative z-10">Entre em contato</span>
-                <FiArrowUpRight className="relative z-10 h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
+                <FiArrowUpRight className="relative z-10 h-4 w-4 transition-transform duration-200 ease-[var(--ease-elevato)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-[18px] sm:w-[18px]" />
               </Link>
             </div>
           </div>

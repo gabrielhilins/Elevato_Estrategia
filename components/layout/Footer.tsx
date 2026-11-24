@@ -4,9 +4,8 @@ import {
   FaInstagram,
   FaLinkedinIn,
   FaTiktok,
-  FaWhatsapp,
 } from "react-icons/fa6";
-import { FiArrowLeft, FiMapPin } from "react-icons/fi";
+import { FiArrowLeft } from "react-icons/fi";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 const SOCIAL_LINKS = [
@@ -44,24 +43,8 @@ const SOCIAL_LINKS = [
   },
 ] as const;
 
-const CONTACT_LINKS = [
-  {
-    id: "whatsapp",
-    name: "WhatsApp",
-    label: "(27) 98144-6677",
-    href: "https://wa.me/5527981446677",
-    icon: FaWhatsapp,
-    external: true,
-  },
-  {
-    id: "maps",
-    name: "Localização no Google Maps",
-    label: "Localização",
-    href: "https://maps.app.goo.gl/j5YwQMNDm2LPn3U49",
-    icon: FiMapPin,
-    external: true,
-  },
-] as const;
+const ADDRESS_TEXT = "R. Dionísio Rosendo, 155 - Centro, Vitória - ES, 29010-100";
+const MAPS_URL = "https://maps.app.goo.gl/j5YwQMNDm2LPn3U49";
 
 const BUTTON_CLASS =
   "inline-flex h-9 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-border-subtle bg-transparent px-3 font-sans text-[0.75rem] font-medium leading-none text-secondary transition-all duration-200 ease-[var(--ease-elevato)] hover:-translate-y-0.5 hover:border-brand/45 hover:text-brand dark:border-white/14 dark:text-white/75 dark:hover:border-brand-accent/55 dark:hover:text-white";
@@ -162,33 +145,20 @@ export function Footer({ hideGrid = false, backToHome = false }: FooterProps = {
             </div>
           </div>
 
-          {/* Fileira 2: Contato */}
-          <div className="flex w-full flex-col items-center gap-2.5">
+          {/* Fileira 2: Endereço */}
+          <div className="flex w-full flex-col items-center gap-1.5">
             <span className="font-sans text-[0.75rem] font-medium tracking-[0.04em] text-muted">
-              Contato
+              Endereço
             </span>
-            <div
-              aria-label="Contato e localização"
-              className="grid w-full max-w-[380px] grid-cols-2 gap-2 sm:gap-2.5"
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Abrir endereço no Google Maps: ${ADDRESS_TEXT}`}
+              className="inline-flex max-w-md items-center justify-center font-sans text-[0.75rem] leading-[1.5] text-secondary transition-colors duration-200 hover:text-brand dark:text-white/75 dark:hover:text-white sm:text-[0.8125rem]"
             >
-              {CONTACT_LINKS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    aria-label={`${item.name}: ${item.label}`}
-                    title={item.name}
-                    className={BUTTON_CLASS}
-                  >
-                    <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-                    <span>{item.label}</span>
-                  </a>
-                );
-              })}
-            </div>
+              <span>{ADDRESS_TEXT}</span>
+            </a>
           </div>
         </div>
 

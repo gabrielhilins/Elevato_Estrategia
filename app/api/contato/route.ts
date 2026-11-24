@@ -8,13 +8,11 @@ export interface ContatoPayload {
   nome: string;
   whatsapp: string;
   email: string;
-  instagram: string;
+  empresa: string;
+  faturamento: string;
   segmento: string;
   segmentoOutro?: string;
   servicoInteresse?: string;
-  objetivos: string[];
-  faturamento: string;
-  cargo: string;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -85,15 +83,6 @@ function buildWhatsAppUrl(phone: string): string {
   return `https://wa.me/${fullNumber}`;
 }
 
-function parseInstagramHandle(raw: string): string {
-  const cleaned = raw
-    .trim()
-    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, "")
-    .replace(/^@+/, "")
-    .split(/[/?#\s]/)[0];
-  return cleaned || "";
-}
-
 function getLogoAttachment() {
   try {
     const logoPath = path.join(
@@ -118,15 +107,6 @@ function getLogoAttachment() {
 
 function buildEmailText(data: ContatoPayload, segmentoFinal: string): string {
   const waUrl = buildWhatsAppUrl(data.whatsapp);
-  const igHandle = parseInstagramHandle(data.instagram);
-  const igUrl = igHandle ? `https://www.instagram.com/${igHandle}/` : "";
-
-  const escopoLinhas = data.servicoInteresse
-    ? [`Solução escolhida: ${data.servicoInteresse}`]
-    : [
-        "O que busca com a agência:",
-        ...data.objetivos.map((item) => `  - ${item}`),
-      ];
 
   return [
     "NOVO LEAD DO FORMULÁRIO DE CONTATO",
@@ -136,13 +116,14 @@ function buildEmailText(data: ContatoPayload, segmentoFinal: string): string {
     `Nome: ${data.nome}`,
     `WhatsApp: ${data.whatsapp}${waUrl ? ` (${waUrl})` : ""}`,
     `E-mail: ${data.email}`,
-    `Instagram: ${igHandle ? `@${igHandle} (${igUrl})` : data.instagram}`,
-    `Segmento: ${segmentoFinal}`,
+    `Empresa: ${data.empresa}`,
     "",
-    "02. ESCOPO & MOMENTO DA MARCA",
-    ...escopoLinhas,
-    `Faturamento Médio Mensal: ${data.faturamento}`,
-    `Cargo: ${data.cargo}`,
+    "02. QUALIFICAÇÃO",
+    ...(data.servicoInteresse
+      ? [`Solução escolhida: ${data.servicoInteresse}`]
+      : []),
+    `Média de faturamento mensal: ${data.faturamento}`,
+    `Segmento de atuação: ${segmentoFinal}`,
   ].join("\n");
 }
 
@@ -152,18 +133,7 @@ function buildEmailHtml(
   logoSrc: string,
 ): string {
   const waUrl = buildWhatsAppUrl(data.whatsapp);
-  const igHandle = parseInstagramHandle(data.instagram);
-  const igUrl = igHandle ? `https://www.instagram.com/${igHandle}/` : "";
   const mailtoUrl = `mailto:${encodeURIComponent(data.email)}`;
-
-  const objetivosHtml = data.objetivos
-    .map(
-      (item) =>
-        `<li style="margin:0 0 6px;padding:8px 12px;background-color:#FFFFFF;border-left:3px solid #6C2BFF;border-radius:4px;color:#141418;font-size:14px;line-height:1.45;">${escapeHtml(
-          item,
-        )}</li>`,
-    )
-    .join("");
 
   const escopoHtml = data.servicoInteresse
     ? `<div style="margin-bottom:18px;">
@@ -172,20 +142,11 @@ function buildEmailHtml(
           ${escapeHtml(data.servicoInteresse)}
         </div>
       </div>`
-    : `<div style="margin-bottom:18px;">
-        <p style="margin:0 0 8px;color:#5A5866;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">O que busca com a agência</p>
-        <ul style="list-style:none;padding:0;margin:0;">
-          ${objetivosHtml}
-        </ul>
-      </div>`;
+    : "";
 
   const whatsappCell = waUrl
     ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" style="color:#6C2BFF;font-weight:700;text-decoration:underline;">${escapeHtml(data.whatsapp)}</a> <span style="color:#74747E;font-size:12px;">(clique para falar no WhatsApp)</span>`
     : `<span style="color:#141418;font-weight:600;">${escapeHtml(data.whatsapp)}</span>`;
-
-  const instagramCell = igUrl
-    ? `<a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer" style="color:#6C2BFF;font-weight:700;text-decoration:underline;">@${escapeHtml(igHandle)}</a> <span style="color:#74747E;font-size:12px;">(clique para ver perfil no Instagram)</span>`
-    : `<span style="color:#141418;">${escapeHtml(data.instagram)}</span>`;
 
   return `
 <!DOCTYPE html>
@@ -240,17 +201,13 @@ function buildEmailHtml(
                 </td>
               </tr>
               <tr>
-                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">Instagram</td>
-                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;font-size:14px;">${instagramCell}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">Segmento</td>
-                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#141418;font-size:14px;font-weight:600;">${escapeHtml(segmentoFinal)}</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">Empresa</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#141418;font-size:14px;font-weight:600;">${escapeHtml(data.empresa)}</td>
               </tr>
             </table>
 
             <h2 style="margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6C2BFF;">
-              02. Escopo &amp; Momento da Marca
+              02. Qualificação
             </h2>
 
             ${escopoHtml}
@@ -261,8 +218,8 @@ function buildEmailHtml(
                 <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#141418;font-size:14px;font-weight:700;">${escapeHtml(data.faturamento)}</td>
               </tr>
               <tr>
-                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">Cargo</td>
-                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#141418;font-size:14px;font-weight:600;">${escapeHtml(data.cargo)}</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#5A5866;font-size:13px;vertical-align:top;">Segmento de Atuação</td>
+                <td style="padding:11px 0;border-bottom:1px solid #E3DEF0;color:#141418;font-size:14px;font-weight:600;">${escapeHtml(segmentoFinal)}</td>
               </tr>
             </table>
           </div>
@@ -299,8 +256,10 @@ export async function POST(request: Request) {
     const whatsapp =
       typeof body.whatsapp === "string" ? body.whatsapp.trim() : "";
     const email = typeof body.email === "string" ? body.email.trim() : "";
-    const instagram =
-      typeof body.instagram === "string" ? body.instagram.trim() : "";
+    const empresa =
+      typeof body.empresa === "string" ? body.empresa.trim() : "";
+    const faturamento =
+      typeof body.faturamento === "string" ? body.faturamento.trim() : "";
     const segmento =
       typeof body.segmento === "string" ? body.segmento.trim() : "";
     const segmentoOutro =
@@ -309,15 +268,6 @@ export async function POST(request: Request) {
       typeof body.servicoInteresse === "string"
         ? body.servicoInteresse.trim()
         : "";
-    const objetivos = Array.isArray(body.objetivos)
-      ? body.objetivos
-          .filter((item): item is string => typeof item === "string")
-          .map((item) => item.trim())
-          .filter(Boolean)
-      : [];
-    const faturamento =
-      typeof body.faturamento === "string" ? body.faturamento.trim() : "";
-    const cargo = typeof body.cargo === "string" ? body.cargo.trim() : "";
 
     const digitsPhone = whatsapp.replace(/\D/g, "");
 
@@ -342,70 +292,46 @@ export async function POST(request: Request) {
       );
     }
 
-    if (instagram.length < 2 || instagram.length > 150) {
+    if (empresa.length < 2 || empresa.length > 150) {
       return NextResponse.json(
-        { error: "Por favor, informe o Instagram da sua empresa." },
-        { status: 400 },
-      );
-    }
-
-    if (!segmento) {
-      return NextResponse.json(
-        { error: "Selecione o segmento de atuação da sua empresa." },
-        { status: 400 },
-      );
-    }
-
-    if (segmento === "Outros" && segmentoOutro.length < 2) {
-      return NextResponse.json(
-        { error: "Por favor, especifique qual é o segmento da sua empresa." },
-        { status: 400 },
-      );
-    }
-
-    if (!servicoInteresse && objetivos.length === 0) {
-      return NextResponse.json(
-        {
-          error:
-            "Selecione pelo menos uma opção sobre o que você busca com a nossa agência.",
-        },
+        { error: "Por favor, informe o nome da sua empresa." },
         { status: 400 },
       );
     }
 
     if (!faturamento) {
       return NextResponse.json(
-        { error: "Selecione a faixa de faturamento médio mensal." },
+        { error: "Selecione a sua média de faturamento mensal." },
         { status: 400 },
       );
     }
 
-    if (!cargo) {
+    if (!segmento) {
       return NextResponse.json(
-        { error: "Selecione a opção que melhor descreve o seu cargo." },
+        { error: "Selecione o seu segmento de atuação." },
+        { status: 400 },
+      );
+    }
+
+    if (segmento === "Outro" && segmentoOutro.length < 2) {
+      return NextResponse.json(
+        { error: "Por favor, especifique qual é o segmento da sua empresa." },
         { status: 400 },
       );
     }
 
     const segmentoFinal =
-      segmento === "Outros" ? `Outros (${segmentoOutro})` : segmento;
+      segmento === "Outro" ? `Outro (${segmentoOutro})` : segmento;
 
     const payload: ContatoPayload = {
       nome,
       whatsapp,
       email,
-      instagram,
+      empresa,
+      faturamento,
       segmento,
       segmentoOutro,
       servicoInteresse: servicoInteresse || undefined,
-      objetivos:
-        objetivos.length > 0
-          ? objetivos
-          : servicoInteresse
-            ? [servicoInteresse]
-            : [],
-      faturamento,
-      cargo,
     };
 
     const transporter = getMailTransporter();

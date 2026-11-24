@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
-import { THEME_STORAGE_KEY } from "./theme-script";
+import { THEME_OVERRIDE_TTL_MS, THEME_STORAGE_KEY } from "./theme-script";
 
 export type Theme = "light" | "dark";
 export type DayPeriod = "day" | "night";
@@ -17,6 +17,7 @@ export type DayPeriod = "day" | "night";
 interface StoredThemeOverride {
   theme: Theme;
   period: DayPeriod;
+  expiresAt: number;
 }
 
 interface ThemeSnapshot {
@@ -68,6 +69,8 @@ function applyThemeToDocument(theme: Theme) {
   root.style.colorScheme = theme;
 }
 
+let activeTransitionId = 0;
+
 function transitionThemeUpdate(nextTheme: Theme) {
   if (typeof document === "undefined") {
     emitThemeChange();
@@ -84,6 +87,7 @@ function transitionThemeUpdate(nextTheme: Theme) {
   }
 
   const root = document.documentElement;
+  const transitionId = ++activeTransitionId;
   root.classList.add("theme-switching");
 
   try {
@@ -92,6 +96,9 @@ function transitionThemeUpdate(nextTheme: Theme) {
       flushSync(() => {
         emitThemeChange();
       });
+      // Força o recálculo síncrono de variáveis CSS (--bg-canvas, --bg-canvas-alt) e seletores .dark
+      // antes de o navegador capturar o snapshot "new" da View Transition.
+      void root.offsetHeight;
     });
 
     transition.finished
@@ -99,10 +106,14 @@ function transitionThemeUpdate(nextTheme: Theme) {
         // Ignora abort caso o usuário clique repetidamente no botão de tema
       })
       .finally(() => {
-        root.classList.remove("theme-switching");
+        if (activeTransitionId === transitionId) {
+          root.classList.remove("theme-switching");
+        }
       });
   } catch {
-    root.classList.remove("theme-switching");
+    if (activeTransitionId === transitionId) {
+      root.classList.remove("theme-switching");
+    }
     applyThemeToDocument(nextTheme);
     emitThemeChange();
   }
@@ -116,8 +127,13 @@ function computeClientSnapshot(): ThemeSnapshot {
     const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<StoredThemeOverride>;
-      if (
+      const notExpired =
         parsed &&
+        typeof parsed.expiresAt === "number" &&
+        Date.now() < parsed.expiresAt;
+
+      if (
+        notExpired &&
         parsed.period === period &&
         (parsed.theme === "light" || parsed.theme === "dark")
       ) {
@@ -191,11 +207,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     () => SERVER_SNAPSHOT
   );
 
-  // Mantém o atributo DOM sincronizado e monitora a virada de horário (06:00 / 18:00)
+  // Mantém o atributo DOM sincronizado, monitora a virada de horário (06:00 / 18:00) e a expiração de 15min
   useEffect(() => {
     applyThemeToDocument(snapshot.theme);
 
-    const intervalId = window.setInterval(() => {
+    const checkThemeExpiry = () => {
       const next = computeClientSnapshot();
       if (
         next.theme !== snapshot.theme ||
@@ -204,9 +220,32 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       ) {
         transitionThemeUpdate(next.theme);
       }
-    }, 60_000);
+    };
 
-    return () => window.clearInterval(intervalId);
+    const intervalId = window.setInterval(checkThemeExpiry, 30_000);
+
+    let expiryTimeoutId: number | undefined;
+    if (snapshot.isManualOverride) {
+      try {
+        const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<StoredThemeOverride>;
+          if (typeof parsed.expiresAt === "number") {
+            const remainingMs = Math.max(0, parsed.expiresAt - Date.now());
+            expiryTimeoutId = window.setTimeout(checkThemeExpiry, remainingMs + 50);
+          }
+        }
+      } catch {
+        // Ignore storage read errors
+      }
+    }
+
+    return () => {
+      window.clearInterval(intervalId);
+      if (expiryTimeoutId !== undefined) {
+        window.clearTimeout(expiryTimeoutId);
+      }
+    };
   }, [snapshot.theme, snapshot.period, snapshot.isManualOverride]);
 
   const setTheme = useCallback((nextTheme: Theme) => {
@@ -214,6 +253,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const payload: StoredThemeOverride = {
       theme: nextTheme,
       period: currentPeriod,
+      expiresAt: Date.now() + THEME_OVERRIDE_TTL_MS,
     };
 
     try {

@@ -45,7 +45,7 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 
 | Ordem | Seção | Arquivo | Descrição |
 | :---: | :--- | :--- | :--- |
-| 00 | **Navbar** | `components/sections/Navbar.tsx` | Navegação principal flutuante em Liquid Glass, tema Light/Dark e CTA de contato |
+| 00 | **Navbar** | `components/layout/Navbar.tsx` | Navegação principal flutuante em Liquid Glass, tema Light/Dark e CTA de contato |
 | 01 | **Hero** | `components/sections/Hero.tsx` | Headline tipográfica sequencial, montanhas em dither e grade editorial |
 | 02 | **Vídeos** | `components/sections/Videos.tsx` | Coverflow 3D de produções audiovisuais com player modal em tela cheia |
 | 03 | **Serviços** | `components/sections/Servicos.tsx` | Carrossel responsivo com as 5 soluções: *Base, Movimento, Pulso, Rota e Tecnologia* |
@@ -56,7 +56,7 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 | 08 | **Posicionamento** | `components/sections/Posicionamento.tsx` | Faixa editorial de impacto visual sobre o posicionamento de marca |
 | 09 | **Depoimentos** | `components/sections/Depoimentos.tsx` | Provas sociais reais de clientes atendidos pela agência |
 | 10 | **CTA & Fundadores** | `components/sections/CTA.tsx` | Bloco unificado de conversão com retrato recortado dos fundadores (Palloma e Ivan), seta Elevato ao fundo e telas do Instagram |
-| 11 | **Footer** | `components/sections/Footer.tsx` | Identidade da marca, contatos, endereço, botão voltar ao topo e assinatura GGABS |
+| 11 | **Footer** | `components/layout/Footer.tsx` | Identidade da marca, endereço, botão voltar ao topo e assinatura GGABS |
 
 ---
 
@@ -88,10 +88,11 @@ agencia_elevato/
 │   ├── robots.ts            # Regras de indexação (/robots.txt)
 │   └── sitemap.ts           # Mapa do site (/sitemap.xml)
 ├── components/
-│   ├── scroll/              # SmoothScrollProvider (Lenis), AOSProvider e useModalScrollLock
-│   ├── sections/            # Seções da página, NavbarSecundario, AllVideosGrid, ContatoForm e portfólio
+│   ├── layout/              # Navbar, NavbarSecundario, Footer e FooterContato
+│   ├── scroll/              # SmoothScrollProvider (Lenis), AOSProvider, useModalScrollLock e useMouseDragScroll
+│   ├── sections/            # Seções da página + submódulos (contato/, portfolio/, servicos/, videos/)
 │   ├── theme/               # ThemeProvider (View Transitions) e script anti-FOUC
-│   └── ui/                  # Componentes visuais (Preloader, RidgelineMountains, GlobePulse, Grainient...)
+│   └── ui/                  # Componentes visuais reutilizáveis (ModalPortal, Preloader, RidgelineMountains, GlobePulse...)
 ├── data/                    # Conteúdos estruturados (serviços, portfólio, vídeos, depoimentos, mapa...)
 ├── public/
 │   ├── img/                 # Identidade visual, OG image, sede, portfólio, fundadores e feedbacks

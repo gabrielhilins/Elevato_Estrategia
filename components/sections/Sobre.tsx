@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { useLenis } from "lenis/react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import {
@@ -58,6 +59,25 @@ export function Sobre() {
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
+  const metricsRef = useRef({
+    trackTop: 0,
+    scrollSpan: 1,
+    maxTranslateX: 0,
+    enabled: false,
+  });
+
+  const applyTranslate = (scrollY: number) => {
+    const strip = stripRef.current;
+    const m = metricsRef.current;
+    if (!strip || !m.enabled) return;
+    const progress = clamp((scrollY - m.trackTop) / m.scrollSpan, 0, 1);
+    strip.style.transform = `translate3d(${-m.maxTranslateX * progress}px, 0, 0)`;
+  };
+
+  // Atualiza no exato mesmo frame do Lenis (zero atraso de 1 frame e zero leitura de layout durante o scroll)
+  useLenis((lenis) => {
+    applyTranslate(lenis.scroll);
+  });
 
   useEffect(() => {
     const track = trackRef.current;
@@ -68,41 +88,40 @@ export function Sobre() {
     const mqDesktop = window.matchMedia("(min-width: 1024px)");
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    let rafId = 0;
-
-    const updateHorizontalScroll = () => {
-      rafId = 0;
-      if (!mqDesktop.matches || mqReduced.matches) {
+    const measure = () => {
+      const enabled = mqDesktop.matches && !mqReduced.matches;
+      if (!enabled) {
+        metricsRef.current.enabled = false;
         strip.style.transform = "translate3d(0, 0, 0)";
         return;
       }
 
       const stageW = stage.clientWidth || window.innerWidth;
       const stageH = stage.clientHeight || window.innerHeight;
-      const maxTranslateX = Math.max(0, strip.scrollWidth - stageW);
-      const scrollSpan = Math.max(1, track.offsetHeight - stageH);
-      const rect = track.getBoundingClientRect();
-
-      // Só começa a deslizar horizontalmente quando a imagem 100vw × 100vh encosta no topo da viewport (rect.top <= 0)
-      const progress = clamp(-rect.top / scrollSpan, 0, 1);
-      strip.style.transform = `translate3d(${-maxTranslateX * progress}px, 0, 0)`;
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      metricsRef.current = {
+        trackTop,
+        scrollSpan: Math.max(1, track.offsetHeight - stageH),
+        maxTranslateX: Math.max(0, strip.scrollWidth - stageW),
+        enabled: true,
+      };
+      applyTranslate(window.scrollY);
     };
 
-    const onScrollOrResize = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(updateHorizontalScroll);
-    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+    ro.observe(document.body);
 
-    updateHorizontalScroll();
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize);
-    mqDesktop.addEventListener("change", onScrollOrResize);
+    measure();
+    window.addEventListener("resize", measure, { passive: true });
+    mqDesktop.addEventListener("change", measure);
+    mqReduced.addEventListener("change", measure);
 
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScrollOrResize);
-      window.removeEventListener("resize", onScrollOrResize);
-      mqDesktop.removeEventListener("change", onScrollOrResize);
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      mqDesktop.removeEventListener("change", measure);
+      mqReduced.removeEventListener("change", measure);
     };
   }, []);
 
