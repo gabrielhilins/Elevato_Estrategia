@@ -68,11 +68,11 @@ function FeedScreenSlide({
     <div
       role="img"
       aria-label={`Prévia do feed ${feed.handle} de ${feed.client} (${feed.segment})`}
-      className="flex h-full w-full shrink-0 select-none flex-col bg-[#FBFBFC] text-[#0D0D12] dark:bg-[#0D0D11] dark:text-[#F7F7F5]"
+      className="flex h-full w-full shrink-0 select-none flex-col bg-[#0D0D11] text-[#F7F7F5]"
     >
       {/* Área segura abaixo da Dynamic Island + barra de topo do perfil */}
       <div className="flex items-center justify-between px-4 pb-2 pt-9">
-        <span className="font-sans text-[11px] font-semibold tracking-[-0.01em] text-primary">
+        <span className="font-sans text-[11px] font-semibold tracking-[-0.01em] text-white">
           {feed.handle}
         </span>
         <span
@@ -90,36 +90,36 @@ function FeedScreenSlide({
             background: `linear-gradient(135deg, ${feed.secondaryAccent}, ${feed.accent})`,
           }}
         >
-          <div className="flex h-full w-full items-center justify-center rounded-full bg-white font-display text-[13px] font-bold tracking-[-0.03em] text-[#0D0D12] dark:bg-[#111116] dark:text-white">
+          <div className="flex h-full w-full items-center justify-center rounded-full bg-[#111116] font-display text-[13px] font-bold tracking-[-0.03em] text-white">
             {initials}
           </div>
         </div>
 
         <div className="grid flex-1 grid-cols-3 gap-1 text-center">
           <div>
-            <p className="font-display text-[11.5px] font-bold tabular-nums leading-none text-primary">
+            <p className="font-display text-[11.5px] font-bold tabular-nums leading-none text-white">
               {feed.postsCount}
             </p>
-            <p className="mt-0.5 font-sans text-[8.5px] text-muted">posts</p>
+            <p className="mt-0.5 font-sans text-[8.5px] text-white/55">posts</p>
           </div>
           <div>
-            <p className="font-display text-[11.5px] font-bold tabular-nums leading-none text-primary">
+            <p className="font-display text-[11.5px] font-bold tabular-nums leading-none text-white">
               {feed.followersCount}
             </p>
-            <p className="mt-0.5 font-sans text-[8.5px] text-muted">seguidores</p>
+            <p className="mt-0.5 font-sans text-[8.5px] text-white/55">seguidores</p>
           </div>
           <div>
-            <p className="font-display text-[11.5px] font-bold tabular-nums leading-none text-primary">
+            <p className="font-display text-[11.5px] font-bold tabular-nums leading-none text-white">
               128
             </p>
-            <p className="mt-0.5 font-sans text-[8.5px] text-muted">seguindo</p>
+            <p className="mt-0.5 font-sans text-[8.5px] text-white/55">seguindo</p>
           </div>
         </div>
       </div>
 
       {/* Nome, categoria e bio */}
       <div className="px-4 pt-2.5">
-        <p className="truncate font-display text-[11px] font-bold leading-tight text-primary">
+        <p className="truncate font-display text-[11px] font-bold leading-tight text-white">
           {feed.client}
         </p>
         <p
@@ -128,7 +128,7 @@ function FeedScreenSlide({
         >
           {feed.segment}
         </p>
-        <p className="mt-1 line-clamp-2 font-sans text-[9.5px] leading-[1.35] text-secondary">
+        <p className="mt-1 line-clamp-2 font-sans text-[9.5px] leading-[1.35] text-white/75">
           {feed.bio}
         </p>
 
@@ -140,7 +140,7 @@ function FeedScreenSlide({
           >
             Seguir
           </span>
-          <span className="flex h-6 items-center justify-center rounded-[7px] border border-border-subtle bg-surface-alt/70 font-sans text-[9.5px] font-semibold text-primary dark:bg-white/8">
+          <span className="flex h-6 items-center justify-center rounded-[7px] border border-white/12 bg-white/8 font-sans text-[9.5px] font-semibold text-white">
             Mensagem
           </span>
         </div>
@@ -151,7 +151,7 @@ function FeedScreenSlide({
         {feed.highlights.slice(0, 4).map((highlight, hIdx) => (
           <div key={highlight} className="flex flex-col items-center gap-1">
             <span
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong p-[2px]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 p-[2px]"
               style={{
                 background:
                   hIdx === 0
@@ -166,7 +166,7 @@ function FeedScreenSlide({
                 }}
               />
             </span>
-            <span className="max-w-full truncate font-sans text-[8px] text-secondary">
+            <span className="max-w-full truncate font-sans text-[8px] text-white/70">
               {highlight}
             </span>
           </div>
@@ -174,20 +174,20 @@ function FeedScreenSlide({
       </div>
 
       {/* Abas do Feed */}
-      <div className="mt-3 grid grid-cols-3 border-y border-border-subtle">
-        <div className="flex items-center justify-center border-b-[1.5px] border-primary py-1.5 text-primary">
+      <div className="mt-3 grid grid-cols-3 border-y border-white/12">
+        <div className="flex items-center justify-center border-b-[1.5px] border-white py-1.5 text-white">
           <FiGrid aria-hidden="true" className="h-3.5 w-3.5" />
         </div>
-        <div className="flex items-center justify-center py-1.5 text-muted">
+        <div className="flex items-center justify-center py-1.5 text-white/45">
           <FiPlay aria-hidden="true" className="h-3.5 w-3.5" />
         </div>
-        <div className="flex items-center justify-center py-1.5 text-muted">
+        <div className="flex items-center justify-center py-1.5 text-white/45">
           <FiUser aria-hidden="true" className="h-3.5 w-3.5" />
         </div>
       </div>
 
       {/* Grid 3x3 do Feed */}
-      <div className="grid flex-1 grid-cols-3 gap-[2px] bg-border-subtle p-[2px]">
+      <div className="grid flex-1 grid-cols-3 gap-[2px] bg-white/10 p-[2px]">
         {gridTiles.map((tileIdx) => {
           const isDarkTile = (tileIdx + index) % 3 === 0;
           const isAccentTile = (tileIdx + index) % 4 === 1;
@@ -439,23 +439,23 @@ export function FeedsClientes() {
             {/* Botões físicos laterais do aparelho */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-[3px] top-[104px] h-7 w-[3px] rounded-l-sm bg-[#2C2C34] dark:bg-[#3A3A46]"
+              className="pointer-events-none absolute -left-[3px] top-[104px] h-7 w-[3px] rounded-l-sm bg-[#3A3A46]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-[3px] top-[146px] h-11 w-[3px] rounded-l-sm bg-[#2C2C34] dark:bg-[#3A3A46]"
+              className="pointer-events-none absolute -left-[3px] top-[146px] h-11 w-[3px] rounded-l-sm bg-[#3A3A46]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-[3px] top-[200px] h-11 w-[3px] rounded-l-sm bg-[#2C2C34] dark:bg-[#3A3A46]"
+              className="pointer-events-none absolute -left-[3px] top-[200px] h-11 w-[3px] rounded-l-sm bg-[#3A3A46]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-[3px] top-[156px] h-16 w-[3px] rounded-r-sm bg-[#2C2C34] dark:bg-[#3A3A46]"
+              className="pointer-events-none absolute -right-[3px] top-[156px] h-16 w-[3px] rounded-r-sm bg-[#3A3A46]"
             />
 
             {/* Chassi externo fixo */}
-            <div className="relative w-[244px] rounded-[42px] border-[2px] border-[#2D2D36] bg-[#101014] p-[9px] shadow-[0_28px_68px_-18px_rgba(8,8,10,0.42),0_0_44px_-16px_rgba(108,43,255,0.28)] ring-1 ring-white/10 min-[390px]:w-[264px] sm:w-[286px] sm:rounded-[46px] sm:p-[10px] lg:w-[298px] dark:border-[#343440] dark:shadow-[0_34px_82px_-16px_rgba(0,0,0,0.88),0_0_54px_-16px_rgba(138,63,252,0.36)]">
+            <div className="relative w-[244px] rounded-[42px] border-[2px] border-[#343440] bg-[#101014] p-[9px] shadow-[0_34px_82px_-16px_rgba(0,0,0,0.88),0_0_54px_-16px_rgba(138,63,252,0.36)] ring-1 ring-white/10 min-[390px]:w-[264px] sm:w-[286px] sm:rounded-[46px] sm:p-[10px] lg:w-[298px]">
               {/* Reflexo metálico superior sutil */}
               <span
                 aria-hidden="true"
@@ -517,7 +517,7 @@ export function FeedsClientes() {
               type="button"
               onClick={goNext}
               aria-label="Próximo feed"
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-subtle text-primary transition-all duration-200 ease-[var(--ease-elevato)] hover:border-brand hover:text-brand sm:h-12 sm:w-12 dark:hover:border-brand-accent dark:hover:text-brand-lilac"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white transition-all duration-200 ease-[var(--ease-elevato)] hover:border-brand-lilac hover:text-brand-lilac sm:h-12 sm:w-12"
             >
               <FiChevronRight aria-hidden="true" className="h-5 w-5 stroke-[2.2]" />
             </button>
@@ -534,7 +534,7 @@ export function FeedsClientes() {
           {activeFeed.client && (
             <h3
               key={`${activeFeed.id}-name`}
-              className="font-display text-[1.25rem] font-bold leading-[1.2] tracking-[-0.02em] text-primary sm:text-[1.4375rem]"
+              className="font-display text-[1.25rem] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[1.4375rem]"
             >
               {activeFeed.client}
             </h3>
@@ -543,25 +543,25 @@ export function FeedsClientes() {
           {activeFeed.segment && (
             <p
               key={`${activeFeed.id}-segment`}
-              className="mt-1.5 font-editorial text-[0.72rem] font-medium uppercase tracking-[0.16em] text-brand sm:text-[0.75rem] dark:text-brand-lilac"
+              className="mt-1.5 font-editorial text-[0.72rem] font-medium uppercase tracking-[0.16em] text-brand-lilac sm:text-[0.75rem]"
             >
               {activeFeed.segment}
             </p>
           )}
 
           {/* Contador de páginas limpo */}
-          <p className="mt-2.5 tabular-nums font-sans text-xs font-medium text-muted">
+          <p className="mt-2.5 tabular-nums font-sans text-xs font-medium text-white/65">
             {String(activeIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </p>
 
-          <p className="mt-1 font-sans text-[11.5px] text-muted sm:hidden">
+          <p className="mt-1 font-sans text-[11.5px] text-white/65 sm:hidden">
             {FEEDS_CONTENT.swipeHint}
           </p>
 
-          {/* Conector vertical tracejado roxo (⇣) conectando FeedsClientes a PortfolioDesign (DNA ELEVATO PULSO/ROTA) */}
+          {/* Conector vertical tracejado branco (⇣) conectando FeedsClientes a PortfolioDesign (DNA ELEVATO PULSO/ROTA) */}
           <div
             aria-hidden="true"
-            className="mt-8 flex flex-col items-center text-brand-vivid opacity-75 sm:mt-10"
+            className="mt-8 flex flex-col items-center text-white opacity-75 sm:mt-10"
           >
             <span className="h-8 w-px border-l border-dashed border-current" />
             <svg
