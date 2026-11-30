@@ -13,9 +13,48 @@ export interface ContatoPayload {
   segmento: string;
   segmentoOutro?: string;
   servicoInteresse?: string;
+  event_id?: string;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CRM_WEBHOOK_URL =
+  "https://hook.us2.make.com/gyi5jocki1if2cspsul8lugn243o8k2b";
+
+async function sendToCrmWebhook(payload: {
+  nome: string;
+  whatsapp: string;
+  email: string;
+  empresa: string;
+  faturamento: string;
+  segmento: string;
+  segmentoOutro: string;
+  event_id: string;
+}): Promise<void> {
+  try {
+    const response = await fetch(CRM_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        origem: "site",
+        nome: payload.nome,
+        whatsapp: payload.whatsapp,
+        email: payload.email,
+        empresa: payload.empresa,
+        faturamento: payload.faturamento,
+        segmento: payload.segmento,
+        segmentoOutro: payload.segmentoOutro,
+        event_id: payload.event_id,
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!response.ok) {
+      console.error("CRM webhook falhou com status:", response.status);
+    }
+  } catch (e) {
+    console.error("CRM webhook falhou", e);
+  }
+}
 
 let cachedTransporter: Transporter<SMTPPool.SentMessageInfo> | null = null;
 
@@ -268,6 +307,8 @@ export async function POST(request: Request) {
       typeof body.servicoInteresse === "string"
         ? body.servicoInteresse.trim()
         : "";
+    const event_id =
+      typeof body.event_id === "string" ? body.event_id.trim() : "";
 
     const digitsPhone = whatsapp.replace(/\D/g, "");
 
@@ -332,6 +373,18 @@ export async function POST(request: Request) {
       segmento,
       segmentoOutro,
       servicoInteresse: servicoInteresse || undefined,
+      event_id: event_id || undefined,
+    };
+
+    const crmPayload = {
+      nome,
+      whatsapp,
+      email,
+      empresa,
+      faturamento,
+      segmento,
+      segmentoOutro,
+      event_id,
     };
 
     const transporter = getMailTransporter();
@@ -352,6 +405,7 @@ export async function POST(request: Request) {
 
       // Fallback funcional em desenvolvimento quando o .env.local ainda não possui credenciais SMTP
       await new Promise((resolve) => setTimeout(resolve, 600));
+      await sendToCrmWebhook(crmPayload);
       console.info("[/api/contato] (DEV fallback sem SMTP) Lead recebido:", {
         ...payload,
         segmentoFinal,
@@ -394,6 +448,8 @@ export async function POST(request: Request) {
       html: buildEmailHtml(payload, segmentoFinal, logoSrc),
       attachments,
     });
+
+    await sendToCrmWebhook(crmPayload);
 
     return NextResponse.json({
       ok: true,

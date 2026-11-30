@@ -11,6 +11,10 @@ import {
   useState,
 } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
+import {
+  createMetaEventId,
+  trackMetaLead,
+} from "@/components/analytics/meta-pixel";
 import { FATURAMENTO_OPTIONS, SEGMENTO_OPTIONS } from "@/data/form";
 import type { ServiceItem } from "@/data/servicos";
 import { ContatoSelectField } from "./contato/ContatoSelectField";
@@ -188,6 +192,8 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
     setErrors({});
     setIsSubmitting(true);
 
+    const eventId = createMetaEventId();
+
     try {
       const response = await fetch("/api/contato", {
         method: "POST",
@@ -202,6 +208,7 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
           segmentoOutro:
             segmento === "Outro" ? segmentoOutro.trim() : undefined,
           servicoInteresse: selectedService?.name,
+          event_id: eventId,
         }),
       });
 
@@ -219,6 +226,15 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
         );
         return;
       }
+
+      trackMetaLead({
+        eventId,
+        nome,
+        email,
+        whatsapp,
+        faturamento,
+        segmento,
+      });
 
       setToast(null);
       setIsSuccessModalOpen(true);
