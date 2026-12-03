@@ -104,7 +104,7 @@ export function useContatoDraft({
 }: UseContatoDraftOptions) {
   const [hasRestoredDraft, setHasRestoredDraft] = useState(false);
 
-  const draftIdRef = useRef<string>(createDraftId());
+  const draftIdRef = useRef<string>("");
   const isHydratedRef = useRef(false);
   const isSubmittedRef = useRef(false);
   const isSubmittingRef = useRef(isSubmitting);
@@ -132,6 +132,10 @@ export function useContatoDraft({
     const current = latestValuesRef.current;
     if (!isValidWhatsApp(current.whatsapp) && !isValidEmail(current.email)) {
       return;
+    }
+
+    if (!draftIdRef.current) {
+      draftIdRef.current = createDraftId();
     }
 
     const payload = {
@@ -201,6 +205,8 @@ export function useContatoDraft({
         });
         return () => window.cancelAnimationFrame(raf);
       }
+    } else if (!draftIdRef.current) {
+      draftIdRef.current = createDraftId();
     }
     isHydratedRef.current = true;
   }, []);
@@ -265,7 +271,12 @@ export function useContatoDraft({
     }
   }, []);
 
-  const getDraftId = useCallback(() => draftIdRef.current, []);
+  const getDraftId = useCallback(() => {
+    if (!draftIdRef.current) {
+      draftIdRef.current = createDraftId();
+    }
+    return draftIdRef.current;
+  }, []);
 
   return {
     getDraftId,
