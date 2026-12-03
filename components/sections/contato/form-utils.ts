@@ -109,3 +109,61 @@ export function isValidWhatsApp(phone: string): boolean {
   const digits = phone.replace(/\D/g, "");
   return digits.length === 10 || digits.length === 11;
 }
+
+export interface ContatoFormValues {
+  nome: string;
+  whatsapp: string;
+  email: string;
+  empresa: string;
+  faturamento: string;
+  segmento: string;
+  segmentoOutro: string;
+}
+
+export function validateContatoForm(values: ContatoFormValues): {
+  errors: Partial<Record<FieldKey, string>>;
+  firstErrorKey: FieldKey | null;
+} {
+  const errors: Partial<Record<FieldKey, string>> = {};
+  let firstErrorKey: FieldKey | null = null;
+
+  const registerError = (key: FieldKey, msg: string) => {
+    errors[key] = msg;
+    if (!firstErrorKey) firstErrorKey = key;
+  };
+
+  if (values.nome.trim().length < 2) {
+    registerError("nome", "Informe o seu nome para continuarmos.");
+  }
+  if (!isValidWhatsApp(values.whatsapp)) {
+    registerError(
+      "whatsapp",
+      "Informe um WhatsApp válido com DDD. Ex.: (27) 99999-9999.",
+    );
+  }
+  if (!isValidEmail(values.email)) {
+    registerError("email", "Informe um endereço de e-mail válido.");
+  }
+  if (values.empresa.trim().length < 2) {
+    registerError("empresa", "Informe o nome da sua empresa.");
+  }
+  if (!values.faturamento) {
+    registerError(
+      "faturamento",
+      "Selecione a sua média de faturamento mensal.",
+    );
+  }
+  if (!values.segmento) {
+    registerError("segmento", "Selecione o seu segmento de atuação.");
+  } else if (
+    values.segmento === "Outro" &&
+    values.segmentoOutro.trim().length < 2
+  ) {
+    registerError(
+      "segmentoOutro",
+      "Especifique qual é o segmento da sua empresa.",
+    );
+  }
+
+  return { errors, firstErrorKey };
+}

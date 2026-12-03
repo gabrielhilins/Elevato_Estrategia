@@ -7,6 +7,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -27,11 +28,14 @@ import { FormToast } from "./contato/FormToast";
 import {
   formatWhatsAppMask,
   getContatoFormStyles,
-  isValidEmail,
-  isValidWhatsApp,
+  validateContatoForm,
   type FieldKey,
   type ToastState,
 } from "./contato/form-utils";
+import {
+  useContatoDraft,
+  type ContatoDraftFields,
+} from "./contato/useContatoDraft";
 
 export interface ContatoFormProps {
   selectedService?: ServiceItem;
@@ -135,47 +139,47 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
     setErrors({});
   }, []);
 
+  const draftValues = useMemo<ContatoDraftFields>(
+    () => ({
+      nome,
+      whatsapp,
+      email,
+      empresa,
+      faturamento,
+      segmento,
+      segmentoOutro,
+    }),
+    [nome, whatsapp, email, empresa, faturamento, segmento, segmentoOutro],
+  );
+
+  const handleRestoreDraft = useCallback((restored: ContatoDraftFields) => {
+    setNome(restored.nome);
+    setWhatsapp(restored.whatsapp);
+    setEmail(restored.email);
+    setEmpresa(restored.empresa);
+    setFaturamento(restored.faturamento);
+    setSegmento(restored.segmento);
+    setSegmentoOutro(restored.segmentoOutro);
+  }, []);
+
+  const { getDraftId, hasRestoredDraft, clearDraft } = useContatoDraft({
+    values: draftValues,
+    servicoInteresse: selectedService?.name,
+    isSubmitting,
+    onRestore: handleRestoreDraft,
+  });
+
+  const handleDiscardDraft = useCallback(() => {
+    resetForm();
+    clearDraft(false);
+  }, [resetForm, clearDraft]);
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSubmitting) return;
 
-    const newErrors: Partial<Record<FieldKey, string>> = {};
-    let firstErrorKey: FieldKey | null = null;
-
-    const registerError = (key: FieldKey, msg: string) => {
-      newErrors[key] = msg;
-      if (!firstErrorKey) firstErrorKey = key;
-    };
-
-    if (nome.trim().length < 2) {
-      registerError("nome", "Informe o seu nome para continuarmos.");
-    }
-    if (!isValidWhatsApp(whatsapp)) {
-      registerError(
-        "whatsapp",
-        "Informe um WhatsApp válido com DDD. Ex.: (27) 99999-9999.",
-      );
-    }
-    if (!isValidEmail(email)) {
-      registerError("email", "Informe um endereço de e-mail válido.");
-    }
-    if (empresa.trim().length < 2) {
-      registerError("empresa", "Informe o nome da sua empresa.");
-    }
-    if (!faturamento) {
-      registerError(
-        "faturamento",
-        "Selecione a sua média de faturamento mensal.",
-      );
-    }
-    if (!segmento) {
-      registerError("segmento", "Selecione o seu segmento de atuação.");
-    } else if (segmento === "Outro" && segmentoOutro.trim().length < 2) {
-      registerError(
-        "segmentoOutro",
-        "Especifique qual é o segmento da sua empresa.",
-      );
-    }
+    const { errors: newErrors, firstErrorKey } =
+      validateContatoForm(draftValues);
 
     if (firstErrorKey) {
       setErrors(newErrors);
@@ -209,6 +213,7 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
             segmento === "Outro" ? segmentoOutro.trim() : undefined,
           servicoInteresse: selectedService?.name,
           event_id: eventId,
+          draft_id: getDraftId(),
         }),
       });
 
@@ -238,6 +243,7 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
 
       setToast(null);
       setIsSuccessModalOpen(true);
+      clearDraft(true);
       resetForm();
     } catch {
       showToast(
@@ -297,6 +303,31 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
                   className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-brand-accent/70 to-transparent"
                 />
               </>
+            )}
+
+            {hasRestoredDraft && (
+              <div
+                className={`mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
+                  isModalMode
+                    ? "border-brand/25 bg-brand-soft/60 text-primary dark:border-brand-accent/30 dark:bg-brand/15"
+                    : "border-white/15 bg-white/[0.04] text-[#E6DCFF]"
+                }`}
+              >
+                <span>
+                  Continuando de onde você parou — seu rascunho foi restaurado.
+                </span>
+                <button
+                  type="button"
+                  onClick={handleDiscardDraft}
+                  className={`cursor-pointer font-semibold underline underline-offset-2 transition-opacity hover:opacity-80 ${
+                    isModalMode
+                      ? "text-brand dark:text-brand-lilac"
+                      : "text-white"
+                  }`}
+                >
+                  Limpar rascunho
+                </button>
+              </div>
             )}
 
             {/* SEÇÃO 1 — IDENTIFICAÇÃO (Perguntas 1 a 4) */}
@@ -542,9 +573,10 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
               }
             >
               {!isModalMode && (
-                <p className="whitespace-nowrap font-sans text-[clamp(0.56rem,2.3vw,0.75rem)] leading-none text-white/45">
-                  Seus dados estão seguros e serão usados apenas para atendimento
-                  da Elevato Estratégia.
+                <p className="max-w-[62ch] font-sans text-[clamp(0.68rem,2.3vw,0.75rem)] leading-relaxed text-white/50">
+                  Seus dados são salvos automaticamente para você continuar
+                  depois e usados exclusivamente para atendimento da Elevato
+                  Estratégia.
                 </p>
               )}
 
