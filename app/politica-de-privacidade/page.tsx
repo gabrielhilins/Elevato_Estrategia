@@ -113,23 +113,23 @@ export default function PoliticaDePrivacidadePage() {
 
           <h2>Por quanto tempo guardamos</h2>
           <p>
-            Guardamos os dados pelo tempo necessário para o atendimento e a
-            relação comercial, ou pelo prazo exigido por lei. [preencher:
-            prazo de guarda dos dados dos contatos]
+            Guardamos os dados de quem preenche o formulário por até 1 ano
+            depois do último contato, salvo quando a lei exigir um prazo
+            maior. Depois disso, os dados são apagados.
           </p>
 
           <h2>Encarregado pelos dados</h2>
           <p>
             O responsável pelo tratamento de dados pessoais na Elevato é
-            [preencher: nome do responsável], que pode ser contatado pelo
-            e-mail [preencher: e-mail para pedidos de privacidade].
+            Ivan Boone Medeiros, que pode ser contatado pelo
+            e-mail ivan_i.b.m@hotmail.com.
           </p>
 
           <h2>Seus direitos</h2>
           <p>
             Você pode pedir a confirmação, o acesso, a correção, a exclusão ou a
             portabilidade dos seus dados, e revogar o consentimento, pelo e-mail
-            [preencher: e-mail para pedidos de privacidade].
+            ivan_i.b.m@hotmail.com.
           </p>
         </article>
       </main>
