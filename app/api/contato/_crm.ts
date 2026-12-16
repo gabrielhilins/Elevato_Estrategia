@@ -23,6 +23,8 @@ export interface SanitizedAttribution {
   fbp: string;
   fbc: string;
   pagina_envio: string;
+  /** true só quando o visitante aceitou os cookies no banner. */
+  consentimento_cookies: boolean;
 }
 
 const TOUCH_KEYS = [
@@ -56,12 +58,15 @@ function sanitizeTouch(value: unknown): Record<string, string> | null {
 export function sanitizeAttribution(value: unknown): SanitizedAttribution | null {
   if (!value || typeof value !== "object") return null;
   const source = value as Record<string, unknown>;
+  const consent = source.consentimento_cookies === true;
   return {
     primeiro_toque: sanitizeTouch(source.primeiro_toque),
     ultimo_toque: sanitizeTouch(source.ultimo_toque),
-    fbp: sanitizeField(source.fbp, 200),
-    fbc: sanitizeField(source.fbc, 400),
+    // Sem aceite dos cookies, os identificadores do Meta são descartados aqui também.
+    fbp: consent ? sanitizeField(source.fbp, 200) : "",
+    fbc: consent ? sanitizeField(source.fbc, 400) : "",
     pagina_envio: sanitizeField(source.pagina_envio, 500),
+    consentimento_cookies: consent,
   };
 }
 
@@ -132,6 +137,7 @@ export async function sendToCrmWebhook(
         landing_page: ultimo?.landing_page || "",
         referrer: ultimo?.referrer || "",
         pagina_envio: payload.atribuicao?.pagina_envio || "",
+        consentimento_cookies: payload.atribuicao?.consentimento_cookies ? "sim" : "nao",
         primeiro_toque: primeiro,
         updated_at: new Date().toISOString(),
       }),

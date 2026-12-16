@@ -8,6 +8,8 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim();
 export function GoogleTagManager() {
   if (!GTM_ID) return null;
 
+  // Renderizado por TrackingScripts, só depois do aceite de cookies.
+  // Sem a versão <noscript>: sem JavaScript não há como registrar o aceite.
   return (
     <>
       <Script id="gtm" strategy="afterInteractive">
@@ -19,15 +21,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','${GTM_ID}');
 `}
       </Script>
-      <noscript>
-        <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-          height="0"
-          width="0"
-          style={{ display: "none", visibility: "hidden" }}
-          title="Google Tag Manager"
-        />
-      </noscript>
     </>
   );
 }

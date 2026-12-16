@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { NavbarSecundario } from "@/components/layout/NavbarSecundario";
+import { CookiePreferencesButton } from "@/components/analytics/CookieBanner";
 
 // RASCUNHO para revisão da Elevato (e, se possível, de um advogado).
 // Os campos entre colchetes precisam ser preenchidos antes de publicar.
@@ -28,7 +29,7 @@ export default function PoliticaDePrivacidadePage() {
           <h2>Quem somos</h2>
           <p>
             Este site é da Agência de Marketing Elevato Estratégia LTDA, CNPJ
-            [preencher], com sede na R. Dionísio Rosendo, 155, Centro, Vitória
+            [preencher: CNPJ do contrato], com sede na R. Dionísio Rosendo, 155, Centro, Vitória
             (ES), CEP 29010-100. Somos a controladora dos dados pessoais
             tratados por meio deste site, nos termos da Lei Geral de Proteção de
             Dados (Lei 13.709/2018).
@@ -41,16 +42,19 @@ export default function PoliticaDePrivacidadePage() {
               e-mail, nome da empresa, faixa de faturamento mensal e segmento.
             </li>
             <li>
-              Dados preenchidos e ainda não enviados: o formulário salva o que
-              você digitou para que você possa continuar depois, e nossa equipe
-              pode receber esses dados para retomar o contato.
-            </li>
-            <li>
-              Dados de navegação: páginas visitadas, origem da visita (como o
-              anúncio ou link que trouxe você até aqui), identificadores de
-              navegador e cookies de medição.
+              Dados de navegação: páginas visitadas e origem da visita (como o
+              anúncio ou link que trouxe você até aqui). Identificadores e
+              cookies de medição do Meta e do Google só são usados se você
+              aceitar os cookies.
             </li>
           </ul>
+          <p>
+            Se você começar a preencher o formulário e não enviar, o que foi
+            digitado fica salvo só no seu navegador, para você continuar depois.
+            Esses dados não são enviados para a Elevato nem para nenhum
+            fornecedor. Eles somem quando você envia o formulário ou apaga os
+            dados do navegador.
+          </p>
 
           <h2>Para que usamos</h2>
           <ul>
@@ -66,34 +70,66 @@ export default function PoliticaDePrivacidadePage() {
 
           <h2>Com quem compartilhamos</h2>
           <p>
-            Usamos fornecedores que tratam dados em nosso nome: hospedagem do
-            site (Vercel), envio de e-mails, automação e CRM, e plataformas de
-            medição e anúncios (Meta e Google). Esses fornecedores podem
-            armazenar dados fora do Brasil. Não vendemos seus dados.
+            Usamos fornecedores que tratam dados em nosso nome. Não vendemos
+            seus dados.
+          </p>
+          <ul>
+            <li>Hospedagem do site (Vercel) e envio de e-mails do formulário.</li>
+            <li>
+              Nosso CRM (sistema de relacionamento com clientes), que recebe os
+              dados do formulário por uma automação.
+            </li>
+            <li>
+              WhatsApp, que usamos para entrar em contato com você depois do
+              envio.
+            </li>
+            <li>
+              Meta (Facebook e Instagram): enviamos de volta a informação de
+              que o contato aconteceu, com e-mail e telefone criptografados
+              (hash), para medir e otimizar nossas campanhas.
+            </li>
+            <li>
+              Google Analytics e Google Ads: enviamos de volta a informação de
+              que o contato aconteceu, para medir e otimizar nossas campanhas.
+            </li>
+          </ul>
+          <p>
+            Alguns desses fornecedores podem armazenar dados fora do Brasil.
           </p>
 
           <h2>Cookies e medição</h2>
           <p>
-            Utilizamos o Pixel e a API de Conversões do Meta e ferramentas do
-            Google (Tag Manager e Analytics) para entender como o site é usado
-            e quais anúncios trazem resultado. Quando você envia o formulário,
-            seus dados de contato podem ser enviados de forma criptografada
-            (hash) ao Meta para medir a conversão. Você pode bloquear ou apagar
+            Ao entrar no site, você vê um aviso de cookies com as opções
+            Aceitar e Recusar. O Pixel e a API de Conversões do Meta e as
+            ferramentas do Google (Tag Manager, Analytics e Ads) só são
+            ativados se você aceitar. Se recusar, o site funciona normalmente,
+            sem esses cookies, e o formulário continua disponível.
+          </p>
+          <p>
+            Você pode mudar sua escolha a qualquer momento:{" "}
+            <CookiePreferencesButton />. Também é possível bloquear ou apagar
             cookies nas configurações do seu navegador.
           </p>
 
           <h2>Por quanto tempo guardamos</h2>
           <p>
             Guardamos os dados pelo tempo necessário para o atendimento e a
-            relação comercial, ou pelo prazo exigido por lei. [Ajustar prazo,
-            se houver um definido.]
+            relação comercial, ou pelo prazo exigido por lei. [preencher:
+            prazo de guarda dos dados dos contatos]
+          </p>
+
+          <h2>Encarregado pelos dados</h2>
+          <p>
+            O responsável pelo tratamento de dados pessoais na Elevato é
+            [preencher: nome do responsável], que pode ser contatado pelo
+            e-mail [preencher: e-mail para pedidos de privacidade].
           </p>
 
           <h2>Seus direitos</h2>
           <p>
             Você pode pedir a confirmação, o acesso, a correção, a exclusão ou a
             portabilidade dos seus dados, e revogar o consentimento, pelo e-mail
-            [e-mail para pedidos de privacidade].
+            [preencher: e-mail para pedidos de privacidade].
           </p>
         </article>
       </main>

@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isValidEmail, isValidWhatsApp } from "./form-utils";
 
 const DRAFT_STORAGE_KEY = "elevato:contato-draft:v1";
 const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 dias
-const IDLE_CAPTURE_MS = 180_000; // 180 segundos de inatividade
-const DRAFT_ENDPOINT = "/api/contato/rascunho";
+
+// LGPD: o rascunho fica SOMENTE no navegador do visitante, para ele continuar
+// depois. Nada do que foi digitado e não enviado sai do navegador: não vai para
+// a Elevato, para o e-mail, para o Make nem para o CRM.
 
 export interface ContatoDraftFields {
   nome: string;
@@ -98,8 +99,6 @@ function readStoredDraft(): StoredContatoDraft | null {
 
 export function useContatoDraft({
   values,
-  servicoInteresse,
-  isSubmitting,
   onRestore,
 }: UseContatoDraftOptions) {
   const [hasRestoredDraft, setHasRestoredDraft] = useState(false);
@@ -107,80 +106,12 @@ export function useContatoDraft({
   const draftIdRef = useRef<string>("");
   const isHydratedRef = useRef(false);
   const isSubmittedRef = useRef(false);
-  const isSubmittingRef = useRef(isSubmitting);
   const lastSentSignatureRef = useRef<string>("");
-  const latestValuesRef = useRef(values);
-  const latestServicoRef = useRef(servicoInteresse);
   const onRestoreRef = useRef(onRestore);
-
-  useEffect(() => {
-    isSubmittingRef.current = isSubmitting;
-  }, [isSubmitting]);
-
-  useEffect(() => {
-    latestValuesRef.current = values;
-    latestServicoRef.current = servicoInteresse;
-  }, [values, servicoInteresse]);
 
   useEffect(() => {
     onRestoreRef.current = onRestore;
   }, [onRestore]);
-
-  const sendPartialLead = useCallback((useBeacon: boolean) => {
-    if (isSubmittedRef.current || isSubmittingRef.current) return;
-
-    const current = latestValuesRef.current;
-    if (!isValidWhatsApp(current.whatsapp) && !isValidEmail(current.email)) {
-      return;
-    }
-
-    if (!draftIdRef.current) {
-      draftIdRef.current = createDraftId();
-    }
-
-    const payload = {
-      draft_id: draftIdRef.current,
-      nome: current.nome.trim(),
-      whatsapp: current.whatsapp.trim(),
-      email: current.email.trim(),
-      empresa: current.empresa.trim(),
-      faturamento: current.faturamento,
-      segmento: current.segmento,
-      segmentoOutro:
-        current.segmento === "Outro" ? current.segmentoOutro.trim() : "",
-      servicoInteresse: latestServicoRef.current,
-    };
-
-    const signature = JSON.stringify(payload);
-    if (signature === lastSentSignatureRef.current) return;
-    lastSentSignatureRef.current = signature;
-
-    try {
-      const record: StoredContatoDraft = {
-        draftId: draftIdRef.current,
-        updatedAt: Date.now(),
-        ...current,
-        lastSentSignature: signature,
-      };
-      window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(record));
-    } catch {
-      // Ignora erro de quota/privacidade do navegador
-    }
-
-    if (useBeacon && typeof navigator.sendBeacon === "function") {
-      const blob = new Blob([signature], { type: "application/json" });
-      if (navigator.sendBeacon(DRAFT_ENDPOINT, blob)) {
-        return;
-      }
-    }
-
-    void fetch(DRAFT_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: signature,
-      keepalive: true,
-    }).catch(() => {});
-  }, []);
 
   // Hidrata rascunho salvo no navegador ao montar
   useEffect(() => {
@@ -211,7 +142,7 @@ export function useContatoDraft({
     isHydratedRef.current = true;
   }, []);
 
-  // Salva no localStorage e agenda captura parcial por inatividade
+  // Salva o rascunho no localStorage do visitante
   useEffect(() => {
     if (!isHydratedRef.current) return;
 
@@ -235,27 +166,7 @@ export function useContatoDraft({
         // Ignora erro de acesso ao storage
       }
     }
-
-    const timer = window.setTimeout(() => {
-      sendPartialLead(false);
-    }, IDLE_CAPTURE_MS);
-
-    return () => window.clearTimeout(timer);
-  }, [values, sendPartialLead]);
-
-  // Envia beacon ao sair/fechar/navegar sem concluir o envio
-  useEffect(() => {
-    const handlePageHide = () => {
-      sendPartialLead(true);
-    };
-
-    window.addEventListener("pagehide", handlePageHide);
-
-    return () => {
-      window.removeEventListener("pagehide", handlePageHide);
-      sendPartialLead(true);
-    };
-  }, [sendPartialLead]);
+  }, [values]);
 
   const clearDraft = useCallback((markSubmitted = false) => {
     if (markSubmitted) {

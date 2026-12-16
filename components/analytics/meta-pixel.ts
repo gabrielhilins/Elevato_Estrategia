@@ -1,3 +1,5 @@
+import { hasMarketingConsent } from "./consent";
+
 export const META_PIXEL_ID = "1282092707283545";
 
 export function createMetaEventId(): string {
@@ -26,6 +28,8 @@ export function trackMetaLead({
   segmento,
 }: TrackMetaLeadInput): void {
   if (typeof window === "undefined") return;
+  // LGPD: sem aceite dos cookies, nada vai para o Meta nem para o Google.
+  if (!hasMarketingConsent()) return;
 
   // Reinicia o pixel com os dados do usuário para correspondência avançada
   window.fbq?.("init", META_PIXEL_ID, {

@@ -590,20 +590,31 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
                   : "mt-10 flex flex-col items-center gap-5 border-t border-white/12 pt-7 text-center"
               }
             >
-              {!isModalMode && (
-                <p className="max-w-[62ch] font-sans text-[clamp(0.68rem,2.3vw,0.75rem)] leading-relaxed text-white/50">
-                  Seus dados são salvos automaticamente para você continuar
-                  depois e usados exclusivamente para atendimento da Elevato
-                  Estratégia. Ao enviar, você concorda com a nossa{" "}
-                  <a
-                    href="/politica-de-privacidade"
-                    className="underline underline-offset-2 hover:text-white/80"
-                  >
-                    Política de Privacidade
-                  </a>
-                  .
-                </p>
-              )}
+              {/* Aviso de privacidade: aparece na página /contato e também no pop-up */}
+              <p
+                className={
+                  isModalMode
+                    ? "mb-3 max-w-[62ch] text-center font-sans text-[0.6875rem] leading-relaxed text-secondary"
+                    : "max-w-[62ch] font-sans text-[clamp(0.68rem,2.3vw,0.75rem)] leading-relaxed text-white/50"
+                }
+              >
+                O que você digitar fica salvo só neste navegador até o envio.
+                Ao enviar, seus dados são usados exclusivamente para o
+                atendimento da Elevato Estratégia, conforme a nossa{" "}
+                <a
+                  href="/politica-de-privacidade"
+                  target={isModalMode ? "_blank" : undefined}
+                  rel={isModalMode ? "noopener noreferrer" : undefined}
+                  className={
+                    isModalMode
+                      ? "underline underline-offset-2 hover:text-primary"
+                      : "underline underline-offset-2 hover:text-white/80"
+                  }
+                >
+                  Política de Privacidade
+                </a>
+                .
+              </p>
 
               <button
                 type="submit"

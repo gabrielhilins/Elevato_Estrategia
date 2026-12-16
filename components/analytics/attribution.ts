@@ -5,7 +5,12 @@
  *
  * - Primeiro toque: gravado uma vez e mantido por 90 dias.
  * - Último toque: atualizado sempre que a URL traz UTM ou ID de clique.
+ *
+ * LGPD: os cookies _fbp/_fbc do Meta só são lidos se o visitante aceitou
+ * os cookies no banner. Sem aceite, o lead segue só com UTMs e página.
  */
+
+import { hasMarketingConsent } from "./consent";
 
 const FIRST_TOUCH_KEY = "elevato_first_touch";
 const LAST_TOUCH_KEY = "elevato_last_touch";
@@ -38,6 +43,7 @@ export interface LeadAttribution {
   fbp?: string;
   fbc?: string;
   pagina_envio?: string;
+  consentimento_cookies: boolean;
 }
 
 function readTouch(key: string): TouchData | null {
@@ -106,22 +112,29 @@ export function captureAttribution(): void {
 /** Monta a atribuição que vai junto com o envio do formulário. */
 export function getLeadAttribution(): LeadAttribution {
   if (typeof window === "undefined") {
-    return { primeiro_toque: null, ultimo_toque: null };
+    return { primeiro_toque: null, ultimo_toque: null, consentimento_cookies: false };
   }
 
   const lastTouch = readTouch(LAST_TOUCH_KEY);
-  let fbc = readCookie("_fbc");
+  const consent = hasMarketingConsent();
 
-  // Se o cookie _fbc ainda não existe mas temos o fbclid, monta no formato do Meta.
-  if (!fbc && lastTouch?.fbclid) {
-    fbc = `fb.1.${Date.now()}.${lastTouch.fbclid}`;
+  let fbp: string | undefined;
+  let fbc: string | undefined;
+  if (consent) {
+    fbp = readCookie("_fbp");
+    fbc = readCookie("_fbc");
+    // Se o cookie _fbc ainda não existe mas temos o fbclid, monta no formato do Meta.
+    if (!fbc && lastTouch?.fbclid) {
+      fbc = `fb.1.${Date.now()}.${lastTouch.fbclid}`;
+    }
   }
 
   return {
     primeiro_toque: readTouch(FIRST_TOUCH_KEY),
     ultimo_toque: lastTouch,
-    fbp: readCookie("_fbp"),
+    fbp,
     fbc,
     pagina_envio: window.location.href.split("#")[0].slice(0, 500),
+    consentimento_cookies: consent,
   };
 }

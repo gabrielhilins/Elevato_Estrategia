@@ -156,12 +156,15 @@ export async function POST(request: Request) {
     const clientIp = forwardedFor.split(",")[0]?.trim() || undefined;
     const userAgent = request.headers.get("user-agent") ?? undefined;
 
+    // LGPD: o evento do Meta pelo servidor só vai se o visitante aceitou os cookies.
+    const metaConsent = atribuicao?.consentimento_cookies === true;
+
     // E-mail, CRM e Meta rodam em paralelo e um não depende do outro.
     // Antes, se o e-mail falhasse, o lead não chegava ao CRM e se perdia.
     const [mailResult, crmResult, metaResult] = await Promise.allSettled([
       sendLeadEmail(payload, { isPartial: false }),
       sendToCrmWebhook(crmPayload),
-      sendMetaLeadEvent({
+      !metaConsent ? Promise.resolve(null) : sendMetaLeadEvent({
         eventId: event_id,
         nome,
         email,
