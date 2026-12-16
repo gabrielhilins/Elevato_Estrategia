@@ -1,7 +1,5 @@
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const DEFAULT_CRM_WEBHOOK_URL =
-  "https://hook.us2.make.com/gyi5jocki1if2cspsul8lugn243o8k2b";
 
 export interface CrmWebhookPayload {
   status: "parcial" | "completo";
@@ -15,6 +13,56 @@ export interface CrmWebhookPayload {
   segmentoOutro: string;
   servicoInteresse?: string;
   event_id?: string;
+  atribuicao?: SanitizedAttribution | null;
+}
+
+/** Atribuição já limpa no servidor (ver sanitizeAttribution). */
+export interface SanitizedAttribution {
+  primeiro_toque: Record<string, string> | null;
+  ultimo_toque: Record<string, string> | null;
+  fbp: string;
+  fbc: string;
+  pagina_envio: string;
+}
+
+const TOUCH_KEYS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "utm_id",
+  "fbclid",
+  "gclid",
+  "gbraid",
+  "wbraid",
+  "landing_page",
+  "referrer",
+  "captured_at",
+] as const;
+
+function sanitizeTouch(value: unknown): Record<string, string> | null {
+  if (!value || typeof value !== "object") return null;
+  const source = value as Record<string, unknown>;
+  const touch: Record<string, string> = {};
+  for (const key of TOUCH_KEYS) {
+    const field = sanitizeField(source[key], 300);
+    if (field) touch[key] = field;
+  }
+  return Object.keys(touch).length > 0 ? touch : null;
+}
+
+/** Aceita só os campos conhecidos e com tamanho limitado. */
+export function sanitizeAttribution(value: unknown): SanitizedAttribution | null {
+  if (!value || typeof value !== "object") return null;
+  const source = value as Record<string, unknown>;
+  return {
+    primeiro_toque: sanitizeTouch(source.primeiro_toque),
+    ultimo_toque: sanitizeTouch(source.ultimo_toque),
+    fbp: sanitizeField(source.fbp, 200),
+    fbc: sanitizeField(source.fbc, 400),
+    pagina_envio: sanitizeField(source.pagina_envio, 500),
+  };
 }
 
 export function sanitizeField(value: unknown, maxLength: number): string {
@@ -35,11 +83,24 @@ export function hasValidContactChannel(whatsapp: string, email: string): boolean
   return validPhone || validEmail;
 }
 
+/**
+ * Envia o lead ao cenário do Make que alimenta o CRM.
+ * A URL do webhook fica só na variável de ambiente CRM_WEBHOOK_URL: o repositório
+ * é público, então qualquer URL escrita no código fica exposta.
+ * Retorna true quando o Make confirmou o recebimento.
+ */
 export async function sendToCrmWebhook(
   payload: CrmWebhookPayload,
-): Promise<void> {
-  const webhookUrl =
-    process.env.CRM_WEBHOOK_URL?.trim() || DEFAULT_CRM_WEBHOOK_URL;
+): Promise<boolean> {
+  const webhookUrl = process.env.CRM_WEBHOOK_URL?.trim();
+
+  if (!webhookUrl) {
+    console.error("[CRM] CRM_WEBHOOK_URL não configurada: lead não enviado ao CRM.");
+    return false;
+  }
+
+  const ultimo = payload.atribuicao?.ultimo_toque ?? null;
+  const primeiro = payload.atribuicao?.primeiro_toque ?? null;
 
   try {
     const response = await fetch(webhookUrl, {
@@ -58,15 +119,32 @@ export async function sendToCrmWebhook(
         segmentoOutro: payload.segmentoOutro,
         servicoInteresse: payload.servicoInteresse || "",
         event_id: payload.event_id || "",
+        // Campanha que trouxe o lead (último toque) e a primeira origem conhecida.
+        utm_source: ultimo?.utm_source || "",
+        utm_medium: ultimo?.utm_medium || "",
+        utm_campaign: ultimo?.utm_campaign || "",
+        utm_content: ultimo?.utm_content || "",
+        utm_term: ultimo?.utm_term || "",
+        fbclid: ultimo?.fbclid || "",
+        gclid: ultimo?.gclid || "",
+        fbc: payload.atribuicao?.fbc || "",
+        fbp: payload.atribuicao?.fbp || "",
+        landing_page: ultimo?.landing_page || "",
+        referrer: ultimo?.referrer || "",
+        pagina_envio: payload.atribuicao?.pagina_envio || "",
+        primeiro_toque: primeiro,
         updated_at: new Date().toISOString(),
       }),
       signal: AbortSignal.timeout(5000),
     });
 
     if (!response.ok) {
-      console.error("CRM webhook falhou com status:", response.status);
+      console.error("[CRM] Webhook falhou com status:", response.status);
+      return false;
     }
+    return true;
   } catch (e) {
-    console.error("CRM webhook falhou", e);
+    console.error("[CRM] Webhook falhou", e);
+    return false;
   }
 }

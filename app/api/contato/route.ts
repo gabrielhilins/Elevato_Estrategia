@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import {
   EMAIL_REGEX,
+  sanitizeAttribution,
   sanitizeDraftId,
   sendToCrmWebhook,
 } from "./_crm";
 import { sendLeadEmail } from "./_mailer";
+import { sendMetaLeadEvent } from "./_meta-capi";
 
 export interface ContatoPayload {
   nome: string;
@@ -17,6 +19,9 @@ export interface ContatoPayload {
   servicoInteresse?: string;
   event_id?: string;
   draft_id?: string;
+  atribuicao?: unknown;
+  /** Campo isca invisível: se vier preenchido, é robô. */
+  website?: string;
 }
 
 export async function POST(request: Request) {
@@ -40,6 +45,14 @@ export async function POST(request: Request) {
 
     const body = rawBody as Partial<ContatoPayload>;
 
+    // Robôs preenchem o campo invisível "website". Responde sucesso e descarta.
+    if (typeof body.website === "string" && body.website.trim() !== "") {
+      return NextResponse.json({
+        ok: true,
+        message: "Sua solicitação foi enviada com sucesso!",
+      });
+    }
+
     const nome = typeof body.nome === "string" ? body.nome.trim() : "";
     const whatsapp =
       typeof body.whatsapp === "string" ? body.whatsapp.trim() : "";
@@ -59,6 +72,7 @@ export async function POST(request: Request) {
     const event_id =
       typeof body.event_id === "string" ? body.event_id.trim() : "";
     const draft_id = sanitizeDraftId(body.draft_id);
+    const atribuicao = sanitizeAttribution(body.atribuicao);
 
     const digitsPhone = whatsapp.replace(/\D/g, "");
 
@@ -135,46 +149,66 @@ export async function POST(request: Request) {
       segmentoOutro,
       servicoInteresse: servicoInteresse || undefined,
       event_id,
+      atribuicao,
     };
 
-    const mailResult = await sendLeadEmail(payload, { isPartial: false });
+    const forwardedFor = request.headers.get("x-forwarded-for") ?? "";
+    const clientIp = forwardedFor.split(",")[0]?.trim() || undefined;
+    const userAgent = request.headers.get("user-agent") ?? undefined;
 
-    if (mailResult.missingTransporter) {
-      if (process.env.NODE_ENV === "production") {
-        console.error(
-          "[/api/contato] Variáveis SMTP não configuradas em produção.",
-        );
-        return NextResponse.json(
-          {
-            error:
-              "O serviço de envio de e-mail está temporariamente indisponível. Tente novamente em instantes.",
-          },
-          { status: 503 },
-        );
-      }
+    // E-mail, CRM e Meta rodam em paralelo e um não depende do outro.
+    // Antes, se o e-mail falhasse, o lead não chegava ao CRM e se perdia.
+    const [mailResult, crmResult, metaResult] = await Promise.allSettled([
+      sendLeadEmail(payload, { isPartial: false }),
+      sendToCrmWebhook(crmPayload),
+      sendMetaLeadEvent({
+        eventId: event_id,
+        nome,
+        email,
+        whatsapp,
+        faturamento,
+        segmento: segmento === "Outro" && segmentoOutro ? segmentoOutro : segmento,
+        eventSourceUrl: atribuicao?.pagina_envio || undefined,
+        clientIp,
+        userAgent,
+        fbc: atribuicao?.fbc || undefined,
+        fbp: atribuicao?.fbp || undefined,
+      }),
+    ]);
 
-      // Fallback funcional em desenvolvimento quando o .env.local ainda não possui credenciais SMTP
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      await sendToCrmWebhook(crmPayload);
-      console.info("[/api/contato] (DEV fallback sem SMTP) Lead recebido:", {
-        ...payload,
-        submittedAt: new Date().toISOString(),
-      });
+    const mailSent =
+      mailResult.status === "fulfilled" && mailResult.value.sent;
+    const crmSent = crmResult.status === "fulfilled" && crmResult.value;
 
-      return NextResponse.json({
-        ok: true,
-        message: "Sua solicitação foi enviada com sucesso!",
-      });
+    if (mailResult.status === "rejected") {
+      console.error("[/api/contato] Falha ao enviar e-mail:", mailResult.reason);
+    } else if (mailResult.value.missingTransporter) {
+      console.error("[/api/contato] Variáveis SMTP não configuradas.");
+    }
+    if (!crmSent) {
+      console.error("[/api/contato] Lead não confirmado pelo CRM.", { draft_id, event_id });
+    }
+    if (metaResult.status === "rejected") {
+      console.error("[/api/contato] Falha no evento do Meta:", metaResult.reason);
     }
 
-    await sendToCrmWebhook(crmPayload);
+    // Só mostra erro ao visitante se o lead não chegou a lugar nenhum.
+    if (!mailSent && !crmSent) {
+      return NextResponse.json(
+        {
+          error:
+            "Não foi possível enviar sua solicitação no momento. Tente novamente em instantes.",
+        },
+        { status: 502 },
+      );
+    }
 
     return NextResponse.json({
       ok: true,
       message: "Sua solicitação foi enviada com sucesso!",
     });
   } catch (error) {
-    console.error("[/api/contato] Falha ao enviar e-mail:", error);
+    console.error("[/api/contato] Falha ao processar o lead:", error);
     return NextResponse.json(
       {
         error:

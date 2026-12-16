@@ -165,6 +165,12 @@ export function Footer({ hideGrid = false, backToHome = false }: FooterProps = {
         <p className="mt-7 font-sans text-[0.6875rem] leading-[1.55] text-secondary sm:mt-8 sm:text-[0.75rem] dark:text-muted">
           <span>© {CURRENT_YEAR} Agência de Marketing Elevato Estratégia LTDA. </span>
           <span className="mt-0.5 block sm:mt-0 sm:inline">Todos os direitos reservados.</span>
+          <span className="mt-0.5 block sm:mt-0 sm:inline">
+            {" "}
+            <Link href="/politica-de-privacidade" className="underline underline-offset-2 hover:text-primary">
+              Política de Privacidade
+            </Link>
+          </span>
         </p>
 
         {/* 4. Voltar ao início centralizado */}

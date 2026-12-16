@@ -5,9 +5,14 @@ import { FooterContato } from "@/components/layout/FooterContato";
 import { ContatoForm } from "@/components/sections/ContatoForm";
 
 export const metadata: Metadata = {
-  title: "Contato | Elevato Estratégia",
+  title: "Contato e diagnóstico estratégico",
   description:
     "Preencha o diagnóstico estratégico da Elevato Estratégia e leve o posicionamento e o marketing da sua marca para o próximo nível.",
+  alternates: { canonical: "/contato" },
+  openGraph: {
+    url: "/contato",
+    title: "Contato e diagnóstico estratégico | Elevato Estratégia",
+  },
 };
 
 export default function ContatoPage() {

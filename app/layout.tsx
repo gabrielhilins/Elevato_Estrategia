@@ -3,6 +3,8 @@ import { Manrope } from "next/font/google";
 import Script from "next/script";
 import { Suspense } from "react";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
+import { AttributionCapture } from "@/components/analytics/AttributionCapture";
 import { META_PIXEL_ID } from "@/components/analytics/meta-pixel";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { themeInitScript } from "@/components/theme/theme-script";
@@ -38,7 +40,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Elevato Estratégia",
+  title: {
+    default:
+      "Elevato Estratégia | Agência de marketing, posicionamento e conteúdo em Vitória (ES)",
+    template: "%s | Elevato Estratégia",
+  },
   description: SITE_DESCRIPTION,
   applicationName: "Elevato Estratégia",
   category: "Marketing Digital e Comunicação Estratégica",
@@ -79,12 +85,8 @@ export const metadata: Metadata = {
   ],
   creator: "GGABS TECH & DESIGN (www.ggabstechdesign.com.br)",
   publisher: "Agência de Marketing Elevato Estratégia LTDA",
-  alternates: {
-    canonical: "/",
-    languages: {
-      "pt-BR": "/",
-    },
-  },
+  // O canonical fica em cada página (app/page.tsx, app/contato/page.tsx...).
+  // Declarado aqui, ele era herdado por todas as rotas e apontava tudo para a home.
   robots: {
     index: true,
     follow: true,
@@ -276,11 +278,13 @@ fbq('init', '${META_PIXEL_ID}');
 fbq('track', 'PageView');
 `}
         </Script>
+        <GoogleTagManager />
         <ThemeProvider>
           <SmoothScrollProvider>
             <AOSProvider />
             <Suspense fallback={null}>
               <MetaPixel />
+              <AttributionCapture />
             </Suspense>
             {children}
           </SmoothScrollProvider>

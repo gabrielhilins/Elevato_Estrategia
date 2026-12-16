@@ -30,5 +30,6 @@ declare global {
   interface Window {
     fbq?: FbqFunction;
     _fbq?: FbqFunction;
+    dataLayer?: Record<string, unknown>[];
   }
 }

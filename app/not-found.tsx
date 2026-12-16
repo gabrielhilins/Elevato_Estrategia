@@ -8,7 +8,8 @@ const CURRENT_YEAR = new Date().getFullYear();
 const INSTAGRAM_URL = "https://www.instagram.com/agenciaelevato/";
 
 export const metadata: Metadata = {
-  title: "Página não encontrada | Elevato Estratégia",
+  title: "Página não encontrada",
+  robots: { index: false, follow: true },
   description:
     "A página que você está procurando não existe ou foi movida. Volte para a página inicial da Elevato Estratégia.",
 };

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Preloader } from "@/components/ui/Preloader";
 import { Hero } from "@/components/sections/Hero";
@@ -11,6 +12,11 @@ import { Depoimentos } from "@/components/sections/Depoimentos";
 import { Posicionamento } from "@/components/sections/Posicionamento";
 import { CTA } from "@/components/sections/CTA";
 import { Footer } from "@/components/layout/Footer";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/" },
+};
 
 export default function Home() {
   return (

@@ -34,6 +34,17 @@ export function trackMetaLead({
     fn: nome.trim().split(" ")[0].toLowerCase(),
   });
 
+  // Google (GTM/GA4): evento recomendado de lead. O contêiner do GTM usa
+  // "generate_lead" como acionador da tag de evento do GA4 e da conversão do Google Ads.
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "generate_lead",
+    lead_source: "formulario_site",
+    event_id: eventId,
+    faturamento,
+    segmento,
+  });
+
   window.fbq?.(
     "track",
     "Lead",

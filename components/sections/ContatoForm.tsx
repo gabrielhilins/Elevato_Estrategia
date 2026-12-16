@@ -16,6 +16,7 @@ import {
   createMetaEventId,
   trackMetaLead,
 } from "@/components/analytics/meta-pixel";
+import { getLeadAttribution } from "@/components/analytics/attribution";
 import { FATURAMENTO_OPTIONS, SEGMENTO_OPTIONS } from "@/data/form";
 import type { ServiceItem } from "@/data/servicos";
 import { ContatoSelectField } from "./contato/ContatoSelectField";
@@ -61,6 +62,8 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
   const [faturamento, setFaturamento] = useState("");
   const [segmento, setSegmento] = useState("");
   const [segmentoOutro, setSegmentoOutro] = useState("");
+  // Campo invisível para pessoas: robôs costumam preenchê-lo e o servidor descarta.
+  const [honeypot, setHoneypot] = useState("");
 
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -214,6 +217,8 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
           servicoInteresse: selectedService?.name,
           event_id: eventId,
           draft_id: getDraftId(),
+          atribuicao: getLeadAttribution(),
+          website: honeypot,
         }),
       });
 
@@ -284,6 +289,19 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
                 : "relative overflow-visible rounded-[24px] border border-white/15 bg-transparent p-6 sm:rounded-[28px] sm:p-10 lg:p-12"
             }
           >
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label>
+                Site
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </label>
+            </div>
             {!isModalMode && (
               <>
                 <div
@@ -576,7 +594,14 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
                 <p className="max-w-[62ch] font-sans text-[clamp(0.68rem,2.3vw,0.75rem)] leading-relaxed text-white/50">
                   Seus dados são salvos automaticamente para você continuar
                   depois e usados exclusivamente para atendimento da Elevato
-                  Estratégia.
+                  Estratégia. Ao enviar, você concorda com a nossa{" "}
+                  <a
+                    href="/politica-de-privacidade"
+                    className="underline underline-offset-2 hover:text-white/80"
+                  >
+                    Política de Privacidade
+                  </a>
+                  .
                 </p>
               )}
 

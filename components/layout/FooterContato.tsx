@@ -136,6 +136,12 @@ export function FooterContato() {
           <span className="mt-0.5 block sm:mt-0 sm:inline">
             Todos os direitos reservados.
           </span>
+          <span className="mt-0.5 block sm:mt-0 sm:inline">
+            {" "}
+            <Link href="/politica-de-privacidade" className="underline underline-offset-2 hover:text-white">
+              Política de Privacidade
+            </Link>
+          </span>
         </p>
 
         {/* 4. Voltar para página inicial */}
