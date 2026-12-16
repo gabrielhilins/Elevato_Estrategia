@@ -29,7 +29,7 @@ export default function PoliticaDePrivacidadePage() {
           <h2>Quem somos</h2>
           <p>
             Este site é da Agência de Marketing Elevato Estratégia LTDA, CNPJ
-            [preencher: CNPJ do contrato], com sede na R. Dionísio Rosendo, 155, Centro, Vitória
+            53.011.720/0001-19, com sede na R. Dionísio Rosendo, 155, Centro, Vitória
             (ES), CEP 29010-100. Somos a controladora dos dados pessoais
             tratados por meio deste site, nos termos da Lei Geral de Proteção de
             Dados (Lei 13.709/2018).
