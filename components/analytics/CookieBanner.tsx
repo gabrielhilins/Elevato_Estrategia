@@ -1,30 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   OPEN_PREFERENCES_EVENT,
   getConsent,
   setConsent,
+  subscribeConsent,
   type ConsentChoice,
 } from "./consent";
 
 export function CookieBanner() {
-  const [isOpen, setIsOpen] = useState(false);
+  const consent = useSyncExternalStore<ConsentChoice | null | "pending">(
+    subscribeConsent,
+    getConsent,
+    () => "pending",
+  );
+  const [isManuallyOpened, setIsManuallyOpened] = useState(false);
 
   useEffect(() => {
-    if (getConsent() === null) setIsOpen(true);
-
-    const reopen = () => setIsOpen(true);
+    const reopen = () => setIsManuallyOpened(true);
     window.addEventListener(OPEN_PREFERENCES_EVENT, reopen);
     return () => window.removeEventListener(OPEN_PREFERENCES_EVENT, reopen);
   }, []);
 
+  const isOpen = consent === null || isManuallyOpened;
   if (!isOpen) return null;
 
   const choose = (choice: ConsentChoice) => {
     setConsent(choice);
-    setIsOpen(false);
+    setIsManuallyOpened(false);
   };
 
   return (
@@ -32,7 +37,7 @@ export function CookieBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Preferências de cookies"
-      className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-[720px] rounded-[18px] border border-border-subtle bg-canvas p-4 text-primary shadow-[0_18px_44px_-16px_rgba(8,8,10,0.45)] sm:inset-x-6 sm:bottom-6 sm:p-5"
+      className="fixed inset-x-3 bottom-3 z-[80] mx-auto max-w-[720px] rounded-[18px] border border-border-subtle bg-canvas p-4 text-primary shadow-[0_18px_44px_-16px_rgba(8,8,10,0.45)] sm:inset-x-6 sm:bottom-6 sm:p-5"
     >
       <p className="font-sans text-[0.8125rem] leading-relaxed text-secondary">
         Usamos cookies do Meta e do Google para medir as visitas e o resultado

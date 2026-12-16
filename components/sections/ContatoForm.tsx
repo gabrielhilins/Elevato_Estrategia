@@ -168,6 +168,7 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
   const { getDraftId, hasRestoredDraft, clearDraft } = useContatoDraft({
     values: draftValues,
     servicoInteresse: selectedService?.name,
+    honeypot,
     isSubmitting,
     onRestore: handleRestoreDraft,
   });
@@ -243,7 +244,10 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
         email,
         whatsapp,
         faturamento,
-        segmento,
+        segmento:
+          segmento === "Outro" && segmentoOutro.trim()
+            ? segmentoOutro.trim()
+            : segmento,
       });
 
       setToast(null);
@@ -598,8 +602,8 @@ export function ContatoForm({ selectedService }: ContatoFormProps = {}) {
                     : "max-w-[62ch] font-sans text-[clamp(0.68rem,2.3vw,0.75rem)] leading-relaxed text-white/50"
                 }
               >
-                O que você digitar fica salvo só neste navegador até o envio.
-                Ao enviar, seus dados são usados exclusivamente para o
+                O que você digitar fica salvo no navegador e, ao informar um
+                WhatsApp ou e-mail, pode ser registrado para continuidade do
                 atendimento da Elevato Estratégia, conforme a nossa{" "}
                 <a
                   href="/politica-de-privacidade"

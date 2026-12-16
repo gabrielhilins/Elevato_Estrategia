@@ -1,26 +1,26 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { GoogleTagManager } from "./GoogleTagManager";
 import { META_PIXEL_ID } from "./meta-pixel";
-import { CONSENT_EVENT, getConsent } from "./consent";
+import { CONSENT_EVENT, getConsent, subscribeConsent } from "./consent";
 
 /**
  * Carrega o Meta Pixel e o Google Tag Manager SOMENTE depois do aceite
  * no banner de cookies. Sem aceite, nenhum script de medição é baixado.
  */
 export function TrackingScripts() {
-  const [granted, setGranted] = useState(false);
+  const granted = useSyncExternalStore(
+    subscribeConsent,
+    () => getConsent() === "granted",
+    () => false,
+  );
 
   useEffect(() => {
-    setGranted(getConsent() === "granted");
-
     const onChange = (event: Event) => {
       const choice = (event as CustomEvent<string>).detail;
-      if (choice === "granted") {
-        setGranted(true);
-      } else if (choice === "denied") {
+      if (choice === "denied") {
         // Scripts já carregados só param de vez com um recarregamento.
         window.location.reload();
       }

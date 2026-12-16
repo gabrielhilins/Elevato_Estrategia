@@ -34,7 +34,7 @@ function sha256(value: string): string {
 
 function normalizePhone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
-  return digits.startsWith("55") ? digits : `55${digits}`;
+  return digits.length === 10 || digits.length === 11 ? `55${digits}` : digits;
 }
 
 export async function sendMetaLeadEvent(input: MetaLeadInput): Promise<boolean> {

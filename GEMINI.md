@@ -11,7 +11,7 @@
 - **UI:** React `19.3` + TypeScript `5` + Tailwind CSS `4.3` + Fonte principal `Manrope` (`next/font/google`)
 - **Motion & Scroll:** `lenis` (`lenis/react`), `aos`, `motion`, `gsap`
 - **Mapas & Gráficos:** `d3-geo`, `topojson-client`, `world-atlas`, Canvas 2D + SVG determinístico SSR (`RidgelineMountains`) e shader/gradiente (`Grainient`)
-- **Rotas:** `/` (landing page principal), `/videos` (`app/videos/page.tsx` com `NavbarSecundario`, `AllVideosGrid` e `Footer` simplificado) e `/contato` (`app/contato/page.tsx` com scrollbar isolada — barra branca sobre trilho roxo —, `ContatoForm`, `FooterContato` e envio via `app/api/contato/route.ts` usando `nodemailer` integrado ao **Resend** via SMTP, com `setinha branca.png` via CID e links diretos para WhatsApp, Instagram e e-mail)
+- **Rotas:** `/` (landing page principal), `/videos` (`app/videos/page.tsx` com `NavbarSecundario`, `AllVideosGrid` e `Footer` simplificado), `/contato` (`app/contato/page.tsx` com scrollbar isolada — barra branca sobre trilho roxo —, `ContatoForm`, `FooterContato` e envio via `app/api/contato/route.ts` usando `nodemailer` integrado ao **Resend** via SMTP, CRM Make via `CRM_WEBHOOK_URL` e Meta CAPI, além de `app/api/contato/rascunho/route.ts` para captura de leads parciais) e `/politica-de-privacidade` (`app/politica-de-privacidade/page.tsx` com `CookiePreferencesButton`).
 - **Idioma da interface e comunicação:** Português do Brasil (`pt-BR`)
 
 ---
@@ -99,17 +99,24 @@
 - **Trava real de scroll:** Sempre utilizar o hook compartilhado `useModalScrollLock` (`components/scroll/useModalScrollLock.ts`), que trava `html` e `body` (`overflow: hidden`, `overscroll-behavior: none`), compensa a largura da scrollbar e pausa/retoma o Lenis (`lenis?.stop()` / `lenis?.start()`). Em containers internos roláveis dentro do modal, adicionar `data-lenis-prevent` e `overscroll-contain`.
 - **Entrada *smooth* e acessibilidade:** Todo modal deve ter transição suave de entrada/saída (`.modal-backdrop-in` / `.modal-card-in` ou transição `rAF` dupla com `cubic-bezier(0.22, 1, 0.36, 1)`), respeitar `prefers-reduced-motion`, fechar com `ESC` e ao clicar no backdrop.
 
+### 3.6 Rastreamento, LGPD, Atribuição & CRM (`components/analytics/` & `app/api/contato/`)
+- **Consentimento LGPD opt-in (`consent.ts`, `CookieBanner.tsx`, `TrackingScripts.tsx`):** banner de cookies (`z-[80]`, abaixo dos modais) com Aceitar/Recusar e reabertura via `CookiePreferencesButton` em `/politica-de-privacidade`. Meta Pixel, Google Tag Manager (`NEXT_PUBLIC_GTM_ID`), leitura de `_fbp`/`_fbc`, `trackMetaLead`/`generate_lead` e Meta CAPI só disparam após `"granted"`. Usar `useSyncExternalStore` (via `subscribeConsent`) para evitar `react-hooks/set-state-in-effect` no ESLint 9/React 19.
+- **Atribuição (`AttributionCapture.tsx`, `attribution.ts`):** captura `utm_*`, `fbclid`, `gclid`, `gbraid`, `wbraid`, `landing_page` e `referrer` (`elevato_first_touch` por 90 dias + `elevato_last_touch`) e acompanha envios completos e parciais.
+- **Conversões & Deduplicação (`meta-pixel.ts`, `_meta-capi.ts`, `route.ts`):** no envio completo do formulário, `trackMetaLead` dispara `Lead` no Pixel e `generate_lead` no `dataLayer` (usando `segmentoOutro` quando `segmento === "Outro"`), enquanto `_meta-capi.ts` envia `Lead` server-side com o mesmo `event_id` e SHA-256. Normalizar telefones prefixando `55` apenas quando houver `10` ou `11` dígitos (para não corromper números com DDD `55`).
+- **Rascunho & Lead Parcial (`useContatoDraft.ts`, `app/api/contato/rascunho/route.ts`):** persiste no `localStorage` (7 dias) e envia lead parcial para e-mail e CRM após 180s de inatividade ou `pagehide`/unmount (se houver WhatsApp ou e-mail válido), com `atribuicao` e honeypot `website`, **sem** disparar eventos de conversão em anúncios.
+- **CRM (`_crm.ts`) & Paralelismo (`route.ts`):** `sendToCrmWebhook` exige `CRM_WEBHOOK_URL` (sem URL hardcoded no código). Em `/api/contato`, e-mail, CRM e Meta CAPI executam em paralelo (`Promise.allSettled`), garantindo que falha no SMTP não perca o lead no CRM (retorna `502` apenas se ambos e-mail e CRM falharem).
+
 ---
 
 ## 4. SEO, GEO e Ativos Oficiais
 
 - **Domínio canônico:** `https://www.elevatoagencia.com.br` (configurável via `NEXT_PUBLIC_SITE_URL`).
-- **Title oficial:** `"Elevato Estratégia"`.
+- **Title oficial:** `"Elevato Estratégia | Agência de marketing, posicionamento e conteúdo em Vitória (ES)"` na home e `template: "%s | Elevato Estratégia"` em `app/layout.tsx`, com `alternates.canonical` configurado individualmente em cada rota (`/`, `/contato`, `/videos`, `/politica-de-privacidade`) e `robots: { index: false, follow: true }` em `app/not-found.tsx`.
 - **Ativos de Perfil, Favicon e Open Graph gerados a partir da versão Light em `public/img/marca/perfil/` (`perfil-elevato-light.svg` / `perfil-elevato-light.jpg`; pacote completo Light & Dark disponível em `public/img/marca/perfil/`):**
   - `public/favicon.ico` e `app/favicon.ico`: multi-resolução (`16×16`, `32×32`, `48×48`, `64×64`, `128×128`), circular com fundo quadriculado `#F7F7F5` e seta no gradiente oficial, com transparência fora do círculo.
   - `public/img/marca/favicon-rounded.png` (`512×512`) e `public/img/marca/apple-touch-icon.png` (`180×180`), circulares sem fundo externo.
   - `public/img/marca/og-elevato.jpg` (`1200×1200`, ~120 KB, sem espaços na URL, referenciada com `?v=2` em `app/layout.tsx`) para preview confiável no WhatsApp e redes sociais.
-- **Dados estruturados & Crawl:** `JSON-LD` (`MarketingAgency`, `LocalBusiness`, `OfferCatalog`, `Review`, `WebSite` com `creator: GGABS TECH & DESIGN`) em `app/layout.tsx`, acompanhado de `app/robots.ts` e `app/sitemap.ts`.
+- **Dados estruturados, Crawl & GEO:** `JSON-LD` (`MarketingAgency`, `LocalBusiness`, `OfferCatalog`, `Review`, `WebSite` com `creator: GGABS TECH & DESIGN`) em `app/layout.tsx`, acompanhado de `app/robots.ts`, `app/sitemap.ts` (com `LAST_UPDATED` fixo) e `public/llms.txt`.
 
 ---
 

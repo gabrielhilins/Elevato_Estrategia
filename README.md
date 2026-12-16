@@ -32,13 +32,13 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
   - **Galeria Arquitetônica da Sede (`Sobre`):** apresentação da infraestrutura e do manifesto da agência com scroll horizontal cinematográfico em 4 atos no desktop (`lg+`) e mosaico responsivo no mobile (Hero + pares proporcionais + lounge em largura total + trio vertical + dupla horizontal).
   - **Globo Geográfico Interativo (`GlobePulse`):** projeção ortográfica em `d3-geo` + `topojson-client` + `world-atlas` redesenhada sob demanda (sem loop `rAF` contínuo), destacando Espírito Santo, Rio de Janeiro, Minas Gerais, Estados Unidos e Portugal com zoom por botões (`+`, `−`, recentralizar), pinça ou `Ctrl + roda`.
   - **Portfólio Interativo:** carrossel de feeds em mockup de smartphone (`aspect-[9/16.2]`) com swipe nativo e grade de design com 3 abas (*Artes*, *Identidade visual* para Bubu e Matte Club, e *Campanhas*) e paginação responsiva (4 cards no mobile / 6 no desktop).
-  - **Página Dedicada de Contato (`/contato`):** formulário estruturado (`ContatoForm`) com selects customizados (`ContatoSelectField`), máscara de WhatsApp, envio via `app/api/contato/route.ts` (`nodemailer` + Resend SMTP) e rodapé integrado (`FooterContato`).
+  - **Página Dedicada de Contato (`/contato`) e Rastreamento:** formulário estruturado (`ContatoForm`) com selects customizados (`ContatoSelectField`), máscara de WhatsApp, rascunho local + captura parcial (`/api/contato/rascunho`), envio paralelo via `app/api/contato/route.ts` (`nodemailer` + Resend SMTP, webhook do Make/CRM e Meta Conversions API com deduplicação por `event_id`), atribuição por UTMs/click IDs, Google Tag Manager (`generate_lead`) e consentimento LGPD (`CookieBanner` + `/politica-de-privacidade`).
 - **SEO & GEO Completos:**
-  - Metadados enriquecidos, `metadataBase`, canonical e tags geográficas (`BR-ES`, Vitória – ES).
+  - Metadados enriquecidos, `metadataBase`, canonical por página (`/`, `/contato`, `/videos`, `/politica-de-privacidade`) e tags geográficas (`BR-ES`, Vitória – ES).
   - Preview otimizado para WhatsApp, Instagram, LinkedIn e X/Twitter (`og:image` em `1200×1200` leve e sem espaços na URL).
   - Favicon multi-resolução arredondado (`16×16` a `128×128`), `favicon-rounded.png` (`512×512`) e `apple-touch-icon.png` (`180×180`) gerados a partir da versão Light em `public/img/marca/perfil/`.
   - Dados estruturados **Schema.org JSON-LD (`@graph`)** com `MarketingAgency`, `LocalBusiness`, `OfferCatalog` (5 soluções), `Review` (depoimentos reais) e `WebSite`.
-  - Rotas dinâmicas [`app/robots.ts`](app/robots.ts) e [`app/sitemap.ts`](app/sitemap.ts).
+  - Rotas dinâmicas [`app/robots.ts`](app/robots.ts) e [`app/sitemap.ts`](app/sitemap.ts), além de [`public/llms.txt`](public/llms.txt) para leitura por assistentes de IA.
 
 ---
 
@@ -79,16 +79,20 @@ Este site foi projetado sob medida com direção editorial de alto contraste, mi
 ```text
 agencia_elevato/
 ├── app/
-│   ├── api/contato/route.ts # Endpoint de envio do formulário via nodemailer
+│   ├── api/contato/
+│   │   ├── route.ts         # Envio completo (e-mail, CRM Make e Meta CAPI)
+│   │   └── rascunho/route.ts # Captura parcial de leads (e-mail e CRM Make)
 │   ├── contato/page.tsx     # Página dedicada de contato (NavbarSecundario + ContatoForm)
+│   ├── politica-de-privacidade/page.tsx # Política de Privacidade e preferências de cookies (LGPD)
 │   ├── favicon.ico          # Favicon multi-resolução arredondado
 │   ├── globals.css          # Tokens semânticos (Light/Dark), Liquid Glass e estilos globais
-│   ├── layout.tsx           # RootLayout, fonte Manrope, providers, SEO/GEO e JSON-LD
+│   ├── layout.tsx           # RootLayout, fonte Manrope, providers, tracking, SEO/GEO e JSON-LD
 │   ├── page.tsx             # Composição completa da landing page
 │   ├── videos/page.tsx      # Página dedicada com todos os vídeos (NavbarSecundario + AllVideosGrid)
 │   ├── robots.ts            # Regras de indexação (/robots.txt)
 │   └── sitemap.ts           # Mapa do site (/sitemap.xml)
 ├── components/
+│   ├── analytics/           # CookieBanner, TrackingScripts, GTM, MetaPixel, consent e atribuição
 │   ├── layout/              # Navbar, NavbarSecundario, Footer e FooterContato
 │   ├── scroll/              # SmoothScrollProvider (Lenis), AOSProvider, useModalScrollLock e useMouseDragScroll
 │   ├── sections/            # Seções da página + submódulos (contato/, portfolio/, servicos/, videos/)
@@ -98,8 +102,9 @@ agencia_elevato/
 ├── public/
 │   ├── img/                 # Identidade visual, OG image, sede, portfólio, fundadores e feedbacks
 │   ├── video/               # Vídeos otimizados em WebM (VP9 + Opus)
+│   ├── llms.txt             # Resumo institucional para assistentes de IA (GEO)
 │   └── favicon.ico          # Favicon público
-├── types/                   # Declarações TypeScript auxiliares (ex: aos.d.ts)
+├── types/                   # Declarações TypeScript auxiliares (aos.d.ts, meta-pixel.d.ts)
 └── DESIGN.md                # Diretrizes de design system da Elevato Estratégia
 ```
 
@@ -135,7 +140,7 @@ npx tsc --noEmit     # Checagem estática de tipos TypeScript
 
 ### Variáveis de ambiente
 
-O domínio padrão já está configurado para `https://www.elevatoagencia.com.br`. Para o envio do formulário de `/contato` em produção, configure o **Resend** (via `RESEND_API_KEY` ou credenciais `SMTP_*`, conforme `.env.example`):
+O domínio padrão já está configurado para `https://www.elevatoagencia.com.br`. Para o envio do formulário de `/contato`, CRM e rastreamento em produção, configure as variáveis abaixo:
 
 ```env
 NEXT_PUBLIC_SITE_URL=https://www.elevatoagencia.com.br
@@ -151,6 +156,15 @@ RESEND_API_KEY=re_...
 
 CONTACT_FROM_EMAIL="Nome <remetente@seudominio.com.br>"
 CONTACT_TO_EMAIL=destinatario@dominio.com
+
+# CRM (Webhook do Make)
+CRM_WEBHOOK_URL=https://hook.us2.make.com/...
+
+# Analytics & Conversões (apenas Production)
+NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
+META_CAPI_ACCESS_TOKEN=...
+# META_CAPI_TEST_EVENT_CODE=... # opcional, apenas para testes
+# META_GRAPH_API_VERSION=v23.0  # opcional
 ```
 
 ---

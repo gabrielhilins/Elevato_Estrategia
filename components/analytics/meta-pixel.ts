@@ -31,10 +31,16 @@ export function trackMetaLead({
   // LGPD: sem aceite dos cookies, nada vai para o Meta nem para o Google.
   if (!hasMarketingConsent()) return;
 
+  const phoneDigits = whatsapp.replace(/\D/g, "");
+  const normalizedPhone =
+    phoneDigits.length === 10 || phoneDigits.length === 11
+      ? `55${phoneDigits}`
+      : phoneDigits;
+
   // Reinicia o pixel com os dados do usuário para correspondência avançada
   window.fbq?.("init", META_PIXEL_ID, {
     em: email.trim().toLowerCase(),
-    ph: whatsapp.replace(/\D/g, "").replace(/^(?!55)/, "55"),
+    ph: normalizedPhone,
     fn: nome.trim().split(" ")[0].toLowerCase(),
   });
 

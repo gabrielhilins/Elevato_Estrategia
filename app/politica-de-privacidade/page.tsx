@@ -3,14 +3,15 @@ import { Footer } from "@/components/layout/Footer";
 import { NavbarSecundario } from "@/components/layout/NavbarSecundario";
 import { CookiePreferencesButton } from "@/components/analytics/CookieBanner";
 
-// RASCUNHO para revisão da Elevato (e, se possível, de um advogado).
-// Os campos entre colchetes precisam ser preenchidos antes de publicar.
-
 export const metadata: Metadata = {
   title: "Política de Privacidade",
   description:
     "Como a Elevato Estratégia coleta, usa e protege os dados enviados pelo site, em conformidade com a LGPD.",
   alternates: { canonical: "/politica-de-privacidade" },
+  openGraph: {
+    url: "/politica-de-privacidade",
+    title: "Política de Privacidade | Elevato Estratégia",
+  },
 };
 
 const LAST_UPDATE = "16 de dezembro de 2026";
@@ -49,11 +50,13 @@ export default function PoliticaDePrivacidadePage() {
             </li>
           </ul>
           <p>
-            Se você começar a preencher o formulário e não enviar, o que foi
-            digitado fica salvo só no seu navegador, para você continuar depois.
-            Esses dados não são enviados para a Elevato nem para nenhum
-            fornecedor. Eles somem quando você envia o formulário ou apaga os
-            dados do navegador.
+            O que você digita no formulário fica salvo no seu navegador (por
+            até 7 dias) para você continuar depois. Caso você informe um
+            WhatsApp ou e-mail válido e fique inativo ou saia da página antes de
+            concluir o envio, esses dados e a origem da visita podem ser
+            registrados como rascunho no nosso atendimento (e-mail e CRM) para
+            que nossa equipe possa dar continuidade ao contato, sem disparo de
+            eventos de conversão publicitária.
           </p>
 
           <h2>Para que usamos</h2>
